@@ -13,7 +13,6 @@ import { CategoryHubPage } from "./components/CategoryHubPage";
 import { PartnerInquiryModal } from "./components/PartnerInquiryModal";
 import { LegalModal } from "./components/LegalModal";
 import { DownloadToast } from "./components/DownloadToast";
-import { MobileThumbBar } from "./components/MobileThumbBar";
 import { OfflineIndicator } from "./components/OfflineIndicator";
 import { UGABYTE_WEB_APP_URL } from "./config/ugabyte";
 import { usePWAInstall } from "./hooks/usePWAInstall";
@@ -40,7 +39,7 @@ function parseCategoryFromPathname(pathname: string): CategoryRouteSlug | null {
 export default function App() {
   const [partnerModalOpen, setPartnerModalOpen] = useState(false);
   const [legalTab, setLegalTab] = useState<"privacy" | "terms" | "cookie" | "refund" | null>(null);
-  const [toastState, setToastState] = useState<"installed" | "launched" | null>(null);
+  const [toastState, setToastState] = useState<"chrome" | "ios" | null>(null);
   const [liveFeed, setLiveFeed] = useState<LiveFeedPayload>(EMPTY_LIVE_FEED);
   const [notFound, setNotFound] = useState(false);
   const [activeCategory, setActiveCategory] = useState<CategoryRouteSlug | null>(() =>
@@ -68,7 +67,7 @@ export default function App() {
     }
     const themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
     if (themeMeta) {
-      themeMeta.setAttribute("content", theme === "light" ? "#F8FAFC" : "#090A0E");
+      themeMeta.setAttribute("content", theme === "light" ? "#F8FAFC" : "#080808");
     }
   }, [theme]);
 
@@ -284,26 +283,26 @@ export default function App() {
     document.body.removeChild(link);
   };
 
-  const handleInstallApp = async (e?: React.MouseEvent) => {
+  const handleInstallApp = (e?: React.MouseEvent) => {
     if (e) {
       e.preventDefault();
     }
-    const outcome = await triggerAutomatedInstall();
-    if (outcome === "installed") {
-      setToastState("installed");
-    } else if (outcome === "launched" || outcome === "chrome_intent") {
-      setToastState("launched");
+    const outcome = triggerAutomatedInstall();
+    if (outcome === "ios_guide") {
+      setToastState("ios");
+    } else {
+      setToastState("chrome");
     }
   };
 
   const activeCategoryConfig = activeCategory ? CATEGORY_SEO_PAGES[activeCategory] : null;
 
   return (
-    <div className="min-h-screen bg-[#090A0E] text-[#e3e2e8] flex flex-col font-sans selection:bg-[#cef11c] selection:text-[#090A0E] transition-colors duration-200">
+    <div className="min-h-screen bg-[#080808] text-[#E4E4E7] flex flex-col font-sans selection:bg-[#cef11c] selection:text-[#080808] transition-colors duration-200">
       {/* Skip to Main Content Accessibility Link */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-full focus:bg-[#cef11c] focus:text-[#090A0E] focus:text-xs focus:font-bold focus:shadow-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-full focus:bg-[#cef11c] focus:text-[#080808] focus:text-xs focus:font-bold focus:shadow-lg"
       >
         Skip to main content
       </a>
@@ -329,28 +328,28 @@ export default function App() {
             <h1 className="text-3xl sm:text-5xl font-extrabold text-[#FFFFFF] tracking-tight text-balance">
               We couldn&apos;t find that page.
             </h1>
-            <p className="text-sm sm:text-base text-[#8E98A8] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#A1A1AA] leading-relaxed">
               The link may have moved or contains a typo. Return to the UgaByte homepage or jump directly into one of our campus guides below.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
               <a
                 href="/"
                 onClick={(e) => handleNavigateHome(e)}
-                className="px-6 py-3 min-h-[44px] rounded-full bg-[#cef11c] text-[#090A0E] text-xs font-bold tracking-tight hover:brightness-105 transition-all inline-flex items-center justify-center"
+                className="px-6 py-3 min-h-[44px] rounded-full bg-[#cef11c] text-[#080808] text-xs font-bold tracking-tight hover:brightness-105 transition-all inline-flex items-center justify-center"
               >
                 Back to Homepage
               </a>
               <a
                 href="/student-deals-uganda"
                 onClick={(e) => handleNavigateCategory("student-deals-uganda", e)}
-                className="px-5 py-3 min-h-[44px] rounded-full bg-[#12151C] border border-[#232936] hover:border-[#323B4E] text-[#FFFFFF] text-xs font-semibold transition-all inline-flex items-center justify-center"
+                className="px-5 py-3 min-h-[44px] rounded-full bg-[#141414] border border-[#242424] hover:border-[#363636] text-[#FFFFFF] text-xs font-semibold transition-all inline-flex items-center justify-center"
               >
                 Deals Guide
               </a>
               <a
                 href="/student-marketplace-uganda"
                 onClick={(e) => handleNavigateCategory("student-marketplace-uganda", e)}
-                className="px-5 py-3 min-h-[44px] rounded-full bg-[#12151C] border border-[#232936] hover:border-[#323B4E] text-[#FFFFFF] text-xs font-semibold transition-all inline-flex items-center justify-center"
+                className="px-5 py-3 min-h-[44px] rounded-full bg-[#141414] border border-[#242424] hover:border-[#363636] text-[#FFFFFF] text-xs font-semibold transition-all inline-flex items-center justify-center"
               >
                 Market Guide
               </a>
@@ -427,22 +426,15 @@ export default function App() {
         onSelectTab={handleOpenLegal}
       />
 
-      {/* App Install / Launch Confirmation Toast */}
+      {/* App Install Guidance Toast */}
       <DownloadToast
         show={toastState !== null}
-        mode={toastState || "installed"}
+        mode={toastState || "chrome"}
         onClose={() => setToastState(null)}
       />
 
       {/* Offline Connectivity Indicator */}
       <OfflineIndicator />
-
-      {/* Floating Ergonomic Mobile Thumb Dock for Smartphones */}
-      <MobileThumbBar
-        onInstallApp={handleInstallApp}
-        isInstalled={isInstalled}
-        onOpenWebApp={handleOpenWebApp}
-      />
     </div>
   );
 }

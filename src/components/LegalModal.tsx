@@ -49,16 +49,16 @@ export const LegalModal: React.FC<LegalModalProps> = ({
       aria-labelledby="legal-modal-title"
     >
       <div
-        className="bg-[#12151C] border border-[#232936] rounded-2xl max-w-lg w-full p-4 sm:p-6 relative shadow-2xl max-h-[85vh] flex flex-col"
+        className="bg-[#141414] border border-[#242424] rounded-2xl max-w-lg w-full p-4 sm:p-6 relative shadow-2xl max-h-[85vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between pb-3 sm:pb-4 border-b border-[#232936]">
+        <div className="flex items-center justify-between pb-3 sm:pb-4 border-b border-[#242424]">
           <h3 id="legal-modal-title" className="text-sm sm:text-base font-bold text-[#FFFFFF]">
             UgaByte Inc. Policies
           </h3>
           <button
             onClick={onClose}
-            className="text-[#8E98A8] hover:text-[#FFFFFF] p-1.5 rounded-lg focus:outline-none min-w-[36px] min-h-[36px] flex items-center justify-center"
+            className="text-[#A1A1AA] hover:text-[#FFFFFF] p-1.5 rounded-lg focus:outline-none min-w-[36px] min-h-[36px] flex items-center justify-center"
             aria-label="Close dialog"
           >
             <X className="w-5 h-5" />
@@ -66,7 +66,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
         </div>
 
         {/* Horizontal Tab Selector (Touch-friendly on mobile) */}
-        <div className="flex items-center gap-1.5 my-3 sm:my-4 p-1 rounded-xl bg-[#181C26] border border-[#232936] overflow-x-auto no-scrollbar">
+        <div className="flex items-center gap-1.5 my-3 sm:my-4 p-1 rounded-xl bg-[#1B1B1B] border border-[#242424] overflow-x-auto no-scrollbar">
           {tabs.map((t) => {
             const Icon = t.icon;
             const active = activeTab === t.id;
@@ -76,8 +76,8 @@ export const LegalModal: React.FC<LegalModalProps> = ({
                 onClick={() => onSelectTab(t.id)}
                 className={`flex-1 min-h-[38px] py-1.5 px-2.5 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-all whitespace-nowrap active:scale-95 ${
                   active
-                    ? "bg-[#12151C] border border-[#232936] shadow-sm text-[#cef11c]"
-                    : "text-[#8E98A8] hover:text-[#FFFFFF]"
+                    ? "bg-[#141414] border border-[#242424] shadow-sm text-[#cef11c]"
+                    : "text-[#A1A1AA] hover:text-[#FFFFFF]"
                 }`}
               >
                 <Icon className={`w-3.5 h-3.5 ${active ? "text-[#cef11c]" : ""}`} />
@@ -87,7 +87,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
           })}
         </div>
 
-        <div className="overflow-y-auto text-xs text-[#8E98A8] space-y-3 leading-relaxed pr-1 flex-1">
+        <div className="overflow-y-auto text-xs text-[#A1A1AA] space-y-3 leading-relaxed pr-1 flex-1">
           {activeTab === "privacy" && (
             <>
               <h4 className="text-xs sm:text-sm font-bold text-[#FFFFFF]">Privacy</h4>
@@ -125,10 +125,10 @@ export const LegalModal: React.FC<LegalModalProps> = ({
           )}
         </div>
 
-        <div className="mt-4 pt-3 border-t border-[#232936] flex justify-end">
+        <div className="mt-4 pt-3 border-t border-[#242424] flex justify-end">
           <button
             onClick={onClose}
-            className="w-full sm:w-auto px-5 py-2.5 min-h-[44px] rounded-lg bg-[#cef11c] text-[#090A0E] text-xs font-bold active:scale-95 transition-all text-center"
+            className="w-full sm:w-auto px-5 py-2.5 min-h-[44px] rounded-lg bg-[#cef11c] text-[#080808] text-xs font-bold active:scale-95 transition-all text-center"
           >
             Done
           </button>

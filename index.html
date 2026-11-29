@@ -22,7 +22,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="UgaByte" />
 
-    <!-- Instant Installed Shortcut Launcher -> Opens https://ugabyte.vercel.app/ & Captures Chrome Install Prompt -->
+    <!-- Instant Theme Initialization (Light Mode Default) -->
     <script>
       (function () {
         try {
@@ -31,23 +31,6 @@
             document.documentElement.classList.remove("light");
             document.documentElement.classList.add("dark");
           }
-          var isTopLevel = window.self === window.top;
-          var params = new URLSearchParams(window.location.search);
-          var isStandalone =
-            isTopLevel &&
-            (params.get("pwa") === "1" ||
-              window.navigator.standalone === true ||
-              (window.matchMedia &&
-                (window.matchMedia("(display-mode: standalone)").matches ||
-                  window.matchMedia("(display-mode: minimal-ui)").matches)));
-          if (isStandalone) {
-            window.location.replace("https://ugabyte.vercel.app/");
-            return;
-          }
-          window.addEventListener("beforeinstallprompt", function (e) {
-            e.preventDefault();
-            window.__ugabyteDeferredPrompt = e;
-          });
         } catch (err) {}
       })();
     </script>
@@ -159,29 +142,29 @@
     }
     </script>
   </head>
-  <body class="bg-[#090A0E] text-[#e3e2e8] antialiased selection:bg-[#cef11c] selection:text-[#090A0E] min-h-screen">
+  <body class="bg-[#080808] text-[#E4E4E7] antialiased selection:bg-[#cef11c] selection:text-[#080808] min-h-screen">
     <div id="root">
       <!-- Meaningful Public HTML Shell for Search Crawlers, AI Bots, and Instant Pre-JS Paint -->
-      <header class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between border-b border-[#232936]">
+      <header class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between border-b border-[#242424]">
         <a href="/" class="text-lg font-black text-white">UgaByte</a>
         <nav aria-label="Primary">
-          <a href="https://ugabyte.vercel.app/" class="px-4 py-2 rounded-full bg-[#cef11c] text-[#090A0E] text-xs font-black uppercase">Open Web App</a>
+          <a href="https://ugabyte.vercel.app/" class="px-4 py-2 rounded-full bg-[#cef11c] text-[#080808] text-xs font-black uppercase">Open Web App</a>
         </nav>
       </header>
       <main class="max-w-5xl mx-auto px-4 py-12 space-y-8">
         <section>
           <h1 class="text-3xl sm:text-5xl font-black text-white">UgaByte — Student Deals, Events &amp; Opportunities</h1>
-          <p class="mt-4 text-base text-[#8E98A8]">
+          <p class="mt-4 text-base text-[#A1A1AA]">
             Verified campus deals, affordable food, zero-fee student trading, university events, and gigs across Makerere, MUBS Nakawa, Kyambogo, and Kampala.
           </p>
           <div class="mt-6 flex flex-wrap gap-3">
-            <a href="https://ugabyte.vercel.app/" class="px-6 py-3 rounded-full bg-[#cef11c] text-[#090A0E] text-xs font-black uppercase">Open Web App</a>
-            <a href="https://ugabyte.vercel.app/" class="px-6 py-3 rounded-full border border-[#232936] text-white text-xs font-bold">Install App</a>
+            <a href="https://ugabyte.vercel.app/" class="px-6 py-3 rounded-full bg-[#cef11c] text-[#080808] text-xs font-black uppercase">Open Web App</a>
+            <a href="https://ugabyte.vercel.app/" class="px-6 py-3 rounded-full border border-[#242424] text-white text-xs font-bold">Install App</a>
           </div>
         </section>
         <section>
           <h2 class="text-xl font-bold text-white">Campus Hubs</h2>
-          <ul class="mt-3 space-y-2 text-sm text-[#e3e2e8]">
+          <ul class="mt-3 space-y-2 text-sm text-[#E4E4E7]">
             <li><a href="/student-deals-uganda" class="text-[#cef11c] underline">Student Deals &amp; Campus Food in Uganda</a></li>
             <li><a href="/student-marketplace-uganda" class="text-[#cef11c] underline">Student Marketplace in Uganda</a></li>
             <li><a href="/campus-events-uganda" class="text-[#cef11c] underline">University &amp; Campus Events in Uganda</a></li>

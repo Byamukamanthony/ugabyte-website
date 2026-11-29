@@ -24,7 +24,7 @@ export const FAQSection: React.FC = () => {
     },
     {
       q: "How do I install the UgaByte App?",
-      a: "Tap 'Install App' anywhere on this page for one-tap installation to your phone, or tap 'Open Web App' directly in your browser.",
+      a: "Tap 'Install App' anywhere on this page to launch Google Chrome and install the full-screen UgaByte app without a browser bar, or tap 'Open Web App' directly.",
     },
     {
       q: "How do I contact UgaByte?",
@@ -66,13 +66,13 @@ export const FAQSection: React.FC = () => {
         <button
           type="button"
           onClick={toggleAll}
-          className="self-center sm:self-auto text-xs font-semibold text-[#8E98A8] hover:text-[#cef11c] transition-colors px-3 py-1.5 rounded-lg border border-[#232936]/80 hover:border-[#323B4E]"
+          className="self-center sm:self-auto text-xs font-semibold text-[#A1A1AA] hover:text-[#cef11c] transition-colors py-1 hover:underline"
         >
           {allExpanded ? "Collapse all" : "Expand all"}
         </button>
       </div>
 
-      <div className="border-y border-[#232936]/80 divide-y divide-[#232936]/80">
+      <div className="border-y border-[#242424] divide-y divide-[#242424]">
         {faqs.map((faq, idx) => {
           const isOpen = openIndices.includes(idx);
           const panelId = `faq-panel-${idx}`;
@@ -89,7 +89,7 @@ export const FAQSection: React.FC = () => {
               >
                 <span>{faq.q}</span>
                 <ChevronDown
-                  className={`w-4 h-4 sm:w-5 sm:h-5 text-[#8E98A8] transition-transform duration-200 shrink-0 ml-4 ${
+                  className={`w-4 h-4 sm:w-5 sm:h-5 text-[#A1A1AA] transition-transform duration-200 shrink-0 ml-4 ${
                     isOpen ? "rotate-180 text-[#cef11c]" : ""
                   }`}
                 />
@@ -100,7 +100,7 @@ export const FAQSection: React.FC = () => {
                   id={panelId}
                   role="region"
                   aria-labelledby={buttonId}
-                  className="pb-5 text-xs sm:text-sm text-[#8E98A8] leading-relaxed pr-8"
+                  className="pb-5 text-xs sm:text-sm text-[#A1A1AA] leading-relaxed pr-8"
                 >
                   {faq.a}
                 </div>

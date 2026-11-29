@@ -41,7 +41,7 @@ const PillarImage: React.FC<PillarImageProps> = ({
 
   if (failed) {
     return (
-      <div className="w-full h-full bg-gradient-to-br from-[#181C26] via-[#12151C] to-[#090A0E] flex flex-col items-center justify-center p-4 text-center">
+      <div className="w-full h-full bg-gradient-to-br from-[#1B1B1B] via-[#141414] to-[#080808] flex flex-col items-center justify-center p-4 text-center">
         <MapPin className="w-6 h-6 text-[#cef11c] mb-1.5" />
         <span className="text-xs font-bold text-[#FFFFFF]">{label}</span>
       </div>
@@ -96,31 +96,30 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
 
   return (
     <section
-      className="py-16 sm:py-24 scroll-mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-[#232936]/80"
+      className="py-16 sm:py-24 scroll-mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-[#242424]"
       id="features"
     >
       {/* Section Header */}
-      <div className="text-center max-w-xl mx-auto mb-10 sm:mb-14 space-y-2">
+      <div className="text-center max-w-xl mx-auto mb-12 sm:mb-16 space-y-2">
         <span className="text-[11px] font-bold text-[#cef11c] uppercase tracking-widest">
           Campus Ecosystem
         </span>
         <h2 className="text-2xl xs:text-3xl sm:text-4xl font-extrabold text-[#FFFFFF] tracking-tight text-balance">
           Four Core Pillars
         </h2>
-        <p className="text-xs sm:text-sm text-[#8E98A8] leading-relaxed">
+        <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed">
           Save money, trade safely, attend events, and earn across campus.
         </p>
       </div>
 
-      {/* Minimalist Bento Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 items-stretch">
+      {/* Open Asymmetric Editorial Grid (No Outer Card Boxes) */}
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-12 sm:gap-y-14 items-stretch">
         {/* Pillar 1: Deals & Food (Col-Span 7) */}
-        <div className="md:col-span-7 bg-[#12151C] border border-[#232936]/80 hover:border-[#323B4E] rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-colors duration-200 relative overflow-hidden group">
+        <article className="md:col-span-7 border-t-2 border-[#242424] hover:border-[#cef11c]/80 pt-5 flex flex-col justify-between transition-colors duration-200 group">
           <div>
-            {/* Clean Unboxed Header Row */}
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-[11px] font-semibold tracking-wider uppercase text-[#8E98A8]">
-                01 <span aria-hidden="true" className="mx-1 text-[#8E98A8]/50">·</span> Flash Drops &amp; Food
+            <div className="flex items-center justify-between mb-2.5">
+              <span className="text-[11px] font-semibold tracking-wider uppercase text-[#A1A1AA]">
+                01 <span aria-hidden="true" className="mx-1 text-[#A1A1AA]/50">·</span> Flash Drops &amp; Food
               </span>
               <button
                 type="button"
@@ -132,7 +131,7 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
                     "student-deals-uganda"
                   )
                 }
-                className="w-8 h-8 rounded-full text-[#8E98A8] hover:text-[#cef11c] hover:bg-[#181C26] flex items-center justify-center transition-colors"
+                className="p-1.5 rounded-full text-[#A1A1AA] hover:text-[#cef11c] transition-colors"
                 title="Share this deal"
                 aria-label="Share this deal"
               >
@@ -147,12 +146,12 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
             <h3 className="text-lg sm:text-xl font-bold text-[#FFFFFF] tracking-tight mb-1.5">
               Student Deals &amp; Campus Food
             </h3>
-            <p className="text-xs sm:text-sm text-[#8E98A8] leading-relaxed mb-5">
+            <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed mb-5">
               Verified meal drops, café combos, printing discounts, and hostel offers near campus.
             </p>
 
-            {/* Showcase Visual Preview */}
-            <div className="relative rounded-xl overflow-hidden border border-[#232936]/80 bg-[#090A0E] mb-5">
+            {/* Unboxed Clean Media Preview */}
+            <div className="relative rounded-xl overflow-hidden bg-[#141414] mb-5">
               <div className="aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden relative">
                 <PillarImage
                   src={featuredDeal?.image || topDealImg}
@@ -162,7 +161,7 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent pointer-events-none" />
                 <div className="absolute top-3 left-3 z-10">
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider card-media-badge-warning bg-[#FFA800] text-[#090A0E] px-2.5 py-1 rounded-md shadow-sm">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider card-media-badge-warning bg-[#FFA800] text-[#080808] px-2.5 py-1 rounded-md shadow-sm">
                     {featuredDeal?.discount || "42% OFF DROP"}
                   </span>
                 </div>
@@ -210,13 +209,13 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
             </div>
           </div>
 
-          {/* Action Row */}
-          <div className="pt-3 border-t border-[#232936]/60 flex items-center justify-between gap-3">
+          {/* Clean Action Row */}
+          <div className="flex items-center justify-between gap-4">
             <a
               href={UGABYTE_APP_LINKS.deals}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 min-h-[38px] rounded-full bg-[#cef11c] text-[#090A0E] text-xs font-bold tracking-tight hover:brightness-105 active:scale-95 transition-all inline-flex items-center gap-1.5"
+              className="px-4 py-2 min-h-[38px] rounded-full bg-[#cef11c] text-[#080808] text-xs font-bold tracking-tight hover:brightness-105 active:scale-95 transition-all inline-flex items-center gap-1.5"
               title="Claim Deal in UgaByte App"
             >
               <span>View in App</span>
@@ -225,22 +224,21 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
             <a
               href="/student-deals-uganda"
               onClick={(e) => onNavigateCategory?.("student-deals-uganda", e)}
-              className="group/guide px-3.5 py-2 min-h-[38px] rounded-full border border-[#323B4E] hover:border-[#cef11c] hover:bg-[#181C26] text-[#e3e2e8] hover:text-[#cef11c] text-xs font-semibold transition-all inline-flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#cef11c]"
+              className="group/guide py-2 text-[#E4E4E7] hover:text-[#cef11c] text-xs font-semibold transition-colors inline-flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#cef11c]"
             >
               <BookOpen className="w-3.5 h-3.5 text-[#cef11c] shrink-0" />
               <span>Deals Guide</span>
               <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/guide:translate-x-0.5" />
             </a>
           </div>
-        </div>
+        </article>
 
         {/* Pillar 2: Peer Marketplace (Col-Span 5) */}
-        <div className="md:col-span-5 bg-[#12151C] border border-[#232936]/80 hover:border-[#323B4E] rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-colors duration-200 relative overflow-hidden group">
+        <article className="md:col-span-5 border-t-2 border-[#242424] hover:border-[#cef11c]/80 pt-5 flex flex-col justify-between transition-colors duration-200 group">
           <div>
-            {/* Clean Unboxed Header Row */}
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-[11px] font-semibold tracking-wider uppercase text-[#8E98A8]">
-                02 <span aria-hidden="true" className="mx-1 text-[#8E98A8]/50">·</span> Zero-Fee Trading
+            <div className="flex items-center justify-between mb-2.5">
+              <span className="text-[11px] font-semibold tracking-wider uppercase text-[#A1A1AA]">
+                02 <span aria-hidden="true" className="mx-1 text-[#A1A1AA]/50">·</span> Zero-Fee Trading
               </span>
               <span className="text-[11px] font-semibold text-[#cef11c]">
                 0% Fee
@@ -250,12 +248,11 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
             <h3 className="text-lg sm:text-xl font-bold text-[#FFFFFF] tracking-tight mb-1.5">
               Peer Marketplace
             </h3>
-            <p className="text-xs sm:text-sm text-[#8E98A8] leading-relaxed mb-5">
+            <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed mb-5">
               Buy and sell laptops, calculators, books, and hostel gear directly.
             </p>
 
-            {/* Showcase Visual Preview */}
-            <div className="relative rounded-xl overflow-hidden border border-[#232936]/80 bg-[#090A0E] mb-5">
+            <div className="relative rounded-xl overflow-hidden bg-[#141414] mb-5">
               <div className="aspect-[16/10] w-full overflow-hidden relative">
                 <PillarImage
                   src={topProducts[0]?.image || topProductImg}
@@ -297,13 +294,12 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
             </div>
           </div>
 
-          {/* Action Row */}
-          <div className="pt-3 border-t border-[#232936]/60 flex items-center justify-between gap-3">
+          <div className="flex items-center justify-between gap-4">
             <a
               href={UGABYTE_APP_LINKS.marketplace}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 min-h-[38px] rounded-full bg-[#181C26] hover:bg-[#232936] border border-[#232936] hover:border-[#cef11c]/40 text-[#cef11c] text-xs font-bold tracking-tight active:scale-95 transition-all inline-flex items-center gap-1.5"
+              className="py-2 text-[#cef11c] hover:underline text-xs font-bold tracking-tight transition-all inline-flex items-center gap-1.5"
               title="Browse Marketplace in Web App"
             >
               <span>View in App</span>
@@ -312,22 +308,21 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
             <a
               href="/student-marketplace-uganda"
               onClick={(e) => onNavigateCategory?.("student-marketplace-uganda", e)}
-              className="group/guide px-3.5 py-2 min-h-[38px] rounded-full border border-[#323B4E] hover:border-[#cef11c] hover:bg-[#181C26] text-[#e3e2e8] hover:text-[#cef11c] text-xs font-semibold transition-all inline-flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#cef11c]"
+              className="group/guide py-2 text-[#E4E4E7] hover:text-[#cef11c] text-xs font-semibold transition-colors inline-flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#cef11c]"
             >
               <BookOpen className="w-3.5 h-3.5 text-[#cef11c] shrink-0" />
               <span>Market Guide</span>
               <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/guide:translate-x-0.5" />
             </a>
           </div>
-        </div>
+        </article>
 
         {/* Pillar 3: Campus Events (Col-Span 5) */}
-        <div className="md:col-span-5 bg-[#12151C] border border-[#232936]/80 hover:border-[#323B4E] rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-colors duration-200 relative overflow-hidden group">
+        <article className="md:col-span-5 border-t-2 border-[#242424] hover:border-[#cef11c]/80 pt-5 flex flex-col justify-between transition-colors duration-200 group">
           <div>
-            {/* Clean Unboxed Header Row */}
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-[11px] font-semibold tracking-wider uppercase text-[#8E98A8]">
-                03 <span aria-hidden="true" className="mx-1 text-[#8E98A8]/50">·</span> Campus Events
+            <div className="flex items-center justify-between mb-2.5">
+              <span className="text-[11px] font-semibold tracking-wider uppercase text-[#A1A1AA]">
+                03 <span aria-hidden="true" className="mx-1 text-[#A1A1AA]/50">·</span> Campus Events
               </span>
               <span className="text-[11px] font-semibold text-[#cef11c]">
                 Verified
@@ -337,12 +332,11 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
             <h3 className="text-lg sm:text-xl font-bold text-[#FFFFFF] tracking-tight mb-1.5">
               Campus Events &amp; Hubs
             </h3>
-            <p className="text-xs sm:text-sm text-[#8E98A8] leading-relaxed mb-5">
+            <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed mb-5">
               Hackathons, career fairs, guild nights, and university sports across Uganda.
             </p>
 
-            {/* Showcase Visual Preview */}
-            <div className="relative rounded-xl overflow-hidden border border-[#232936]/80 bg-[#090A0E] mb-5">
+            <div className="relative rounded-xl overflow-hidden bg-[#141414] mb-5">
               <div className="aspect-[16/10] w-full overflow-hidden relative">
                 <PillarImage
                   src={featuredEvent?.image || topEventImg}
@@ -386,13 +380,12 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
             </div>
           </div>
 
-          {/* Action Row */}
-          <div className="pt-3 border-t border-[#232936]/60 flex items-center justify-between gap-3">
+          <div className="flex items-center justify-between gap-4">
             <a
               href={UGABYTE_APP_LINKS.events}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 min-h-[38px] rounded-full bg-[#181C26] hover:bg-[#232936] border border-[#232936] hover:border-[#cef11c]/40 text-[#cef11c] text-xs font-bold tracking-tight active:scale-95 transition-all inline-flex items-center gap-1.5"
+              className="py-2 text-[#cef11c] hover:underline text-xs font-bold tracking-tight transition-all inline-flex items-center gap-1.5"
               title="Explore Events in Web App"
             >
               <span>View in App</span>
@@ -401,22 +394,21 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
             <a
               href="/campus-events-uganda"
               onClick={(e) => onNavigateCategory?.("campus-events-uganda", e)}
-              className="group/guide px-3.5 py-2 min-h-[38px] rounded-full border border-[#323B4E] hover:border-[#cef11c] hover:bg-[#181C26] text-[#e3e2e8] hover:text-[#cef11c] text-xs font-semibold transition-all inline-flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#cef11c]"
+              className="group/guide py-2 text-[#E4E4E7] hover:text-[#cef11c] text-xs font-semibold transition-colors inline-flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#cef11c]"
             >
               <BookOpen className="w-3.5 h-3.5 text-[#cef11c] shrink-0" />
               <span>Events Guide</span>
               <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/guide:translate-x-0.5" />
             </a>
           </div>
-        </div>
+        </article>
 
         {/* Pillar 4: Gigs & Internships (Col-Span 7) */}
-        <div className="md:col-span-7 bg-[#12151C] border border-[#232936]/80 hover:border-[#323B4E] rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-colors duration-200 relative overflow-hidden group">
+        <article className="md:col-span-7 border-t-2 border-[#242424] hover:border-[#cef11c]/80 pt-5 flex flex-col justify-between transition-colors duration-200 group">
           <div>
-            {/* Clean Unboxed Header Row */}
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-[11px] font-semibold tracking-wider uppercase text-[#8E98A8]">
-                04 <span aria-hidden="true" className="mx-1 text-[#8E98A8]/50">·</span> Gigs &amp; Freelance
+            <div className="flex items-center justify-between mb-2.5">
+              <span className="text-[11px] font-semibold tracking-wider uppercase text-[#A1A1AA]">
+                04 <span aria-hidden="true" className="mx-1 text-[#A1A1AA]/50">·</span> Gigs &amp; Freelance
               </span>
               <span className="text-[11px] font-semibold text-[#cef11c]">
                 Paid Work
@@ -426,12 +418,11 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
             <h3 className="text-lg sm:text-xl font-bold text-[#FFFFFF] tracking-tight mb-1.5">
               Gigs &amp; Student Internships
             </h3>
-            <p className="text-xs sm:text-sm text-[#8E98A8] leading-relaxed mb-5">
+            <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed mb-5">
               Paid campus gigs, freelance student services, and verified internships.
             </p>
 
-            {/* Showcase Visual Preview */}
-            <div className="relative rounded-xl overflow-hidden border border-[#232936]/80 bg-[#090A0E] mb-5">
+            <div className="relative rounded-xl overflow-hidden bg-[#141414] mb-5">
               <div className="aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden relative">
                 <PillarImage
                   src={topGigs[0]?.image || topGigImg}
@@ -441,7 +432,7 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent pointer-events-none" />
                 <div className="absolute top-3 left-3 z-10">
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider card-media-badge-warning bg-[#FFA800] text-[#090A0E] px-2.5 py-1 rounded-md shadow-sm">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider card-media-badge-warning bg-[#FFA800] text-[#080808] px-2.5 py-1 rounded-md shadow-sm">
                     {topGigs[0]?.discount || "PAID OPPORTUNITY"}
                   </span>
                 </div>
@@ -478,13 +469,12 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
             </div>
           </div>
 
-          {/* Action Row */}
-          <div className="pt-3 border-t border-[#232936]/60 flex items-center justify-between gap-3">
+          <div className="flex items-center justify-between gap-4">
             <a
               href={UGABYTE_APP_LINKS.opportunities}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 min-h-[38px] rounded-full bg-[#cef11c] text-[#090A0E] text-xs font-bold tracking-tight hover:brightness-105 active:scale-95 transition-all inline-flex items-center gap-1.5"
+              className="px-4 py-2 min-h-[38px] rounded-full bg-[#cef11c] text-[#080808] text-xs font-bold tracking-tight hover:brightness-105 active:scale-95 transition-all inline-flex items-center gap-1.5"
               title="Explore Gigs in Web App"
             >
               <span>View in App</span>
@@ -493,14 +483,14 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
             <a
               href="/student-gigs-uganda"
               onClick={(e) => onNavigateCategory?.("student-gigs-uganda", e)}
-              className="group/guide px-3.5 py-2 min-h-[38px] rounded-full border border-[#323B4E] hover:border-[#cef11c] hover:bg-[#181C26] text-[#e3e2e8] hover:text-[#cef11c] text-xs font-semibold transition-all inline-flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#cef11c]"
+              className="group/guide py-2 text-[#E4E4E7] hover:text-[#cef11c] text-xs font-semibold transition-colors inline-flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#cef11c]"
             >
               <BookOpen className="w-3.5 h-3.5 text-[#cef11c] shrink-0" />
               <span>Gigs Guide</span>
               <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/guide:translate-x-0.5" />
             </a>
           </div>
-        </div>
+        </article>
       </div>
     </section>
   );

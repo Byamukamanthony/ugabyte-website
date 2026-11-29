@@ -70,9 +70,9 @@ export const Footer: React.FC<FooterProps> = ({
   onNavigateCategory,
 }) => {
   return (
-    <footer className="w-full bg-[#090A0E] border-t border-[#232936]/80 pt-12 sm:pt-16 pb-20 sm:pb-12">
+    <footer className="w-full bg-[#080808] border-t border-[#242424] pt-12 sm:pt-16 pb-20 sm:pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-4 lg:grid-cols-12 gap-3 sm:gap-6 lg:gap-8 pb-8 sm:pb-10 border-b border-[#232936]/70">
+        <div className="grid grid-cols-4 lg:grid-cols-12 gap-3 sm:gap-6 lg:gap-8 pb-8 sm:pb-10 border-b border-[#242424]">
           {/* Brand Column */}
           <div className="col-span-4 lg:col-span-4 space-y-3 pb-4 lg:pb-0">
             <a
@@ -82,7 +82,7 @@ export const Footer: React.FC<FooterProps> = ({
             >
               <UgaByteLogo className="h-7 sm:h-8" />
             </a>
-            <p className="text-xs sm:text-sm text-[#8E98A8] max-w-xs leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#A1A1AA] max-w-xs leading-relaxed">
               Campus deals, zero-fee trading, events, and gigs for students in Uganda.
             </p>
           </div>
@@ -92,7 +92,7 @@ export const Footer: React.FC<FooterProps> = ({
             <h5 className="text-[11px] font-bold uppercase tracking-wider text-[#FFFFFF]">
               Guides
             </h5>
-            <ul className="space-y-1.5 text-xs text-[#e3e2e8]">
+            <ul className="space-y-1.5 text-xs text-[#E4E4E7]">
               {CATEGORY_PAGE_LIST.map((cat) => (
                 <li key={cat.slug}>
                   <a
@@ -112,7 +112,7 @@ export const Footer: React.FC<FooterProps> = ({
             <h5 className="text-[11px] font-bold uppercase tracking-wider text-[#FFFFFF]">
               Web App
             </h5>
-            <ul className="space-y-1.5 text-xs text-[#8E98A8]">
+            <ul className="space-y-1.5 text-xs text-[#A1A1AA]">
               <li>
                 <a
                   href={UGABYTE_APP_LINKS.deals}
@@ -165,7 +165,7 @@ export const Footer: React.FC<FooterProps> = ({
             <h5 className="text-[11px] font-bold uppercase tracking-wider text-[#FFFFFF]">
               Get App
             </h5>
-            <ul className="space-y-1.5 text-xs text-[#8E98A8]">
+            <ul className="space-y-1.5 text-xs text-[#A1A1AA]">
               <li>
                 <a
                   href={UGABYTE_WEB_APP_URL}
@@ -194,7 +194,7 @@ export const Footer: React.FC<FooterProps> = ({
             <h5 className="text-[11px] font-bold uppercase tracking-wider text-[#FFFFFF]">
               Policies
             </h5>
-            <ul className="space-y-1.5 text-xs text-[#8E98A8]">
+            <ul className="space-y-1.5 text-xs text-[#A1A1AA]">
               <li>
                 <button
                   type="button"
@@ -236,10 +236,10 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         {/* Official Social Media Platforms */}
-        <div className="py-6 border-b border-[#232936]/70 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="text-xs text-[#8E98A8] flex items-center gap-2">
+        <div className="py-6 border-b border-[#242424] flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="text-xs text-[#A1A1AA] flex items-center gap-2">
             <span>Follow</span>
-            <span className="text-[#e3e2e8] font-medium">{UGABYTE_HANDLE}</span>
+            <span className="text-[#E4E4E7] font-medium">{UGABYTE_HANDLE}</span>
           </div>
 
           <div className="flex items-center gap-2">
@@ -251,7 +251,7 @@ export const Footer: React.FC<FooterProps> = ({
                 rel="noopener noreferrer"
                 aria-label={platform.name}
                 title={platform.name}
-                className="w-9 h-9 rounded-full bg-transparent hover:bg-[#12151C] border border-[#232936]/80 hover:border-[#cef11c]/60 text-[#8E98A8] hover:text-[#cef11c] flex items-center justify-center transition-all active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#cef11c]"
+                className="w-9 h-9 rounded-full bg-transparent hover:bg-[#141414] border border-[#242424] hover:border-[#cef11c]/60 text-[#A1A1AA] hover:text-[#cef11c] flex items-center justify-center transition-all active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#cef11c]"
               >
                 <PlatformIcon id={platform.id} className="w-4 h-4" />
               </a>
@@ -260,12 +260,12 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         {/* Bottom copyright, campus coverage & Back to top */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-[#8E98A8]/80 gap-3 text-center sm:text-left">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-[#A1A1AA]/80 gap-3 text-center sm:text-left">
           <div>&copy; 2026 UgaByte · MAK · MUBS · KYU · Kampala</div>
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8E98A8] hover:text-[#cef11c] transition-colors px-3 py-1.5 rounded-full border border-[#232936]/80 hover:border-[#cef11c]/50"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#A1A1AA] hover:text-[#cef11c] transition-colors py-1"
           >
             <span>Back to top</span>
             <ArrowUp className="w-3.5 h-3.5 text-[#cef11c]" />

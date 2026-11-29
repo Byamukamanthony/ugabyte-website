@@ -54,7 +54,7 @@ export const Hero: React.FC<HeroProps> = ({
       ref={sectionRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="relative min-h-[72vh] sm:min-h-[76vh] flex items-center justify-center overflow-hidden bg-[#090A0E] border-b border-[#232936]/80 pt-28 md:pt-28 pb-16 sm:pb-24"
+      className="relative min-h-[72vh] sm:min-h-[76vh] flex items-center justify-center overflow-hidden bg-[#080808] border-b border-[#242424] pt-28 md:pt-28 pb-16 sm:pb-24"
     >
       {/* Subtle Interactive Architectural Grid & Cursor Spotlight on Solid Canvas */}
       <div
@@ -72,18 +72,18 @@ export const Hero: React.FC<HeroProps> = ({
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center justify-center w-full">
         {/* Display Headline */}
         <h1 className="text-[32px] xs:text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-[#FFFFFF] max-w-3xl mb-4 sm:mb-5 leading-[1.1] sm:leading-[1.06] text-balance">
-          <span className="block text-2xl xs:text-3xl sm:text-4xl font-extrabold tracking-tight hero-gradient-text text-transparent bg-clip-text bg-gradient-to-r from-white via-[#e3e2e8] to-[#cef11c] mb-1.5 sm:mb-2 select-none pb-1 sm:pb-2">
+          <span className="block text-2xl xs:text-3xl sm:text-4xl font-extrabold tracking-tight hero-gradient-text text-transparent bg-clip-text bg-gradient-to-r from-white via-[#E4E4E7] to-[#cef11c] mb-1.5 sm:mb-2 select-none pb-1 sm:pb-2">
             UgaByte
           </span>
           Deals, Market &amp; Events.{" "}
           <br className="hidden sm:inline" />
-          <span className="hero-gradient-text text-transparent bg-clip-text bg-gradient-to-r from-white via-[#e3e2e8] to-[#cef11c]">
+          <span className="hero-gradient-text text-transparent bg-clip-text bg-gradient-to-r from-white via-[#E4E4E7] to-[#cef11c]">
             For Students in Uganda.
           </span>
         </h1>
 
         {/* Subtitle */}
-        <p className="text-sm sm:text-base text-[#8E98A8] max-w-lg mx-auto mb-7 sm:mb-9 leading-relaxed px-2">
+        <p className="text-sm sm:text-base text-[#A1A1AA] max-w-lg mx-auto mb-7 sm:mb-9 leading-relaxed px-2">
           Verified campus deals, affordable food, zero-fee student trading, events, and gigs across Uganda.
         </p>
 
@@ -94,7 +94,7 @@ export const Hero: React.FC<HeroProps> = ({
             target="_blank"
             rel="noopener noreferrer"
             onClick={onOpenWebApp}
-            className="w-full sm:w-auto px-7 py-3.5 min-h-[46px] rounded-full bg-[#cef11c] text-[#090A0E] text-sm font-bold tracking-tight glow-lime hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#cef11c]"
+            className="w-full sm:w-auto px-7 py-3.5 min-h-[46px] rounded-full bg-[#cef11c] text-[#080808] text-sm font-bold tracking-tight glow-lime hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#cef11c]"
           >
             <Globe className="w-4 h-4 stroke-[2.25]" />
             <span>Open Web App</span>
@@ -104,7 +104,7 @@ export const Hero: React.FC<HeroProps> = ({
             type="button"
             onClick={onInstallApp}
             title="Install UgaByte App to your phone via Google Chrome"
-            className="w-full sm:w-auto px-7 py-3.5 min-h-[46px] rounded-full bg-[#12151C] hover:bg-[#181C26] border border-[#232936] hover:border-[#323B4E] text-[#FFFFFF] text-sm font-semibold tracking-tight active:scale-[0.98] transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#cef11c]"
+            className="w-full sm:w-auto px-7 py-3.5 min-h-[46px] rounded-full bg-[#141414] hover:bg-[#1B1B1B] border border-[#242424] hover:border-[#363636] text-[#FFFFFF] text-sm font-semibold tracking-tight active:scale-[0.98] transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#cef11c]"
           >
             <Download className="w-4 h-4 text-[#cef11c]" />
             <span>Install App</span>
@@ -116,7 +116,7 @@ export const Hero: React.FC<HeroProps> = ({
           <button
             type="button"
             onClick={handleShareUgaByte}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs text-[#8E98A8] hover:text-[#cef11c] font-medium transition-colors active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#cef11c] rounded"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs text-[#A1A1AA] hover:text-[#cef11c] font-medium transition-colors active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#cef11c] rounded"
             title="Share UgaByte"
           >
             {sharedCopied ? (
@@ -134,21 +134,21 @@ export const Hero: React.FC<HeroProps> = ({
         </div>
 
         {/* Clean Architectural Metric Row */}
-        <div className="w-full max-w-2xl pt-6 sm:pt-8 border-t border-[#232936]/70 grid grid-cols-3 gap-2 sm:gap-6 text-center">
+        <div className="w-full max-w-2xl pt-6 sm:pt-8 border-t border-[#242424] grid grid-cols-3 gap-2 sm:gap-6 text-center">
           <div className="flex flex-col items-center">
             <span className="text-xl sm:text-3xl font-extrabold text-[#cef11c] tracking-tight tabular-nums">
               98%
             </span>
-            <span className="text-[11px] sm:text-xs font-medium text-[#8E98A8] mt-1">
+            <span className="text-[11px] sm:text-xs font-medium text-[#A1A1AA] mt-1">
               Peer Trust
             </span>
           </div>
 
-          <div className="flex flex-col items-center border-x border-[#232936]/70 px-2">
+          <div className="flex flex-col items-center border-x border-[#242424] px-2">
             <span className="text-xl sm:text-3xl font-extrabold text-[#FFFFFF] tracking-tight tabular-nums">
               3+ Hubs
             </span>
-            <span className="text-[11px] sm:text-xs font-medium text-[#8E98A8] mt-1 truncate max-w-full">
+            <span className="text-[11px] sm:text-xs font-medium text-[#A1A1AA] mt-1 truncate max-w-full">
               MAK · MUBS · KYU
             </span>
           </div>
@@ -157,7 +157,7 @@ export const Hero: React.FC<HeroProps> = ({
             <span className="text-xl sm:text-3xl font-extrabold text-[#cef11c] tracking-tight tabular-nums">
               UGX 0
             </span>
-            <span className="text-[11px] sm:text-xs font-medium text-[#8E98A8] mt-1">
+            <span className="text-[11px] sm:text-xs font-medium text-[#A1A1AA] mt-1">
               Listing Fee
             </span>
           </div>

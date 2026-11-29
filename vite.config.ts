@@ -11,42 +11,8 @@ export default defineConfig(() => {
       tailwindcss(),
       VitePWA({
         registerType: 'prompt',
-        manifestFilename: 'site.webmanifest',
+        manifest: false,
         includeManifestIcons: false,
-        manifest: {
-          id: '/',
-          name: 'UgaByte',
-          short_name: 'UgaByte',
-          description:
-            'UgaByte connects students across Uganda with verified campus deals, affordable local food, a zero-fee marketplace, university events, and opportunities.',
-          theme_color: '#090A0E',
-          background_color: '#090A0E',
-          display: 'standalone',
-          orientation: 'portrait-primary',
-          start_url: '/?pwa=1',
-          scope: '/',
-          prefer_related_applications: false,
-          icons: [
-            {
-              src: '/android-chrome-192x192.png',
-              sizes: '192x192',
-              type: 'image/png',
-              purpose: 'any',
-            },
-            {
-              src: '/android-chrome-512x512.png',
-              sizes: '512x512',
-              type: 'image/png',
-              purpose: 'any',
-            },
-            {
-              src: '/pwa-maskable-512x512.png',
-              sizes: '512x512',
-              type: 'image/png',
-              purpose: 'maskable',
-            },
-          ],
-        },
         workbox: {
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
           globIgnores: ['**/*.apk', '**/og-image.png'],

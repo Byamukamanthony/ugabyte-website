@@ -1,18 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --color-surface-base: #090A0E;
-  --color-surface: #121317;
-  --color-surface-card: #12151C;
-  --color-surface-elevated: #181C26;
-  --color-border-subtle: #232936;
-  --color-border-strong: #323B4E;
+  --color-surface-base: #080808;
+  --color-surface: #0F0F0F;
+  --color-surface-card: #141414;
+  --color-surface-elevated: #1B1B1B;
+  --color-border-subtle: #242424;
+  --color-border-strong: #363636;
   --color-primary-container: #cef11c;
   --color-primary-dim: #b4d400;
   --color-accent-warning: #FFA800;
   --color-text-primary: #FFFFFF;
-  --color-text-muted: #8E98A8;
-  --color-on-surface: #e3e2e8;
+  --color-text-muted: #A1A1AA;
+  --color-on-surface: #E4E4E7;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-serif: 'Playfair Display', Georgia, Cambria, "Times New Roman", Times, serif;
 }
@@ -25,7 +25,7 @@
     box-shadow: 0 0 12px rgba(206, 241, 28, 0.1);
   }
   .shadow-elegant {
-    box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.65);
   }
   .pb-safe {
     padding-bottom: env(safe-area-inset-bottom, 16px);
@@ -119,59 +119,62 @@ html.light body {
 }
 
 /* Structural Background Surfaces */
-html.light .bg-\[\#090A0E\] {
+html.light .bg-\[\#080808\] {
   background-color: #F8FAFC !important;
 }
-html.light .bg-\[\#090A0E\]\/95,
-html.light .bg-\[\#090A0E\]\/92,
-html.light .bg-\[\#090A0E\]\/90,
-html.light .bg-\[\#090A0E\]\/85,
-html.light .bg-\[\#090A0E\]\/80,
-html.light .bg-\[\#090A0E\]\/75 {
+html.light .bg-\[\#080808\]\/95,
+html.light .bg-\[\#080808\]\/92,
+html.light .bg-\[\#080808\]\/90,
+html.light .bg-\[\#080808\]\/85,
+html.light .bg-\[\#080808\]\/80,
+html.light .bg-\[\#080808\]\/75 {
   background-color: rgba(255, 255, 255, 0.95) !important;
 }
-html.light .bg-\[\#121317\] {
+html.light .bg-\[\#0F0F0F\] {
   background-color: #F1F5F9 !important;
 }
-html.light .bg-\[\#12151C\] {
+html.light .bg-\[\#141414\] {
   background-color: #FFFFFF !important;
   box-shadow: 0 2px 14px -2px rgba(15, 23, 42, 0.06);
 }
-html.light .bg-\[\#12151C\]\/95,
-html.light .bg-\[\#12151C\]\/90,
-html.light .bg-\[\#12151C\]\/80 {
+html.light .bg-\[\#141414\]\/95,
+html.light .bg-\[\#141414\]\/90,
+html.light .bg-\[\#141414\]\/80 {
   background-color: rgba(255, 255, 255, 0.96) !important;
 }
-html.light .bg-\[\#181C26\] {
+html.light .bg-\[\#1B1B1B\] {
   background-color: #F8FAFC !important;
 }
-html.light .hover\:bg-\[\#232936\]:hover,
-html.light .hover\:bg-\[\#181C26\]:hover,
-html.light .hover\:bg-\[\#12151C\]:hover {
+html.light .hover\:bg-\[\#242424\]:hover,
+html.light .hover\:bg-\[\#1B1B1B\]:hover,
+html.light .hover\:bg-\[\#141414\]:hover {
   background-color: #E2E8F0 !important;
 }
 
 /* Border Contrasts */
-html.light .border-\[\#232936\],
-html.light .border-\[\#232936\]\/80,
-html.light .border-\[\#232936\]\/70,
-html.light .border-\[\#232936\]\/60,
-html.light .border-\[\#232936\]\/50,
-html.light .border-\[\#232936\]\/40,
-html.light .divide-\[\#232936\] > :not([hidden]) ~ :not([hidden]),
-html.light .divide-\[\#232936\]\/80 > :not([hidden]) ~ :not([hidden]),
-html.light .divide-\[\#232936\]\/70 > :not([hidden]) ~ :not([hidden]) {
+html.light .border-\[\#242424\],
+html.light .border-\[\#242424\]\/80,
+html.light .border-\[\#242424\]\/70,
+html.light .border-\[\#242424\]\/60,
+html.light .border-\[\#242424\]\/50,
+html.light .border-\[\#242424\]\/40,
+html.light .divide-\[\#242424\] > :not([hidden]) ~ :not([hidden]),
+html.light .divide-\[\#242424\]\/80 > :not([hidden]) ~ :not([hidden]),
+html.light .divide-\[\#242424\]\/70 > :not([hidden]) ~ :not([hidden]) {
   border-color: #E2E8F0 !important;
 }
-html.light .border-\[\#323B4E\],
-html.light .hover\:border-\[\#323B4E\]:hover {
+html.light .border-\[\#363636\],
+html.light .hover\:border-\[\#363636\]:hover {
   border-color: #CBD5E1 !important;
 }
+html.light .border-\[\#cef11c\],
 html.light .border-\[\#cef11c\]\/30,
 html.light .border-\[\#cef11c\]\/40,
 html.light .border-\[\#cef11c\]\/50,
 html.light .border-\[\#cef11c\]\/60,
-html.light .hover\:border-\[\#cef11c\]:hover {
+html.light .border-\[\#cef11c\]\/80,
+html.light .hover\:border-\[\#cef11c\]:hover,
+html.light .hover\:border-\[\#cef11c\]\/80:hover {
   border-color: #65A30D !important;
 }
 
@@ -230,16 +233,16 @@ html.light .ticker-mask-right {
 
 /* Typography High-Contrast in Light Mode */
 html.light .text-\[\#FFFFFF\],
-html.light .text-\[\#e3e2e8\] {
+html.light .text-\[\#E4E4E7\] {
   color: #0F172A !important;
 }
 html.light .hover\:text-\[\#FFFFFF\]:hover {
   color: #0F172A !important;
 }
-html.light .text-\[\#8E98A8\],
-html.light .text-\[\#8E98A8\]\/80,
-html.light .text-\[\#8E98A8\]\/75 {
-  color: #334155 !important; /* Slate-700: High WCAG AA 8.5:1 contrast */
+html.light .text-\[\#A1A1AA\],
+html.light .text-\[\#A1A1AA\]\/80,
+html.light .text-\[\#A1A1AA\]\/75 {
+  color: #334155 !important; /* High WCAG AA 8.5:1 contrast */
 }
 
 /* Semantic Error Readability in Light Mode */
@@ -283,7 +286,7 @@ html.light .bg-\[\#cef11c\]\/20 {
 /* Action Buttons */
 html.light .bg-\[\#cef11c\] {
   background-color: #cef11c !important;
-  color: #090A0E !important;
+  color: #080808 !important;
   border: 1px solid rgba(15, 23, 42, 0.15) !important;
   box-shadow: 0 4px 14px rgba(132, 204, 22, 0.3) !important;
 }
@@ -292,23 +295,6 @@ html.light .bg-\[\#cef11c\] {
 html.light header {
   background-color: rgba(255, 255, 255, 0.95) !important;
   border-color: #E2E8F0 !important;
-}
-
-/* Download Section Card in Light Mode */
-html.light #download > div {
-  background: #FFFFFF !important;
-  border-color: #E2E8F0 !important;
-  box-shadow: 0 4px 25px -4px rgba(15, 23, 42, 0.08) !important;
-}
-html.light #download code {
-  color: #0F172A !important;
-}
-
-/* Sellers Section Card in Light Mode */
-html.light #sellers > div {
-  background: #FFFFFF !important;
-  border-color: #E2E8F0 !important;
-  box-shadow: 0 4px 25px -4px rgba(15, 23, 42, 0.08) !important;
 }
 
 /* Modals & Dialogs in Light Mode */
@@ -369,11 +355,11 @@ html.light [role="status"][aria-live="polite"] h4 {
    100% luminous, crystal-clear, and high-contrast in Light Mode
    ========================================================================== */
 .card-media-overlay {
-  background: linear-gradient(to top, rgba(9, 10, 14, 0.94) 0%, rgba(9, 10, 14, 0.72) 65%, transparent 100%) !important;
+  background: linear-gradient(to top, rgba(8, 8, 8, 0.94) 0%, rgba(8, 8, 8, 0.72) 65%, transparent 100%) !important;
 }
 
 html.light .card-media-overlay {
-  background: linear-gradient(to top, rgba(9, 10, 14, 0.96) 0%, rgba(9, 10, 14, 0.78) 65%, transparent 100%) !important;
+  background: linear-gradient(to top, rgba(8, 8, 8, 0.96) 0%, rgba(8, 8, 8, 0.78) 65%, transparent 100%) !important;
 }
 
 html.light .card-media-overlay h4,
@@ -405,13 +391,12 @@ html.light .card-media-overlay .media-strikethrough {
 
 html.light .card-media-badge-warning {
   background-color: #FFA800 !important;
-  color: #090A0E !important;
+  color: #080808 !important;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4) !important;
 }
 
 html.light .card-media-badge-lime {
   background-color: #CEF11C !important;
-  color: #090A0E !important;
+  color: #080808 !important;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4) !important;
 }
-
