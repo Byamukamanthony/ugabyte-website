@@ -85,8 +85,4 @@ export const UGABYTE_APP_META = {
 export const BRAND_ASSETS = {
   icon: "/assets/aistudio/ugabyte_icon_29c10976.png",
   logo: "/assets/aistudio/ugabyte_icon_29c10976.png",
-  heroPortrait:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuAtXafFzie9FAs8hKzkGlirs1SPP9pgnFYSn27AQEhT7YXYx53Nmke5BmxJ4LDUVCzuc72Z3f22NKVbxsbBJPVfei4NayASOL7xVXm_inNEmrlR4634T_Go_iYjmZmCK86NAtUB2mdCSjiQ84jlza0o_nHZYYS4PQ3WqXEXTs7NWBGrmJOA2S8FyqqHKUPafDCwvcN3Lda8a1j5dDa92N_xRHuVe2r3rH6_2jJoBmgqNaRN4XfJbT6j",
-  headphonesProduct:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuC0Ug-UBaDTGmCMKshFRWwJxJWL6U4EQqLO3MlBgKOpK4biOyWZ4KSGin5SDbBNxTWtwmO9OSVh12FttcQqk-LzLBcmKoOKeitXH86fPZ4r-cKzoDGCyGFzNEIdV3mtuxEyPUone2oiUTS5VopsDOc7S8wa_89Fzc9-LzbvZ9L9TzVPmwdCCFBSbSQcrpVdSDFr0bUWjkpfG_Dz06C4jX8F-An-yGWdPH9IbtTibXc2ktzIYwr6Oq0z",
 } as const;

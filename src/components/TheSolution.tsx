@@ -11,10 +11,10 @@ import { LiveFeedPayload, EMPTY_LIVE_FEED } from "../services/liveFeed";
 import { UGABYTE_APP_LINKS } from "../config/ugabyte";
 import { CategoryRouteSlug, SITE_ORIGIN } from "../data/seoPages";
 import { shareUgaByteContent } from "../utils/share";
-import topDealImg from "../assets/images/ugabyte_top_deal_1793876710444.jpg";
-import topProductImg from "../assets/images/ugabyte_top_product_1793876722807.jpg";
-import topEventImg from "../assets/images/ugabyte_top_event_1793876734663.jpg";
-import topGigImg from "../assets/images/ugabyte_top_gig_1793876746971.jpg";
+import topDealImg from "../assets/real/pillar-rolex.jpg";
+import topProductImg from "../assets/real/pillar-headphones.jpg";
+import topEventImg from "../assets/real/pillar-event-uganda.jpg";
+import topGigImg from "../assets/real/pillar-gigs-laptop.jpg";
 
 interface TheSolutionProps {
   onClaimDrop?: () => void;
@@ -60,7 +60,7 @@ const PillarImage: React.FC<PillarImageProps> = ({
           setFailed(true);
         }
       }}
-      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 ease-out"
+      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
       loading="lazy"
     />
   );
@@ -99,7 +99,7 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
       className="py-16 sm:py-24 scroll-mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-[#242424]"
       id="features"
     >
-      {/* Section Header */}
+      {/* Original Centered Section Header */}
       <div className="text-center max-w-xl mx-auto mb-12 sm:mb-16 space-y-2">
         <span className="text-[11px] font-bold text-[#cef11c] uppercase tracking-widest">
           Campus Ecosystem
@@ -112,15 +112,58 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
         </p>
       </div>
 
-      {/* Open Asymmetric Editorial Grid (No Outer Card Boxes) */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-12 sm:gap-y-14 items-stretch">
-        {/* Pillar 1: Deals & Food (Col-Span 7) */}
-        <article className="md:col-span-7 border-t-2 border-[#242424] hover:border-[#cef11c]/80 pt-5 flex flex-col justify-between transition-colors duration-200 group">
-          <div>
-            <div className="flex items-center justify-between mb-2.5">
-              <span className="text-[11px] font-semibold tracking-wider uppercase text-[#A1A1AA]">
-                01 <span aria-hidden="true" className="mx-1 text-[#A1A1AA]/50">·</span> Flash Drops &amp; Food
-              </span>
+      {/* Organized 2x2 Gallery Exhibition Grid (Clean sharp frames + structured typography underneath) */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 lg:gap-x-14 gap-y-14 sm:gap-y-16 items-start">
+        {/* Pillar 01: Deals & Food */}
+        <article className="group flex flex-col">
+          <div className="overflow-hidden border border-[#242424] bg-[#141414] mb-5">
+            <div className="aspect-[16/10] w-full overflow-hidden">
+              <PillarImage
+                src={featuredDeal?.image || topDealImg}
+                fallbackSrc={topDealImg}
+                alt={featuredDeal?.title || "Top Campus Meal Drop on UgaByte"}
+                label="Student Deals & Campus Food"
+              />
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#A1A1AA] mb-2">
+            <span>
+              01 <span aria-hidden="true" className="mx-1 opacity-50">·</span> Flash Drops &amp; Food
+            </span>
+            <span className="text-[#cef11c] font-bold">
+              {featuredDeal?.discount || "42% OFF DROP"}
+            </span>
+          </div>
+
+          <div className="flex items-baseline justify-between gap-4 mb-1.5">
+            <h3 className="text-lg sm:text-xl font-bold text-[#FFFFFF] tracking-tight">
+              Student Deals &amp; Campus Food
+            </h3>
+            <span className="text-sm sm:text-base font-extrabold text-[#cef11c] tabular-nums shrink-0">
+              {featuredDeal?.price || "UGX 3,500"}
+            </span>
+          </div>
+
+          <p className="text-xs sm:text-sm text-[#FFFFFF]/90 font-medium mb-1 truncate">
+            {featuredDeal?.title || "Double Rolex & Fresh Passion Juice"} — {featuredDeal?.location || "Kikoni Gate · Makerere"}
+          </p>
+          <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed mb-5">
+            Verified meal drops, café combos, printing discounts, and hostel offers near campus.
+          </p>
+
+          <div className="pt-4 border-t border-[#242424] flex items-center justify-between gap-4">
+            <div className="flex items-center gap-4">
+              <a
+                href={UGABYTE_APP_LINKS.deals}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="border-b border-[#cef11c] pb-0.5 text-xs font-bold text-[#FFFFFF] hover:text-[#cef11c] transition-colors inline-flex items-center gap-1.5"
+                title="Claim Deal in UgaByte App"
+              >
+                <span>View in App</span>
+                <ExternalLink className="w-3.5 h-3.5 text-[#cef11c]" />
+              </a>
               <button
                 type="button"
                 onClick={() =>
@@ -131,100 +174,28 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
                     "student-deals-uganda"
                   )
                 }
-                className="p-1.5 rounded-full text-[#A1A1AA] hover:text-[#cef11c] transition-colors"
+                className="text-[#A1A1AA] hover:text-[#cef11c] transition-colors inline-flex items-center gap-1 text-xs"
                 title="Share this deal"
                 aria-label="Share this deal"
               >
                 {sharedKey === `deal-${featuredDeal?.id || "top"}` ? (
-                  <Check className="w-3.5 h-3.5 text-[#cef11c]" />
+                  <>
+                    <Check className="w-3.5 h-3.5 text-[#cef11c]" />
+                    <span className="text-[#cef11c]">Copied</span>
+                  </>
                 ) : (
-                  <Share2 className="w-3.5 h-3.5" />
+                  <>
+                    <Share2 className="w-3.5 h-3.5" />
+                    <span>Share</span>
+                  </>
                 )}
               </button>
             </div>
 
-            <h3 className="text-lg sm:text-xl font-bold text-[#FFFFFF] tracking-tight mb-1.5">
-              Student Deals &amp; Campus Food
-            </h3>
-            <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed mb-5">
-              Verified meal drops, café combos, printing discounts, and hostel offers near campus.
-            </p>
-
-            {/* Unboxed Clean Media Preview */}
-            <div className="relative rounded-xl overflow-hidden bg-[#141414] mb-5">
-              <div className="aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden relative">
-                <PillarImage
-                  src={featuredDeal?.image || topDealImg}
-                  fallbackSrc={topDealImg}
-                  alt={featuredDeal?.title || "Top Campus Meal Drop on UgaByte"}
-                  label="Student Deals & Campus Food"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent pointer-events-none" />
-                <div className="absolute top-3 left-3 z-10">
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider card-media-badge-warning bg-[#FFA800] text-[#080808] px-2.5 py-1 rounded-md shadow-sm">
-                    {featuredDeal?.discount || "42% OFF DROP"}
-                  </span>
-                </div>
-                <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-4 card-media-overlay z-10">
-                  <div className="flex items-end justify-between gap-3">
-                    <div className="min-w-0">
-                      <h4
-                        className="text-sm sm:text-base font-bold text-white drop-shadow media-title truncate"
-                        data-media-title
-                        style={{ color: "#FFFFFF" }}
-                      >
-                        {featuredDeal?.title || "Double Rolex & Fresh Passion Juice"}
-                      </h4>
-                      <div
-                        className="flex items-center gap-1.5 text-xs text-slate-100 mt-0.5 drop-shadow media-subtext"
-                        data-media-subtext
-                        style={{ color: "#F1F5F9" }}
-                      >
-                        <MapPin
-                          className="w-3.5 h-3.5 text-[#cef11c] shrink-0 media-accent"
-                          data-media-accent
-                          style={{ color: "#CEF11C" }}
-                        />
-                        <span className="truncate">{featuredDeal?.location || "Kikoni Gate · Makerere"}</span>
-                      </div>
-                    </div>
-                    <div className="text-right shrink-0">
-                      <div
-                        className="text-base sm:text-lg font-extrabold text-[#cef11c] tabular-nums media-accent drop-shadow"
-                        data-media-accent
-                        style={{ color: "#CEF11C" }}
-                      >
-                        {featuredDeal?.price || "UGX 3,500"}
-                      </div>
-                      <div
-                        className="text-[11px] line-through text-slate-300 tabular-nums media-strikethrough"
-                        style={{ color: "#CBD5E1" }}
-                      >
-                        {featuredDeal?.originalPrice || "UGX 6,000"}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Clean Action Row */}
-          <div className="flex items-center justify-between gap-4">
-            <a
-              href={UGABYTE_APP_LINKS.deals}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 py-2 min-h-[38px] rounded-full bg-[#cef11c] text-[#080808] text-xs font-bold tracking-tight hover:brightness-105 active:scale-95 transition-all inline-flex items-center gap-1.5"
-              title="Claim Deal in UgaByte App"
-            >
-              <span>View in App</span>
-              <ExternalLink className="w-3.5 h-3.5 stroke-[2.25]" />
-            </a>
             <a
               href="/student-deals-uganda"
               onClick={(e) => onNavigateCategory?.("student-deals-uganda", e)}
-              className="group/guide py-2 text-[#E4E4E7] hover:text-[#cef11c] text-xs font-semibold transition-colors inline-flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#cef11c]"
+              className="group/guide text-[#E4E4E7] hover:text-[#cef11c] text-xs font-semibold transition-colors inline-flex items-center gap-1.5"
             >
               <BookOpen className="w-3.5 h-3.5 text-[#cef11c] shrink-0" />
               <span>Deals Guide</span>
@@ -233,82 +204,58 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
           </div>
         </article>
 
-        {/* Pillar 2: Peer Marketplace (Col-Span 5) */}
-        <article className="md:col-span-5 border-t-2 border-[#242424] hover:border-[#cef11c]/80 pt-5 flex flex-col justify-between transition-colors duration-200 group">
-          <div>
-            <div className="flex items-center justify-between mb-2.5">
-              <span className="text-[11px] font-semibold tracking-wider uppercase text-[#A1A1AA]">
-                02 <span aria-hidden="true" className="mx-1 text-[#A1A1AA]/50">·</span> Zero-Fee Trading
-              </span>
-              <span className="text-[11px] font-semibold text-[#cef11c]">
-                0% Fee
-              </span>
-            </div>
-
-            <h3 className="text-lg sm:text-xl font-bold text-[#FFFFFF] tracking-tight mb-1.5">
-              Peer Marketplace
-            </h3>
-            <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed mb-5">
-              Buy and sell laptops, calculators, books, and hostel gear directly.
-            </p>
-
-            <div className="relative rounded-xl overflow-hidden bg-[#141414] mb-5">
-              <div className="aspect-[16/10] w-full overflow-hidden relative">
-                <PillarImage
-                  src={topProducts[0]?.image || topProductImg}
-                  fallbackSrc={topProductImg}
-                  alt={topProducts[0]?.title || "Top Student Listing on UgaByte"}
-                  label="Zero-Fee Campus Marketplace"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent pointer-events-none" />
-                <div className="absolute inset-x-0 bottom-0 p-3.5 card-media-overlay z-10">
-                  <div className="flex items-end justify-between gap-2">
-                    <div className="min-w-0">
-                      <h4
-                        className="text-sm font-bold text-white drop-shadow media-title truncate"
-                        data-media-title
-                        style={{ color: "#FFFFFF" }}
-                      >
-                        {topProducts[0]?.title || "Wireless Studio ANC Headphones"}
-                      </h4>
-                      <p
-                        className="text-xs text-slate-100 truncate drop-shadow media-subtext mt-0.5"
-                        data-media-subtext
-                        style={{ color: "#F1F5F9" }}
-                      >
-                        {topProducts[0]?.location || "Makerere Main Campus · Direct Pickup"}
-                      </p>
-                    </div>
-                    <div className="text-right shrink-0">
-                      <span
-                        className="text-sm sm:text-base font-extrabold text-[#cef11c] tabular-nums media-accent drop-shadow"
-                        data-media-accent
-                        style={{ color: "#CEF11C" }}
-                      >
-                        {topProducts[0]?.price || "UGX 85,000"}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
+        {/* Pillar 02: Peer Marketplace */}
+        <article className="group flex flex-col">
+          <div className="overflow-hidden border border-[#242424] bg-[#141414] mb-5">
+            <div className="aspect-[16/10] w-full overflow-hidden">
+              <PillarImage
+                src={topProducts[0]?.image || topProductImg}
+                fallbackSrc={topProductImg}
+                alt={topProducts[0]?.title || "Top Student Listing on UgaByte"}
+                label="Zero-Fee Campus Marketplace"
+              />
             </div>
           </div>
 
-          <div className="flex items-center justify-between gap-4">
+          <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#A1A1AA] mb-2">
+            <span>
+              02 <span aria-hidden="true" className="mx-1 opacity-50">·</span> Zero-Fee Trading
+            </span>
+            <span className="text-[#cef11c] font-bold">0% Commission</span>
+          </div>
+
+          <div className="flex items-baseline justify-between gap-4 mb-1.5">
+            <h3 className="text-lg sm:text-xl font-bold text-[#FFFFFF] tracking-tight">
+              Peer Marketplace
+            </h3>
+            <span className="text-sm sm:text-base font-extrabold text-[#cef11c] tabular-nums shrink-0">
+              {topProducts[0]?.price || "UGX 85,000"}
+            </span>
+          </div>
+
+          <p className="text-xs sm:text-sm text-[#FFFFFF]/90 font-medium mb-1 truncate">
+            {topProducts[0]?.title || "Wireless Studio ANC Headphones"} — {topProducts[0]?.location || "Makerere Main Campus"}
+          </p>
+          <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed mb-5">
+            Buy and sell laptops, calculators, books, and hostel gear directly with students near you.
+          </p>
+
+          <div className="pt-4 border-t border-[#242424] flex items-center justify-between gap-4">
             <a
               href={UGABYTE_APP_LINKS.marketplace}
               target="_blank"
               rel="noopener noreferrer"
-              className="py-2 text-[#cef11c] hover:underline text-xs font-bold tracking-tight transition-all inline-flex items-center gap-1.5"
+              className="border-b border-[#cef11c] pb-0.5 text-xs font-bold text-[#FFFFFF] hover:text-[#cef11c] transition-colors inline-flex items-center gap-1.5"
               title="Browse Marketplace in Web App"
             >
               <span>View in App</span>
-              <ExternalLink className="w-3.5 h-3.5 stroke-[2.25]" />
+              <ExternalLink className="w-3.5 h-3.5 text-[#cef11c]" />
             </a>
+
             <a
               href="/student-marketplace-uganda"
               onClick={(e) => onNavigateCategory?.("student-marketplace-uganda", e)}
-              className="group/guide py-2 text-[#E4E4E7] hover:text-[#cef11c] text-xs font-semibold transition-colors inline-flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#cef11c]"
+              className="group/guide text-[#E4E4E7] hover:text-[#cef11c] text-xs font-semibold transition-colors inline-flex items-center gap-1.5"
             >
               <BookOpen className="w-3.5 h-3.5 text-[#cef11c] shrink-0" />
               <span>Market Guide</span>
@@ -317,84 +264,61 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
           </div>
         </article>
 
-        {/* Pillar 3: Campus Events (Col-Span 5) */}
-        <article className="md:col-span-5 border-t-2 border-[#242424] hover:border-[#cef11c]/80 pt-5 flex flex-col justify-between transition-colors duration-200 group">
-          <div>
-            <div className="flex items-center justify-between mb-2.5">
-              <span className="text-[11px] font-semibold tracking-wider uppercase text-[#A1A1AA]">
-                03 <span aria-hidden="true" className="mx-1 text-[#A1A1AA]/50">·</span> Campus Events
-              </span>
-              <span className="text-[11px] font-semibold text-[#cef11c]">
-                Verified
-              </span>
-            </div>
-
-            <h3 className="text-lg sm:text-xl font-bold text-[#FFFFFF] tracking-tight mb-1.5">
-              Campus Events &amp; Hubs
-            </h3>
-            <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed mb-5">
-              Hackathons, career fairs, guild nights, and university sports across Uganda.
-            </p>
-
-            <div className="relative rounded-xl overflow-hidden bg-[#141414] mb-5">
-              <div className="aspect-[16/10] w-full overflow-hidden relative">
-                <PillarImage
-                  src={featuredEvent?.image || topEventImg}
-                  fallbackSrc={topEventImg}
-                  alt={featuredEvent?.title || "Top Campus Event on UgaByte"}
-                  label="Campus Events & Hubs"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent pointer-events-none" />
-                <div className="absolute inset-x-0 bottom-0 p-3.5 card-media-overlay z-10">
-                  <div className="flex items-end justify-between gap-2">
-                    <div className="min-w-0">
-                      <h4
-                        className="text-sm font-bold text-white drop-shadow media-title truncate"
-                        data-media-title
-                        style={{ color: "#FFFFFF" }}
-                      >
-                        {featuredEvent?.title || "Makerere Tech Hackathon & Demo Day"}
-                      </h4>
-                      <p
-                        className="text-xs text-slate-100 truncate drop-shadow media-subtext mt-0.5"
-                        data-media-subtext
-                        style={{ color: "#F1F5F9" }}
-                      >
-                        {featuredEvent
-                          ? `${featuredEvent.location} · ${featuredEvent.time}`
-                          : "Guild Auditorium · Sat 6:00 PM"}
-                      </p>
-                    </div>
-                    <div className="text-right shrink-0">
-                      <span
-                        className="text-xs sm:text-sm font-extrabold text-[#cef11c] media-accent drop-shadow"
-                        data-media-accent
-                        style={{ color: "#CEF11C" }}
-                      >
-                        {featuredEvent?.price || "FREE ENTRY"}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
+        {/* Pillar 03: Campus Events */}
+        <article className="group flex flex-col">
+          <div className="overflow-hidden border border-[#242424] bg-[#141414] mb-5">
+            <div className="aspect-[16/10] w-full overflow-hidden">
+              <PillarImage
+                src={featuredEvent?.image || topEventImg}
+                fallbackSrc={topEventImg}
+                alt={featuredEvent?.title || "Top Campus Event on UgaByte"}
+                label="Campus Events & Hubs"
+              />
             </div>
           </div>
 
-          <div className="flex items-center justify-between gap-4">
+          <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#A1A1AA] mb-2">
+            <span>
+              03 <span aria-hidden="true" className="mx-1 opacity-50">·</span> Campus Events
+            </span>
+            <span className="text-[#cef11c] font-bold">Verified Schedule</span>
+          </div>
+
+          <div className="flex items-baseline justify-between gap-4 mb-1.5">
+            <h3 className="text-lg sm:text-xl font-bold text-[#FFFFFF] tracking-tight">
+              Campus Events &amp; Hubs
+            </h3>
+            <span className="text-sm sm:text-base font-extrabold text-[#cef11c] tabular-nums shrink-0">
+              {featuredEvent?.price || "FREE ENTRY"}
+            </span>
+          </div>
+
+          <p className="text-xs sm:text-sm text-[#FFFFFF]/90 font-medium mb-1 truncate">
+            {featuredEvent?.title || "Makerere Tech Hackathon & Demo Day"} —{" "}
+            {featuredEvent
+              ? `${featuredEvent.location} · ${featuredEvent.time}`
+              : "Guild Auditorium · Sat 6:00 PM"}
+          </p>
+          <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed mb-5">
+            Hackathons, career fairs, guild nights, and inter-university sports across Uganda.
+          </p>
+
+          <div className="pt-4 border-t border-[#242424] flex items-center justify-between gap-4">
             <a
               href={UGABYTE_APP_LINKS.events}
               target="_blank"
               rel="noopener noreferrer"
-              className="py-2 text-[#cef11c] hover:underline text-xs font-bold tracking-tight transition-all inline-flex items-center gap-1.5"
+              className="border-b border-[#cef11c] pb-0.5 text-xs font-bold text-[#FFFFFF] hover:text-[#cef11c] transition-colors inline-flex items-center gap-1.5"
               title="Explore Events in Web App"
             >
               <span>View in App</span>
-              <ExternalLink className="w-3.5 h-3.5 stroke-[2.25]" />
+              <ExternalLink className="w-3.5 h-3.5 text-[#cef11c]" />
             </a>
+
             <a
               href="/campus-events-uganda"
               onClick={(e) => onNavigateCategory?.("campus-events-uganda", e)}
-              className="group/guide py-2 text-[#E4E4E7] hover:text-[#cef11c] text-xs font-semibold transition-colors inline-flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#cef11c]"
+              className="group/guide text-[#E4E4E7] hover:text-[#cef11c] text-xs font-semibold transition-colors inline-flex items-center gap-1.5"
             >
               <BookOpen className="w-3.5 h-3.5 text-[#cef11c] shrink-0" />
               <span>Events Guide</span>
@@ -403,87 +327,61 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
           </div>
         </article>
 
-        {/* Pillar 4: Gigs & Internships (Col-Span 7) */}
-        <article className="md:col-span-7 border-t-2 border-[#242424] hover:border-[#cef11c]/80 pt-5 flex flex-col justify-between transition-colors duration-200 group">
-          <div>
-            <div className="flex items-center justify-between mb-2.5">
-              <span className="text-[11px] font-semibold tracking-wider uppercase text-[#A1A1AA]">
-                04 <span aria-hidden="true" className="mx-1 text-[#A1A1AA]/50">·</span> Gigs &amp; Freelance
-              </span>
-              <span className="text-[11px] font-semibold text-[#cef11c]">
-                Paid Work
-              </span>
-            </div>
-
-            <h3 className="text-lg sm:text-xl font-bold text-[#FFFFFF] tracking-tight mb-1.5">
-              Gigs &amp; Student Internships
-            </h3>
-            <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed mb-5">
-              Paid campus gigs, freelance student services, and verified internships.
-            </p>
-
-            <div className="relative rounded-xl overflow-hidden bg-[#141414] mb-5">
-              <div className="aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden relative">
-                <PillarImage
-                  src={topGigs[0]?.image || topGigImg}
-                  fallbackSrc={topGigImg}
-                  alt={topGigs[0]?.title || "Top Campus Gig on UgaByte"}
-                  label="Student Gigs & Internships"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent pointer-events-none" />
-                <div className="absolute top-3 left-3 z-10">
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider card-media-badge-warning bg-[#FFA800] text-[#080808] px-2.5 py-1 rounded-md shadow-sm">
-                    {topGigs[0]?.discount || "PAID OPPORTUNITY"}
-                  </span>
-                </div>
-                <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-4 card-media-overlay z-10">
-                  <div className="flex items-end justify-between gap-3">
-                    <div className="min-w-0">
-                      <h4
-                        className="text-sm sm:text-base font-bold text-white drop-shadow media-title truncate"
-                        data-media-title
-                        style={{ color: "#FFFFFF" }}
-                      >
-                        {topGigs[0]?.title || "Campus Brand Identity & Poster Design"}
-                      </h4>
-                      <p
-                        className="text-xs text-slate-100 mt-0.5 truncate drop-shadow media-subtext"
-                        data-media-subtext
-                        style={{ color: "#F1F5F9" }}
-                      >
-                        {topGigs[0]?.location || "@Makerere Innovation Hub · Remote / Campus"}
-                      </p>
-                    </div>
-                    <div className="text-right shrink-0">
-                      <span
-                        className="text-base sm:text-lg font-extrabold text-[#cef11c] tabular-nums media-accent drop-shadow"
-                        data-media-accent
-                        style={{ color: "#CEF11C" }}
-                      >
-                        {topGigs[0]?.price || "UGX 150,000"}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
+        {/* Pillar 04: Gigs & Internships */}
+        <article className="group flex flex-col">
+          <div className="overflow-hidden border border-[#242424] bg-[#141414] mb-5">
+            <div className="aspect-[16/10] w-full overflow-hidden">
+              <PillarImage
+                src={topGigs[0]?.image || topGigImg}
+                fallbackSrc={topGigImg}
+                alt={topGigs[0]?.title || "Top Campus Gig on UgaByte"}
+                label="Student Gigs & Internships"
+              />
             </div>
           </div>
 
-          <div className="flex items-center justify-between gap-4">
+          <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#A1A1AA] mb-2">
+            <span>
+              04 <span aria-hidden="true" className="mx-1 opacity-50">·</span> Gigs &amp; Freelance
+            </span>
+            <span className="text-[#cef11c] font-bold">
+              {topGigs[0]?.discount || "PAID WORK"}
+            </span>
+          </div>
+
+          <div className="flex items-baseline justify-between gap-4 mb-1.5">
+            <h3 className="text-lg sm:text-xl font-bold text-[#FFFFFF] tracking-tight">
+              Gigs &amp; Student Internships
+            </h3>
+            <span className="text-sm sm:text-base font-extrabold text-[#cef11c] tabular-nums shrink-0">
+              {topGigs[0]?.price || "UGX 150,000"}
+            </span>
+          </div>
+
+          <p className="text-xs sm:text-sm text-[#FFFFFF]/90 font-medium mb-1 truncate">
+            {topGigs[0]?.title || "Campus Brand Identity & Poster Design"} —{" "}
+            {topGigs[0]?.location || "Makerere Innovation Hub"}
+          </p>
+          <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed mb-5">
+            Paid campus gigs, freelance student services, and verified internships built for student schedules.
+          </p>
+
+          <div className="pt-4 border-t border-[#242424] flex items-center justify-between gap-4">
             <a
               href={UGABYTE_APP_LINKS.opportunities}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 min-h-[38px] rounded-full bg-[#cef11c] text-[#080808] text-xs font-bold tracking-tight hover:brightness-105 active:scale-95 transition-all inline-flex items-center gap-1.5"
+              className="border-b border-[#cef11c] pb-0.5 text-xs font-bold text-[#FFFFFF] hover:text-[#cef11c] transition-colors inline-flex items-center gap-1.5"
               title="Explore Gigs in Web App"
             >
               <span>View in App</span>
-              <ExternalLink className="w-3.5 h-3.5 stroke-[2.25]" />
+              <ExternalLink className="w-3.5 h-3.5 text-[#cef11c]" />
             </a>
+
             <a
               href="/student-gigs-uganda"
               onClick={(e) => onNavigateCategory?.("student-gigs-uganda", e)}
-              className="group/guide py-2 text-[#E4E4E7] hover:text-[#cef11c] text-xs font-semibold transition-colors inline-flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#cef11c]"
+              className="group/guide text-[#E4E4E7] hover:text-[#cef11c] text-xs font-semibold transition-colors inline-flex items-center gap-1.5"
             >
               <BookOpen className="w-3.5 h-3.5 text-[#cef11c] shrink-0" />
               <span>Gigs Guide</span>
