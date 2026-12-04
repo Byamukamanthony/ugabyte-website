@@ -5,23 +5,23 @@ export const CampusTrustProof: React.FC = () => {
   const trustStandards = [
     {
       icon: ShieldCheck,
-      title: "Verified Campus Merchants",
-      detail: "Partner food joints, bookshops, and print kiosks are checked before appearing in student deal feeds.",
+      title: "Verified Local Merchants",
+      detail: "Partner restaurants, electronics shops, and local businesses are reviewed before appearing in live deal feeds.",
     },
     {
       icon: MapPin,
-      title: "Public Gate Meetups",
-      detail: "Recommended handover points at Kikoni Gate, Freedom Square, MUBS Main Gate, and Banda Road.",
+      title: "Public Hub Meetups",
+      detail: "Recommended daylight handover points at Acacia Mall, Garden City, Ntinda Complex, Makerere Gate, and Nakawa.",
     },
     {
       icon: Banknote,
       title: "Inspect Before Paying",
-      detail: "Students inspect electronics, books, and hostel items in person before paying cash or Mobile Money.",
+      detail: "Buyers inspect electronics, fashion, and home items in person before paying Cash or Mobile Money.",
     },
     {
       icon: Users,
       title: "UGX 0 Platform Cut",
-      detail: "No listing fees or hidden transaction commissions on peer-to-peer student trades.",
+      detail: "No listing fees or hidden transaction commissions on peer-to-peer local trades.",
     },
   ];
 
@@ -35,10 +35,10 @@ export const CampusTrustProof: React.FC = () => {
           Trust &amp; Safety
         </span>
         <h2 className="text-2xl xs:text-3xl sm:text-4xl font-extrabold text-[#FFFFFF] tracking-tight text-balance">
-          Safe Campus Trading
+          Safe Local Trading
         </h2>
         <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed">
-          Clear safety standards across MAK, MUBS, and Kyambogo.
+          Clear safety standards for buyers and merchants across Kampala &amp; Uganda.
         </p>
       </div>
 

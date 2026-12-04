@@ -6,7 +6,12 @@ export type AutomatedInstallOutcome =
   | "ios_guide"
   | "launched";
 
-function triggerLinkNavigation(href: string, openInNewTab: boolean) {
+function openTargetInBrowser(href: string, openInNewTab: boolean) {
+  if (typeof window === "undefined") return;
+  if (openInNewTab) {
+    const opened = window.open(href, "_blank", "noopener,noreferrer");
+    if (opened) return;
+  }
   if (typeof document === "undefined") return;
   const link = document.createElement("a");
   link.href = href;
@@ -33,8 +38,13 @@ function buildAndroidChromeIntentUrl(targetUrl: string): string {
 }
 
 function isAndroidGoogleChrome(ua: string): boolean {
-  const isChrome = /chrome/i.test(ua) && !/edga|opr|samsungbrowser|ucbrowser|miuibrowser|duckduckgo/i.test(ua);
-  const isInAppWebView = /; wv\)|fbav|fban|instagram|tiktok|bytedance|musical_ly|snapchat|whatsapp|line\//i.test(ua);
+  const isChrome =
+    /chrome|crios/i.test(ua) &&
+    !/edga|edg\/|opr|samsungbrowser|ucbrowser|miuibrowser|duckduckgo|firefox|fxios|huaweibrowser|heytapbrowser|vivobrowser|oppobrowser|yabrowser/i.test(
+      ua
+    );
+  const isInAppWebView =
+    /; wv\)|fbav|fban|instagram|tiktok|bytedance|musical_ly|snapchat|whatsapp|line\//i.test(ua);
   return isChrome && !isInAppWebView;
 }
 
@@ -56,17 +66,16 @@ export function usePWAInstall() {
       /iphone|ipad|ipod/i.test(ua) ||
       (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
 
-    // On Android inside non-Chrome browsers or in-app WebViews (WhatsApp, Instagram, etc.),
-    // hand off to Google Chrome via Android Intent so https://ugabyte.vercel.app/ opens in Chrome.
+    // On Android inside WebViews or third-party browsers, hand off directly to Google Chrome
+    // via Chrome Intent so Chrome opens UgaByte and installs it as a standalone app (not a shortcut).
     if (isTopLevel && isAndroid && !isAndroidGoogleChrome(ua)) {
       const intentUrl = buildAndroidChromeIntentUrl(UGABYTE_WEB_APP_URL);
-      triggerLinkNavigation(intentUrl, false);
+      openTargetInBrowser(intentUrl, false);
       return "chrome_intent";
     }
 
-    // Already inside Android Google Chrome, Desktop, iOS, or embedded preview:
-    // open https://ugabyte.vercel.app/ directly in a browser tab.
-    triggerLinkNavigation(UGABYTE_WEB_APP_URL, true);
+    // Inside Chrome or Safari: open the standalone manifest-backed UgaByte app directly.
+    openTargetInBrowser(UGABYTE_WEB_APP_URL, true);
     return isIOS ? "ios_guide" : "launched";
   }, []);
 

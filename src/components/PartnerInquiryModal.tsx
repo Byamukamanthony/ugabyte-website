@@ -41,8 +41,8 @@ export const PartnerInquiryModal: React.FC<PartnerInquiryModalProps> = ({
 }) => {
   const [businessName, setBusinessName] = useState("");
   const [phone, setPhone] = useState("");
-  const [hub, setHub] = useState("Makerere University");
-  const [category, setCategory] = useState("Food & Snacks");
+  const [hub, setHub] = useState("Kampala Central");
+  const [category, setCategory] = useState("Food & Dining");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -69,7 +69,7 @@ export const PartnerInquiryModal: React.FC<PartnerInquiryModalProps> = ({
 
   const cleanName = sanitizeInput(businessName, 80);
   const cleanPhone = sanitizeInput(phone, 24);
-  const partnerSummary = `UgaByte Merchant Partner Request — Business: ${cleanName} | Category: ${category} | Hub: ${hub} | WhatsApp: ${cleanPhone}`;
+  const partnerSummary = `UgaByte Merchant Partner Request — Business: ${cleanName} | Category: ${category} | Area: ${hub} | WhatsApp: ${cleanPhone}`;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -187,7 +187,7 @@ export const PartnerInquiryModal: React.FC<PartnerInquiryModalProps> = ({
                   maxLength={80}
                   value={businessName}
                   onChange={(e) => setBusinessName(e.target.value)}
-                  placeholder="e.g. Kikoni Grill Hub"
+                  placeholder="e.g. Acacia Bistro & Grill"
                   className="w-full bg-[#1B1B1B] border border-[#242424] rounded-xl px-3.5 py-2.5 text-base sm:text-xs text-[#FFFFFF] focus:outline-none focus:border-[#cef11c]"
                 />
               </div>
@@ -216,7 +216,7 @@ export const PartnerInquiryModal: React.FC<PartnerInquiryModalProps> = ({
                   htmlFor="partner-hub"
                   className="block text-xs font-semibold text-[#A1A1AA] mb-1"
                 >
-                  Primary Campus Hub
+                  Primary City / Area
                 </label>
                 <select
                   id="partner-hub"
@@ -224,12 +224,14 @@ export const PartnerInquiryModal: React.FC<PartnerInquiryModalProps> = ({
                   onChange={(e) => setHub(e.target.value)}
                   className="w-full bg-[#1B1B1B] border border-[#242424] rounded-xl px-3.5 py-2.5 text-base sm:text-xs text-[#FFFFFF] focus:outline-none focus:border-[#cef11c]"
                 >
-                  <option value="Makerere University">Makerere University (Main &amp; Kikoni)</option>
-                  <option value="MUBS Nakawa">MUBS Nakawa</option>
-                  <option value="Kyambogo University">Kyambogo University</option>
-                  <option value="UCU Mukono">Uganda Christian University (UCU)</option>
-                  <option value="MUST Mbarara">Mbarara University (MUST)</option>
-                  <option value="Other Uganda Campus">Other Uganda Campus</option>
+                  <option value="Kampala Central">Kampala Central / Nakasero</option>
+                  <option value="Kololo / Acacia">Kololo / Acacia / Kamwokya</option>
+                  <option value="Ntinda / Bukoto">Ntinda / Bukoto / Kiwatule</option>
+                  <option value="Bugolobi / Nakawa">Bugolobi / Nakawa</option>
+                  <option value="Makerere / Wandegeya">Makerere / Wandegeya / Kikoni</option>
+                  <option value="Kyambogo / Banda">Kyambogo / Banda / Kireka</option>
+                  <option value="Entebbe / Wakiso">Entebbe / Wakiso</option>
+                  <option value="Other Uganda Area">Other Uganda Area</option>
                 </select>
               </div>
 
@@ -246,13 +248,13 @@ export const PartnerInquiryModal: React.FC<PartnerInquiryModalProps> = ({
                   onChange={(e) => setCategory(e.target.value)}
                   className="w-full bg-[#1B1B1B] border border-[#242424] rounded-xl px-3.5 py-2.5 text-base sm:text-xs text-[#FFFFFF] focus:outline-none focus:border-[#cef11c]"
                 >
-                  <option value="Food & Snacks">Food, Snacks &amp; Drinks</option>
-                  <option value="Hostel & Accommodation">Hostels &amp; Rentals</option>
+                  <option value="Food & Dining">Food, Cafés &amp; Drinks</option>
                   <option value="Tech & Electronics">Electronics &amp; Gadgets</option>
-                  <option value="Printing & Stationery">Printing &amp; Academic</option>
-                  <option value="Fashion & Thrift">Fashion &amp; Campus Thrift</option>
-                  <option value="Internships & Gigs">Student Internships &amp; Gigs</option>
-                  <option value="Services">Services &amp; Repairs</option>
+                  <option value="Fashion & Retail">Fashion, Beauty &amp; Retail</option>
+                  <option value="Property & Rentals">Rooms, Apartments &amp; Rentals</option>
+                  <option value="Printing & Business">Printing &amp; Business Services</option>
+                  <option value="Jobs & Gigs">Jobs, Internships &amp; Gigs</option>
+                  <option value="Services">Repairs &amp; Local Services</option>
                 </select>
               </div>
 

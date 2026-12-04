@@ -6,22 +6,22 @@ export const HowItWorks: React.FC = () => {
     {
       num: "01.",
       title: "Open or Install in Seconds",
-      desc: "Browse live campus feeds immediately on the Web App or install the full UgaByte app straight to your phone via Google Chrome.",
+      desc: "Browse live deals, marketplace items, and events on the Web App or install the full UgaByte app straight to your phone via Google Chrome.",
       meta: "Web App · Android & iOS",
       icon: Globe,
     },
     {
       num: "02.",
-      title: "Pick Your Campus Hub",
-      desc: "Filter meal drops, hostel gear, guild events, and gigs around Makerere, MUBS Nakawa, or Kyambogo zones.",
-      meta: "Localized to campus gates & halls",
+      title: "Pick Your Area & Category",
+      desc: "Filter meal drops, electronics, concerts, and gigs around Kampala Central, Kololo, Ntinda, Entebbe, Makerere, and Nakawa.",
+      meta: "Localized across Ugandan hubs",
       icon: MapPin,
     },
     {
       num: "03.",
       title: "Claim or Trade Directly",
-      desc: "Connect peer-to-peer or redeem merchant coupons on site. Meet in public campus spots and inspect items before paying.",
-      meta: "UGX 0 commission · Direct Mobile Money or Cash",
+      desc: "Connect peer-to-peer or redeem merchant offers on site. Meet in busy public spots and inspect items before paying.",
+      meta: "UGX 0 commission · Cash or Mobile Money",
       icon: Handshake,
     },
   ];
@@ -36,10 +36,10 @@ export const HowItWorks: React.FC = () => {
           How It Works
         </span>
         <h2 className="text-2xl xs:text-3xl sm:text-4xl font-extrabold text-[#FFFFFF] tracking-tight text-balance">
-          From Browser to Campus Pickup in Minutes
+          From Browser to Local Pickup in Minutes
         </h2>
         <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed">
-          Built for fast, low-data campus life with no middleman fees.
+          Built for fast, low-data discovery across Uganda with zero middleman fees.
         </p>
       </div>
 

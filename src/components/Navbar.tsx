@@ -240,11 +240,11 @@ export const Navbar: React.FC<NavbarProps> = ({
                 {guidesMenuOpen && (
                   <div
                     role="menu"
-                    aria-label="Student Guides"
+                    aria-label="Uganda Guides"
                     className="absolute left-1/2 -translate-x-1/2 top-full mt-3 w-72 rounded-2xl bg-[#141414] border border-[#242424] shadow-elegant p-2 z-50"
                   >
                     <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-[#A1A1AA]">
-                      Uganda Campus Guides
+                      Uganda Guides
                     </div>
                     <div className="flex flex-col gap-0.5">
                       {CATEGORY_PAGE_LIST.map((cat) => {
@@ -394,7 +394,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         {guidesMenuOpen && (
           <div
             role="menu"
-            aria-label="Mobile Student Guides"
+            aria-label="Mobile Uganda Guides"
             className="md:hidden border-t border-[#242424] bg-[#141414] px-4 py-3 shadow-elegant"
           >
             <div className="max-w-lg mx-auto grid grid-cols-2 gap-2">
@@ -495,7 +495,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Crawlable Category Landing Pages */}
           <div className="mt-4 pt-4 border-t border-[#242424]">
             <div className="px-3 mb-1.5 text-[10px] font-black uppercase tracking-wider text-[#A1A1AA]">
-              Student Guides
+              Uganda Guides
             </div>
             <div className="flex flex-col gap-0.5">
               {CATEGORY_PAGE_LIST.map((cat) => (

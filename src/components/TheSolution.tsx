@@ -11,9 +11,9 @@ import { LiveFeedPayload, EMPTY_LIVE_FEED } from "../services/liveFeed";
 import { UGABYTE_APP_LINKS } from "../config/ugabyte";
 import { CategoryRouteSlug, SITE_ORIGIN } from "../data/seoPages";
 import { shareUgaByteContent } from "../utils/share";
-import topDealImg from "../assets/real/pillar-rolex.jpg";
-import topProductImg from "../assets/real/pillar-headphones.jpg";
-import topEventImg from "../assets/real/pillar-event-uganda.jpg";
+import topDealImg from "../assets/real/pillar-food.jpg";
+import topProductImg from "../assets/real/pillar-marketplace.jpg";
+import topEventImg from "../assets/real/pillar-events.jpg";
 import topGigImg from "../assets/real/pillar-gigs-laptop.jpg";
 
 interface TheSolutionProps {
@@ -102,27 +102,27 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
       {/* Original Centered Section Header */}
       <div className="text-center max-w-xl mx-auto mb-12 sm:mb-16 space-y-2">
         <span className="text-[11px] font-bold text-[#cef11c] uppercase tracking-widest">
-          Campus Ecosystem
+          Uganda Ecosystem
         </span>
         <h2 className="text-2xl xs:text-3xl sm:text-4xl font-extrabold text-[#FFFFFF] tracking-tight text-balance">
           Four Core Pillars
         </h2>
         <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed">
-          Save money, trade safely, attend events, and earn across campus.
+          Save money, trade safely, attend live events, and find work across Uganda.
         </p>
       </div>
 
-      {/* Organized 2x2 Gallery Exhibition Grid (Clean sharp frames + structured typography underneath) */}
+      {/* Organized 2x2 Gallery Exhibition Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 lg:gap-x-14 gap-y-14 sm:gap-y-16 items-start">
-        {/* Pillar 01: Deals & Food */}
+        {/* Pillar 01: Deals & Dining */}
         <article className="group flex flex-col">
           <div className="overflow-hidden border border-[#242424] bg-[#141414] mb-5">
             <div className="aspect-[16/10] w-full overflow-hidden">
               <PillarImage
                 src={featuredDeal?.image || topDealImg}
                 fallbackSrc={topDealImg}
-                alt={featuredDeal?.title || "Top Campus Meal Drop on UgaByte"}
-                label="Student Deals & Campus Food"
+                alt={featuredDeal?.title || "Gourmet Burger, Fries and Fresh Hibiscus Drink Deal on UgaByte"}
+                label="Local Deals & Dining"
               />
             </div>
           </div>
@@ -138,18 +138,18 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
 
           <div className="flex items-baseline justify-between gap-4 mb-1.5">
             <h3 className="text-lg sm:text-xl font-bold text-[#FFFFFF] tracking-tight">
-              Student Deals &amp; Campus Food
+              Local Deals &amp; Dining
             </h3>
             <span className="text-sm sm:text-base font-extrabold text-[#cef11c] tabular-nums shrink-0">
-              {featuredDeal?.price || "UGX 3,500"}
+              {featuredDeal?.price || "UGX 18,000"}
             </span>
           </div>
 
           <p className="text-xs sm:text-sm text-[#FFFFFF]/90 font-medium mb-1 truncate">
-            {featuredDeal?.title || "Double Rolex & Fresh Passion Juice"} — {featuredDeal?.location || "Kikoni Gate · Makerere"}
+            {featuredDeal?.title || "Gourmet Burger, Fries & Fresh Juice"} — {featuredDeal?.location || "Kololo · Kampala"}
           </p>
           <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed mb-5">
-            Verified meal drops, café combos, printing discounts, and hostel offers near campus.
+            Verified meal drops, café combos, printing discounts, and everyday local offers across Uganda.
           </p>
 
           <div className="pt-4 border-t border-[#242424] flex items-center justify-between gap-4">
@@ -169,9 +169,9 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
                 onClick={() =>
                   handleShareItem(
                     `deal-${featuredDeal?.id || "top"}`,
-                    `${featuredDeal?.title || "Double Rolex & Fresh Passion Juice"} — UgaByte Deal`,
-                    `${featuredDeal?.title || "Double Rolex & Fresh Passion Juice"} on UgaByte`,
-                    "student-deals-uganda"
+                    `${featuredDeal?.title || "Gourmet Burger, Fries & Fresh Juice"} — UgaByte Deal`,
+                    `${featuredDeal?.title || "Gourmet Burger, Fries & Fresh Juice"} on UgaByte`,
+                    "deals-uganda"
                   )
                 }
                 className="text-[#A1A1AA] hover:text-[#cef11c] transition-colors inline-flex items-center gap-1 text-xs"
@@ -193,8 +193,8 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
             </div>
 
             <a
-              href="/student-deals-uganda"
-              onClick={(e) => onNavigateCategory?.("student-deals-uganda", e)}
+              href="/deals-uganda"
+              onClick={(e) => onNavigateCategory?.("deals-uganda", e)}
               className="group/guide text-[#E4E4E7] hover:text-[#cef11c] text-xs font-semibold transition-colors inline-flex items-center gap-1.5"
             >
               <BookOpen className="w-3.5 h-3.5 text-[#cef11c] shrink-0" />
@@ -211,8 +211,8 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
               <PillarImage
                 src={topProducts[0]?.image || topProductImg}
                 fallbackSrc={topProductImg}
-                alt={topProducts[0]?.title || "Top Student Listing on UgaByte"}
-                label="Zero-Fee Campus Marketplace"
+                alt={topProducts[0]?.title || "Studio Headphones and Smartphone Listing on UgaByte"}
+                label="Zero-Fee Marketplace"
               />
             </div>
           </div>
@@ -226,18 +226,18 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
 
           <div className="flex items-baseline justify-between gap-4 mb-1.5">
             <h3 className="text-lg sm:text-xl font-bold text-[#FFFFFF] tracking-tight">
-              Peer Marketplace
+              Direct Marketplace
             </h3>
             <span className="text-sm sm:text-base font-extrabold text-[#cef11c] tabular-nums shrink-0">
-              {topProducts[0]?.price || "UGX 85,000"}
+              {topProducts[0]?.price || "UGX 120,000"}
             </span>
           </div>
 
           <p className="text-xs sm:text-sm text-[#FFFFFF]/90 font-medium mb-1 truncate">
-            {topProducts[0]?.title || "Wireless Studio ANC Headphones"} — {topProducts[0]?.location || "Makerere Main Campus"}
+            {topProducts[0]?.title || "Studio Over-Ear Headphones & Phone Gear"} — {topProducts[0]?.location || "Ntinda · Direct Pickup"}
           </p>
           <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed mb-5">
-            Buy and sell laptops, calculators, books, and hostel gear directly with students near you.
+            Buy and sell phones, laptops, fashion, books, and home electronics directly with people near you.
           </p>
 
           <div className="pt-4 border-t border-[#242424] flex items-center justify-between gap-4">
@@ -253,8 +253,8 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
             </a>
 
             <a
-              href="/student-marketplace-uganda"
-              onClick={(e) => onNavigateCategory?.("student-marketplace-uganda", e)}
+              href="/marketplace-uganda"
+              onClick={(e) => onNavigateCategory?.("marketplace-uganda", e)}
               className="group/guide text-[#E4E4E7] hover:text-[#cef11c] text-xs font-semibold transition-colors inline-flex items-center gap-1.5"
             >
               <BookOpen className="w-3.5 h-3.5 text-[#cef11c] shrink-0" />
@@ -264,29 +264,29 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
           </div>
         </article>
 
-        {/* Pillar 03: Campus Events */}
+        {/* Pillar 03: Live Events & Hubs */}
         <article className="group flex flex-col">
           <div className="overflow-hidden border border-[#242424] bg-[#141414] mb-5">
             <div className="aspect-[16/10] w-full overflow-hidden">
               <PillarImage
                 src={featuredEvent?.image || topEventImg}
                 fallbackSrc={topEventImg}
-                alt={featuredEvent?.title || "Top Campus Event on UgaByte"}
-                label="Campus Events & Hubs"
+                alt={featuredEvent?.title || "Ugandan artist Cindy Sanyu performing live concert with dancers and band in Kampala"}
+                label="Live Events & Hubs"
               />
             </div>
           </div>
 
           <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#A1A1AA] mb-2">
             <span>
-              03 <span aria-hidden="true" className="mx-1 opacity-50">·</span> Campus Events
+              03 <span aria-hidden="true" className="mx-1 opacity-50">·</span> Live Events
             </span>
             <span className="text-[#cef11c] font-bold">Verified Schedule</span>
           </div>
 
           <div className="flex items-baseline justify-between gap-4 mb-1.5">
             <h3 className="text-lg sm:text-xl font-bold text-[#FFFFFF] tracking-tight">
-              Campus Events &amp; Hubs
+              Events &amp; City Hubs
             </h3>
             <span className="text-sm sm:text-base font-extrabold text-[#cef11c] tabular-nums shrink-0">
               {featuredEvent?.price || "FREE ENTRY"}
@@ -294,13 +294,13 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
           </div>
 
           <p className="text-xs sm:text-sm text-[#FFFFFF]/90 font-medium mb-1 truncate">
-            {featuredEvent?.title || "Makerere Tech Hackathon & Demo Day"} —{" "}
+            {featuredEvent?.title || "Kampala Live Music & Tech Nights"} —{" "}
             {featuredEvent
               ? `${featuredEvent.location} · ${featuredEvent.time}`
-              : "Guild Auditorium · Sat 6:00 PM"}
+              : "Lugogo Grounds · Sat 7:00 PM"}
           </p>
           <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed mb-5">
-            Hackathons, career fairs, guild nights, and inter-university sports across Uganda.
+            Concerts, tech meetups, pop-up markets, comedy nights, and sports fixtures across Uganda.
           </p>
 
           <div className="pt-4 border-t border-[#242424] flex items-center justify-between gap-4">
@@ -316,8 +316,8 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
             </a>
 
             <a
-              href="/campus-events-uganda"
-              onClick={(e) => onNavigateCategory?.("campus-events-uganda", e)}
+              href="/events-uganda"
+              onClick={(e) => onNavigateCategory?.("events-uganda", e)}
               className="group/guide text-[#E4E4E7] hover:text-[#cef11c] text-xs font-semibold transition-colors inline-flex items-center gap-1.5"
             >
               <BookOpen className="w-3.5 h-3.5 text-[#cef11c] shrink-0" />
@@ -327,15 +327,15 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
           </div>
         </article>
 
-        {/* Pillar 04: Gigs & Internships */}
+        {/* Pillar 04: Gigs & Opportunities */}
         <article className="group flex flex-col">
           <div className="overflow-hidden border border-[#242424] bg-[#141414] mb-5">
             <div className="aspect-[16/10] w-full overflow-hidden">
               <PillarImage
                 src={topGigs[0]?.image || topGigImg}
                 fallbackSrc={topGigImg}
-                alt={topGigs[0]?.title || "Top Campus Gig on UgaByte"}
-                label="Student Gigs & Internships"
+                alt={topGigs[0]?.title || "Freelance Designer Workspace on UgaByte"}
+                label="Gigs & Opportunities"
               />
             </div>
           </div>
@@ -351,7 +351,7 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
 
           <div className="flex items-baseline justify-between gap-4 mb-1.5">
             <h3 className="text-lg sm:text-xl font-bold text-[#FFFFFF] tracking-tight">
-              Gigs &amp; Student Internships
+              Gigs &amp; Opportunities
             </h3>
             <span className="text-sm sm:text-base font-extrabold text-[#cef11c] tabular-nums shrink-0">
               {topGigs[0]?.price || "UGX 150,000"}
@@ -359,11 +359,11 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
           </div>
 
           <p className="text-xs sm:text-sm text-[#FFFFFF]/90 font-medium mb-1 truncate">
-            {topGigs[0]?.title || "Campus Brand Identity & Poster Design"} —{" "}
-            {topGigs[0]?.location || "Makerere Innovation Hub"}
+            {topGigs[0]?.title || "Brand Identity, Web & Media Projects"} —{" "}
+            {topGigs[0]?.location || "Kampala Central · Remote"}
           </p>
           <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed mb-5">
-            Paid campus gigs, freelance student services, and verified internships built for student schedules.
+            Paid local contracts, freelance creative services, and verified roles built for flexible schedules.
           </p>
 
           <div className="pt-4 border-t border-[#242424] flex items-center justify-between gap-4">
@@ -379,8 +379,8 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
             </a>
 
             <a
-              href="/student-gigs-uganda"
-              onClick={(e) => onNavigateCategory?.("student-gigs-uganda", e)}
+              href="/gigs-uganda"
+              onClick={(e) => onNavigateCategory?.("gigs-uganda", e)}
               className="group/guide text-[#E4E4E7] hover:text-[#cef11c] text-xs font-semibold transition-colors inline-flex items-center gap-1.5"
             >
               <BookOpen className="w-3.5 h-3.5 text-[#cef11c] shrink-0" />

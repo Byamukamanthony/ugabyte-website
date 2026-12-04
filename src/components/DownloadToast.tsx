@@ -39,7 +39,7 @@ export const DownloadToast: React.FC<DownloadToastProps> = ({
       <div className="flex-1 min-w-0">
         <div className="flex items-center justify-between gap-2">
           <h4 className="text-xs font-bold text-[#FFFFFF]">
-            {isIosMode ? "Install UgaByte App" : "Install Full App in Chrome"}
+            {isIosMode ? "Install Standalone App" : "Install Standalone App in Chrome"}
           </h4>
           <button
             type="button"
@@ -52,8 +52,8 @@ export const DownloadToast: React.FC<DownloadToastProps> = ({
         </div>
         <p className="text-[11px] text-[#A1A1AA] mt-0.5 leading-snug">
           {isIosMode
-            ? "In the opened tab, tap Share → Add to Home Screen for full-screen mode."
-            : "In Google Chrome, tap Install (or ⋮ → Install app) so UgaByte runs full-screen with no browser bar."}
+            ? "In the opened tab, tap Share → Add to Home Screen so UgaByte opens full-screen."
+            : "In Chrome on the UgaByte tab, tap Install (or ⋮ → Add to Home screen → Install, not Create shortcut) for a full-screen app."}
         </p>
 
         <a

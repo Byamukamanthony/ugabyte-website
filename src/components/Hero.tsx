@@ -2,7 +2,7 @@ import React, { useState, useRef } from "react";
 import { UGABYTE_WEB_APP_URL } from "../config/ugabyte";
 import { HOMEPAGE_SEO } from "../data/seoPages";
 import { shareUgaByteContent } from "../utils/share";
-import heroCampusImg from "../assets/real/hero-makerere.jpg";
+import heroKampalaImg from "../assets/real/hero-kampala-night.jpg";
 import {
   Download,
   Globe,
@@ -45,7 +45,7 @@ export const Hero: React.FC<HeroProps> = ({
   const handleShareUgaByte = async () => {
     const res = await shareUgaByteContent({
       title: HOMEPAGE_SEO.title,
-      text: "Check out UgaByte — student deals, zero-fee campus marketplace, events & gigs across Uganda",
+      text: "Check out UgaByte — verified local deals, zero-fee marketplace, live events & gigs across Uganda",
       url: UGABYTE_WEB_APP_URL,
     });
     if (res === "copied" || res === "shared") {
@@ -64,17 +64,17 @@ export const Hero: React.FC<HeroProps> = ({
       onTouchMove={handleTouchMove}
       className="photo-band relative min-h-[82vh] sm:min-h-[86vh] flex items-center justify-center overflow-hidden bg-[#080808] border-b border-[#242424] pt-28 md:pt-28 pb-16 sm:pb-24 cursor-crosshair"
     >
-      {/* Layer 1: High-Contrast Monochrome Campus Photograph (Gallery Base) */}
+      {/* Layer 1: High-Contrast Monochrome Kampala Aerial Photograph */}
       <div aria-hidden="true" className="absolute inset-0 z-0 pointer-events-none select-none">
         <img
-          src={heroCampusImg}
-          alt="Students walking across a university campus courtyard in Uganda"
+          src={heroKampalaImg}
+          alt="Aerial twilight skyline of downtown Kampala and illuminated Nakivubo Stadium in Uganda"
           referrerPolicy="no-referrer"
-          className="h-full w-full object-cover object-center grayscale contrast-125 brightness-[0.48]"
+          className="h-full w-full object-cover object-center grayscale contrast-125 brightness-[0.5]"
         />
       </div>
 
-      {/* Layer 2: Interactive Cursor-Revealed Full-Color Campus Spotlight */}
+      {/* Layer 2: Interactive Cursor-Revealed Full-Color Kampala Spotlight */}
       <div
         aria-hidden="true"
         className="absolute inset-0 z-0 pointer-events-none select-none transition-[mask-image] duration-75"
@@ -84,17 +84,17 @@ export const Hero: React.FC<HeroProps> = ({
         }}
       >
         <img
-          src={heroCampusImg}
+          src={heroKampalaImg}
           alt=""
           referrerPolicy="no-referrer"
-          className="h-full w-full object-cover object-center saturate-125 contrast-105 brightness-75"
+          className="h-full w-full object-cover object-center saturate-125 contrast-105 brightness-90"
         />
       </div>
 
       {/* Layer 3: Editorial Contrast Scrim for Razor-Sharp Type Legibility */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 z-10 pointer-events-none bg-gradient-to-b from-black/75 via-black/45 to-black/85"
+        className="absolute inset-0 z-10 pointer-events-none bg-gradient-to-b from-black/70 via-black/42 to-black/82"
       />
       <div
         aria-hidden="true"
@@ -111,13 +111,13 @@ export const Hero: React.FC<HeroProps> = ({
           Deals, Market &amp; Events.{" "}
           <br className="hidden sm:inline" />
           <span className="hero-gradient-text text-transparent bg-clip-text bg-gradient-to-r from-white via-[#E4E4E7] to-[#cef11c]">
-            For Students in Uganda.
+            Across Uganda.
           </span>
         </h1>
 
         {/* Subtitle */}
         <p className="text-sm sm:text-base text-[#E4E4E7] photo-band-muted max-w-lg mx-auto mb-7 sm:mb-9 leading-relaxed px-2">
-          Verified campus deals, affordable food, zero-fee student trading, events, and gigs across Uganda.
+          Verified local deals, great food, zero-fee peer trading, live events, and freelance gigs across Kampala and Uganda.
         </p>
 
         {/* Primary & Secondary Action CTAs */}
@@ -136,7 +136,7 @@ export const Hero: React.FC<HeroProps> = ({
           <button
             type="button"
             onClick={onInstallApp}
-            title="Install UgaByte App to your phone via Google Chrome"
+            title="Open UgaByte in Google Chrome and install as a standalone app"
             className="photo-band-btn-secondary w-full sm:w-auto px-7 py-3.5 min-h-[46px] rounded-full bg-black/50 backdrop-blur-sm hover:bg-white/15 border border-white/40 hover:border-white text-[#FFFFFF] text-sm font-semibold tracking-tight active:scale-[0.98] transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#cef11c]"
           >
             <Download className="w-4 h-4 text-[#cef11c] photo-band-accent" />
@@ -173,16 +173,16 @@ export const Hero: React.FC<HeroProps> = ({
               98%
             </span>
             <span className="text-[11px] sm:text-xs font-medium text-[#E4E4E7] photo-band-muted mt-1">
-              Peer Trust
+              Direct Trust
             </span>
           </div>
 
           <div className="flex flex-col items-center border-x border-white/25 photo-band-border px-2">
             <span className="text-xl sm:text-3xl font-extrabold text-[#FFFFFF] photo-band-title tracking-tight tabular-nums">
-              3+ Hubs
+              10+ Hubs
             </span>
             <span className="text-[11px] sm:text-xs font-medium text-[#E4E4E7] photo-band-muted mt-1 truncate max-w-full">
-              MAK · MUBS · KYU
+              Kampala · Entebbe · MAK
             </span>
           </div>
 

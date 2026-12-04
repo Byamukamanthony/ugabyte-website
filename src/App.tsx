@@ -20,6 +20,7 @@ import {
   CATEGORY_SEO_PAGES,
   CategoryRouteSlug,
   HOMEPAGE_SEO,
+  LEGACY_CATEGORY_REDIRECTS,
 } from "./data/seoPages";
 import { updateDocumentSeo } from "./utils/seoHead";
 import {
@@ -32,6 +33,9 @@ function parseCategoryFromPathname(pathname: string): CategoryRouteSlug | null {
   const clean = pathname.toLowerCase().replace(/\/+$/, "").replace(/^\/+/, "");
   if (clean in CATEGORY_SEO_PAGES) {
     return clean as CategoryRouteSlug;
+  }
+  if (clean in LEGACY_CATEGORY_REDIRECTS) {
+    return LEGACY_CATEGORY_REDIRECTS[clean];
   }
   return null;
 }
@@ -84,6 +88,10 @@ export default function App() {
     const matchedCategory = parseCategoryFromPathname(rawPath);
 
     if (matchedCategory) {
+      const targetPath = `/${matchedCategory}`;
+      if (rawPath !== targetPath) {
+        window.history.replaceState({}, "", targetPath);
+      }
       setNotFound(false);
       setActiveCategory(matchedCategory);
       setLegalTab(null);
@@ -92,6 +100,8 @@ export default function App() {
         title: cfg.title,
         description: cfg.metaDescription,
         canonicalUrl: cfg.canonicalUrl,
+        navLabel: cfg.navLabel,
+        faqs: cfg.faqs,
       });
       return;
     }
@@ -220,6 +230,8 @@ export default function App() {
       title: cfg.title,
       description: cfg.metaDescription,
       canonicalUrl: cfg.canonicalUrl,
+      navLabel: cfg.navLabel,
+      faqs: cfg.faqs,
     });
   };
 
@@ -250,6 +262,8 @@ export default function App() {
         title: cfg.title,
         description: cfg.metaDescription,
         canonicalUrl: cfg.canonicalUrl,
+        navLabel: cfg.navLabel,
+        faqs: cfg.faqs,
       });
     } else {
       updateDocumentSeo({
@@ -329,7 +343,7 @@ export default function App() {
               We couldn&apos;t find that page.
             </h1>
             <p className="text-sm sm:text-base text-[#A1A1AA] leading-relaxed">
-              The link may have moved or contains a typo. Return to the UgaByte homepage or jump directly into one of our campus guides below.
+              The link may have moved or contains a typo. Return to the UgaByte homepage or jump directly into one of our Uganda guides below.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
               <a
@@ -340,15 +354,15 @@ export default function App() {
                 Back to Homepage
               </a>
               <a
-                href="/student-deals-uganda"
-                onClick={(e) => handleNavigateCategory("student-deals-uganda", e)}
+                href="/deals-uganda"
+                onClick={(e) => handleNavigateCategory("deals-uganda", e)}
                 className="px-5 py-3 min-h-[44px] rounded-full bg-[#141414] border border-[#242424] hover:border-[#363636] text-[#FFFFFF] text-xs font-semibold transition-all inline-flex items-center justify-center"
               >
                 Deals Guide
               </a>
               <a
-                href="/student-marketplace-uganda"
-                onClick={(e) => handleNavigateCategory("student-marketplace-uganda", e)}
+                href="/marketplace-uganda"
+                onClick={(e) => handleNavigateCategory("marketplace-uganda", e)}
                 className="px-5 py-3 min-h-[44px] rounded-full bg-[#141414] border border-[#242424] hover:border-[#363636] text-[#FFFFFF] text-xs font-semibold transition-all inline-flex items-center justify-center"
               >
                 Market Guide

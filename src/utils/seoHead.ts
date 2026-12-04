@@ -1,10 +1,17 @@
-import { HOMEPAGE_SEO } from "../data/seoPages";
+import { HOMEPAGE_SEO, SITE_ORIGIN } from "../data/seoPages";
+
+export interface SeoFaqItem {
+  q: string;
+  a: string;
+}
 
 export interface SeoHeadOptions {
   title: string;
   description: string;
   canonicalUrl: string;
   robots?: string;
+  navLabel?: string;
+  faqs?: SeoFaqItem[];
 }
 
 function setMetaTag(attr: "name" | "property", key: string, content: string) {
@@ -29,15 +36,118 @@ function setCanonicalLink(href: string) {
   link.setAttribute("href", href);
 }
 
+function setStructuredJsonLd(options: SeoHeadOptions) {
+  if (typeof document === "undefined") return;
+  const el = document.getElementById("ugabyte-jsonld");
+  if (!el) return;
+
+  const isHome = options.canonicalUrl === `${SITE_ORIGIN}/`;
+  const graph: Record<string, unknown>[] = [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_ORIGIN}/#website`,
+      name: "UgaByte",
+      alternateName: "Ugabyte",
+      url: `${SITE_ORIGIN}/`,
+      inLanguage: "en-UG",
+      publisher: { "@id": `${SITE_ORIGIN}/#organization` },
+      description: HOMEPAGE_SEO.metaDescription,
+    },
+    {
+      "@type": "Organization",
+      "@id": `${SITE_ORIGIN}/#organization`,
+      name: "UgaByte",
+      alternateName: "Ugabyte",
+      url: `${SITE_ORIGIN}/`,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_ORIGIN}/favicon.png`,
+        width: 192,
+        height: 192,
+      },
+      image: `${SITE_ORIGIN}/android-chrome-512x512.png`,
+      areaServed: { "@type": "Country", name: "Uganda" },
+      sameAs: [
+        "https://x.com/ugabyteinc",
+        "https://instagram.com/ugabyteinc",
+        "https://tiktok.com/@ugabyteinc",
+        "https://facebook.com/ugabyteinc",
+      ],
+    },
+  ];
+
+  if (!isHome && options.navLabel) {
+    graph.push({
+      "@type": "CollectionPage",
+      "@id": `${options.canonicalUrl}#webpage`,
+      url: options.canonicalUrl,
+      name: options.title,
+      description: options.description,
+      isPartOf: { "@id": `${SITE_ORIGIN}/#website` },
+      about: { "@id": `${SITE_ORIGIN}/#organization` },
+      inLanguage: "en-UG",
+    });
+    graph.push({
+      "@type": "BreadcrumbList",
+      "@id": `${options.canonicalUrl}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "UgaByte", item: `${SITE_ORIGIN}/` },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: options.navLabel,
+          item: options.canonicalUrl,
+        },
+      ],
+    });
+  } else {
+    graph.push({
+      "@type": "SoftwareApplication",
+      "@id": `${SITE_ORIGIN}/#software`,
+      name: "UgaByte",
+      applicationCategory: "LifestyleApplication",
+      operatingSystem: "Web, Android, iOS",
+      url: "https://ugabyte.vercel.app/",
+      installUrl: "https://ugabyte.vercel.app/",
+      softwareVersion: "1.0.0",
+      publisher: { "@id": `${SITE_ORIGIN}/#organization` },
+      description: HOMEPAGE_SEO.metaDescription,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "UGX" },
+    });
+  }
+
+  if (options.faqs && options.faqs.length > 0) {
+    graph.push({
+      "@type": "FAQPage",
+      "@id": `${options.canonicalUrl}#faq`,
+      mainEntity: options.faqs.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.a,
+        },
+      })),
+    });
+  }
+
+  el.textContent = JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": graph,
+  });
+}
+
 /**
- * Keeps document title, canonical URL, Open Graph, Twitter Card, and robots meta
- * synchronized during client-side SPA navigation.
+ * Keeps document title, canonical URL, Open Graph, Twitter Card, robots meta,
+ * and Schema.org JSON-LD synchronized during client-side SPA navigation.
  */
 export function updateDocumentSeo({
   title,
   description,
   canonicalUrl,
   robots = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+  navLabel,
+  faqs,
 }: SeoHeadOptions) {
   if (typeof document === "undefined") return;
 
@@ -47,13 +157,17 @@ export function updateDocumentSeo({
   setMetaTag("name", "robots", robots);
 
   setMetaTag("property", "og:type", "website");
+  setMetaTag("property", "og:locale", "en_UG");
   setMetaTag("property", "og:site_name", "UgaByte");
   setMetaTag("property", "og:title", title);
   setMetaTag("property", "og:description", description);
   setMetaTag("property", "og:url", canonicalUrl);
   setMetaTag("property", "og:image", HOMEPAGE_SEO.ogImage);
 
+  setMetaTag("name", "twitter:card", "summary_large_image");
   setMetaTag("name", "twitter:title", title);
   setMetaTag("name", "twitter:description", description);
   setMetaTag("name", "twitter:image", HOMEPAGE_SEO.ogImage);
+
+  setStructuredJsonLd({ title, description, canonicalUrl, robots, navLabel, faqs });
 }

@@ -173,15 +173,15 @@ export async function fetchLiveAppFeed(): Promise<LiveFeedPayload> {
   const rawDeals = [...dealsRows, ...adsRows];
   const deals: LiveAppListing[] = rawDeals.map((r) => {
     const { clean: cleanDesc } = parseAppText(r.description || r.content || "");
-    const { clean: cleanLoc } = parseAppText(r.location || "Campus Hub");
+    const { clean: cleanLoc } = parseAppText(r.location || "Kampala Hub");
     return {
       id: String(r.id),
       category: "deals",
-      title: r.title || r.name || "Campus Deal",
-      desc: cleanDesc || "Verified campus student deal",
-      location: cleanLoc || "Kampala Campus",
+      title: r.title || r.name || "Local Deal",
+      desc: cleanDesc || "Verified local deal on UgaByte",
+      location: cleanLoc || "Kampala, Uganda",
       time: formatRelativeTime(r.created_at),
-      price: r.price_string || (r.price ? `UGX ${Number(r.price).toLocaleString()}` : "Student Deal"),
+      price: r.price_string || (r.price ? `UGX ${Number(r.price).toLocaleString()}` : "Local Deal"),
       originalPrice: r.original_price_string || undefined,
       discount: r.discount || "DEAL",
       verified: true,
@@ -194,7 +194,7 @@ export async function fetchLiveAppFeed(): Promise<LiveFeedPayload> {
   // 2. Map real Marketplace Products
   const rawProducts = [...productsRows, ...marketRows];
   const products: LiveAppListing[] = rawProducts.map((r) => {
-    const { clean: cleanLoc, extraDesc } = parseAppText(r.location || "Campus Gate");
+    const { clean: cleanLoc, extraDesc } = parseAppText(r.location || "Kampala Pickup");
     const { clean: cleanDesc } = parseAppText(r.description || extraDesc || "");
     const priceStr =
       r.price_string ||
@@ -204,9 +204,9 @@ export async function fetchLiveAppFeed(): Promise<LiveFeedPayload> {
     return {
       id: String(r.id),
       category: "products",
-      title: r.title || r.name || "Campus Listing",
+      title: r.title || r.name || "Marketplace Listing",
       desc: cleanDesc || r.category || "Peer marketplace listing",
-      location: cleanLoc || "Campus Pickup",
+      location: cleanLoc || "Kampala Pickup",
       time: formatRelativeTime(r.created_at),
       price: priceStr,
       discount: r.category || "MARKET",
@@ -218,14 +218,14 @@ export async function fetchLiveAppFeed(): Promise<LiveFeedPayload> {
 
   // 3. Map real Events
   const events: LiveAppListing[] = eventsRows.map((r) => {
-    const { clean: cleanLoc, extraDesc } = parseAppText(r.location || "Campus Venue");
+    const { clean: cleanLoc, extraDesc } = parseAppText(r.location || "Kampala Venue");
     const { clean: cleanDesc } = parseAppText(r.description || extraDesc || r.price_sub_label || "");
     return {
       id: String(r.id),
       category: "events",
-      title: r.title || r.name || "Campus Event",
-      desc: cleanDesc || "Campus event",
-      location: cleanLoc || "Campus Venue",
+      title: r.title || r.name || "Live Event",
+      desc: cleanDesc || "Live event on UgaByte",
+      location: cleanLoc || "Kampala Venue",
       time: [r.date, r.time].filter(Boolean).join(" · ") || formatRelativeTime(r.created_at),
       price: r.price_string || (r.price ? `UGX ${Number(r.price).toLocaleString()}` : "FREE"),
       discount: r.verified_label || "EVENT",
@@ -245,9 +245,9 @@ export async function fetchLiveAppFeed(): Promise<LiveFeedPayload> {
     return {
       id: String(r.id),
       category: "gigs",
-      title: r.product_title || r.title || r.text?.slice(0, 48) || "Campus Opportunity",
-      desc: cleanDesc || "Student opportunity on UgaByte",
-      location: r.username ? `@${r.username}` : r.location || "Campus",
+      title: r.product_title || r.title || r.text?.slice(0, 48) || "Open Opportunity",
+      desc: cleanDesc || "Verified opportunity on UgaByte",
+      location: r.username ? `@${r.username}` : r.location || "Kampala",
       time: formatRelativeTime(r.created_at),
       price: r.product_price || r.price_string || r.budget || "Open",
       discount: r.tag || r.category || "GIG",

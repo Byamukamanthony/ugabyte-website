@@ -83,7 +83,7 @@ export const Footer: React.FC<FooterProps> = ({
               <UgaByteLogo className="h-7 sm:h-8" />
             </a>
             <p className="text-xs sm:text-sm text-[#A1A1AA] max-w-xs leading-relaxed">
-              Campus deals, zero-fee trading, events, and gigs for students in Uganda.
+              Verified local deals, zero-fee peer trading, live events, and freelance gigs across Uganda.
             </p>
           </div>
 
@@ -261,7 +261,7 @@ export const Footer: React.FC<FooterProps> = ({
 
         {/* Bottom copyright, campus coverage & Back to top */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-[#A1A1AA]/80 gap-3 text-center sm:text-left">
-          <div>&copy; 2026 UgaByte · MAK · MUBS · KYU · Kampala</div>
+          <div>&copy; 2026 UgaByte · Kampala · Entebbe · Uganda</div>
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}

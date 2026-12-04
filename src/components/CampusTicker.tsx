@@ -2,13 +2,14 @@ import React from "react";
 
 export const CampusTicker: React.FC = () => {
   const spots = [
+    "Kampala Central",
+    "Kololo",
+    "Ntinda",
+    "Bugolobi",
+    "Makindye",
+    "Entebbe",
     "Makerere",
-    "MUBS Nakawa",
-    "Kyambogo",
-    "Kikoni",
-    "Wandegeya",
-    "Mitchell",
-    "Lumumba",
+    "Nakawa",
   ];
 
   return (

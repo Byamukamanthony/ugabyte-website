@@ -26,11 +26,31 @@
       "source": "/ugabyte.apk",
       "destination": "https://ugabyte.vercel.app/",
       "permanent": false
+    },
+    {
+      "source": "/student-deals-uganda",
+      "destination": "/deals-uganda",
+      "permanent": true
+    },
+    {
+      "source": "/student-marketplace-uganda",
+      "destination": "/marketplace-uganda",
+      "permanent": true
+    },
+    {
+      "source": "/campus-events-uganda",
+      "destination": "/events-uganda",
+      "permanent": true
+    },
+    {
+      "source": "/student-gigs-uganda",
+      "destination": "/gigs-uganda",
+      "permanent": true
     }
   ],
   "rewrites": [
     {
-      "source": "/((?!assets/|favicon|android-chrome|apple-touch|pwa-maskable|og-image\\.png|ugabyte-icon|robots\\.txt|sitemap\\.xml|site\\.webmanifest|manifest\\.webmanifest|sw\\.js|registerSW\\.js|workbox-.*|student-deals-uganda|student-marketplace-uganda|campus-events-uganda|student-gigs-uganda).*)",
+      "source": "/((?!assets/|favicon|android-chrome|apple-touch|pwa-maskable|og-image\\.png|ugabyte-icon|robots\\.txt|sitemap\\.xml|site\\.webmanifest|manifest\\.webmanifest|sw\\.js|registerSW\\.js|workbox-.*|deals-uganda|marketplace-uganda|events-uganda|gigs-uganda).*)",
       "destination": "/index.html"
     }
   ],

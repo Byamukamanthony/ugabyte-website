@@ -3,10 +3,17 @@ import { UGABYTE_APP_LINKS } from "../config/ugabyte";
 export const SITE_ORIGIN = "https://ugabyte-website.vercel.app";
 
 export type CategoryRouteSlug =
-  | "student-deals-uganda"
-  | "student-marketplace-uganda"
-  | "campus-events-uganda"
-  | "student-gigs-uganda";
+  | "deals-uganda"
+  | "marketplace-uganda"
+  | "events-uganda"
+  | "gigs-uganda";
+
+export const LEGACY_CATEGORY_REDIRECTS: Record<string, CategoryRouteSlug> = {
+  "student-deals-uganda": "deals-uganda",
+  "student-marketplace-uganda": "marketplace-uganda",
+  "campus-events-uganda": "events-uganda",
+  "student-gigs-uganda": "gigs-uganda",
+};
 
 export interface CategorySeoPageConfig {
   slug: CategoryRouteSlug;
@@ -43,80 +50,80 @@ export interface CategorySeoPageConfig {
 }
 
 export const HOMEPAGE_SEO = {
-  title: "UgaByte — Student Deals, Events & Opportunities",
+  title: "UgaByte — Deals, Marketplace, Events & Gigs in Uganda",
   metaDescription:
-    "UgaByte connects students across Uganda with verified campus deals, affordable local food, a zero-fee marketplace, university events, and opportunities.",
+    "Discover verified local deals, great food, a zero-fee peer marketplace, live events, and freelance gigs across Kampala and Uganda on UgaByte.",
   canonicalUrl: `${SITE_ORIGIN}/`,
   ogImage: `${SITE_ORIGIN}/og-image.png`,
 } as const;
 
 export const CATEGORY_SEO_PAGES: Record<CategoryRouteSlug, CategorySeoPageConfig> = {
-  "student-deals-uganda": {
-    slug: "student-deals-uganda",
-    path: "/student-deals-uganda",
-    canonicalUrl: `${SITE_ORIGIN}/student-deals-uganda`,
+  "deals-uganda": {
+    slug: "deals-uganda",
+    path: "/deals-uganda",
+    canonicalUrl: `${SITE_ORIGIN}/deals-uganda`,
     navLabel: "Deals",
-    shortBadge: "Deals & Food",
+    shortBadge: "Deals & Dining",
     feedCategory: "deals",
-    title: "Student Deals & Affordable Campus Food in Uganda | UgaByte",
+    title: "Local Deals & Food Offers in Uganda | UgaByte",
     metaDescription:
-      "Discover verified student discounts, affordable meals, printing offers, and hostel deals around Makerere, MUBS Nakawa, and Kyambogo University on UgaByte.",
-    h1: "Student Deals & Campus Food in Uganda",
+      "Explore verified restaurant deals, café combos, and local business discounts across Kampala, Kololo, Ntinda, and Uganda with UgaByte.",
+    h1: "Local Deals & Dining in Uganda",
     subtitle:
-      "Verified meal drops, printing discounts, and hostel offers near Kampala university gates.",
-    overviewTitle: "How Campus Deals Work",
+      "Verified meal drops, café combos, and local business offers across Kampala and Uganda.",
+    overviewTitle: "How Local Deals Work",
     overviewParagraphs: [
-      "UgaByte partners with local cafés, restaurants, print shops, and hostels around university gates to share real-time student discounts.",
-      "Every deal shows transparent UGX pricing, gate proximity, and instant access in the Web App or installed phone app at zero cost.",
+      "UgaByte partners with restaurants, cafés, retail shops, and local service businesses across Kampala and Uganda to share real-time verified discounts.",
+      "Every deal shows transparent UGX pricing, neighborhood proximity, and instant access in the Web App or installed phone app at zero cost.",
     ],
     appLink: UGABYTE_APP_LINKS.deals,
     appCtaLabel: "Open Deals",
     highlights: [
       {
-        title: "Meals & Snacks",
-        description: "Budget lunch combos and café offers near Kikoni, Wandegeya, Nakawa, and Banda.",
+        title: "Meals & Dining",
+        description: "Lunch specials and café offers across Central Kampala, Kololo, Ntinda, and Wandegeya.",
       },
       {
-        title: "Study & Hostel",
-        description: "Discounts on printing, binding, laundry, repairs, and hostel rooms.",
+        title: "Everyday Services",
+        description: "Discounts on salons, laundry, printing, repairs, and local essentials.",
       },
       {
-        title: "Verified Shops",
-        description: "Real campus-area merchants with clear pickup gates.",
+        title: "Verified Merchants",
+        description: "Trusted local storefronts with clear pickup neighborhoods.",
       },
     ],
     howToSteps: [
       {
         step: "01",
         title: "Browse Drops",
-        detail: "Filter live food and service offers by campus hub.",
+        detail: "Filter live food and lifestyle offers by Kampala neighborhood or hub.",
       },
       {
         step: "02",
-        title: "Check Gate",
-        detail: "Confirm pickup near Makerere, MUBS Nakawa, or Kyambogo.",
+        title: "Check Location",
+        detail: "Confirm pickup near Central, Kololo, Ntinda, Bugolobi, or Makerere.",
       },
       {
         step: "03",
         title: "Redeem",
-        detail: "Claim in the app and pay the merchant directly.",
+        detail: "Claim in the app and pay the merchant directly on site.",
       },
     ],
     campusZones: [
-      "Makerere & Kikoni",
-      "Wandegeya",
-      "Sir Apollo Rd",
-      "MUBS Nakawa",
-      "Kyambogo Banda",
+      "Kampala Central",
+      "Kololo & Acacia",
+      "Ntinda & Bukoto",
+      "Bugolobi & Nakawa",
+      "Makerere & Wandegeya",
     ],
-    contributorTitle: "Run a Shop Near Campus?",
+    contributorTitle: "Run a Local Business?",
     contributorDescription:
-      "Publish flash meal deals or student discounts directly to nearby university students.",
+      "Publish flash meal deals or store discounts directly to thousands of local buyers across Uganda.",
     contributorCtaLabel: "Partner as Merchant",
     faqs: [
       {
-        q: "Are student deals free to claim?",
-        a: "Yes. Claiming deals is free—you only pay the merchant upon redemption.",
+        q: "Are deals free to claim?",
+        a: "Yes. Claiming offers is free—you only pay the merchant upon redemption.",
       },
       {
         q: "How can a business post a deal?",
@@ -125,232 +132,232 @@ export const CATEGORY_SEO_PAGES: Record<CategoryRouteSlug, CategorySeoPageConfig
     ],
   },
 
-  "student-marketplace-uganda": {
-    slug: "student-marketplace-uganda",
-    path: "/student-marketplace-uganda",
-    canonicalUrl: `${SITE_ORIGIN}/student-marketplace-uganda`,
+  "marketplace-uganda": {
+    slug: "marketplace-uganda",
+    path: "/marketplace-uganda",
+    canonicalUrl: `${SITE_ORIGIN}/marketplace-uganda`,
     navLabel: "Marketplace",
     shortBadge: "0% Fee",
     feedCategory: "products",
-    title: "Student Marketplace in Uganda — Buy & Sell Peer-to-Peer | UgaByte",
+    title: "Direct Marketplace in Uganda (0% Fee) | UgaByte",
     metaDescription:
-      "Buy and sell laptops, scientific calculators, textbooks, and hostel essentials peer-to-peer across Ugandan universities with UGX 0 commission on UgaByte.",
-    h1: "Student Marketplace in Uganda",
+      "Buy and sell phones, laptops, electronics, fashion, and everyday essentials peer-to-peer across Kampala and Uganda with 0% commission on UgaByte.",
+    h1: "Direct Marketplace in Uganda",
     subtitle:
-      "Buy and sell laptops, calculators, books, and hostel gear with fellow students at 0% commission.",
-    overviewTitle: "Zero-Fee Campus Trading",
+      "Buy and sell phones, electronics, fashion, and essentials directly with people near you at 0% commission.",
+    overviewTitle: "Zero-Fee Local Trading",
     overviewParagraphs: [
-      "Connect with buyers and sellers on your own campus so study gear and hostel essentials stay affordable and within walking distance.",
-      "Personal student listings carry UGX 0 fees. Meet at busy university gates or hall receptions to inspect items before paying.",
+      "Connect directly with buyers and sellers in your neighborhood so tech gear, fashion, and household items stay affordable and easy to inspect in person.",
+      "Personal listings carry UGX 0 fees. Meet in busy public malls or city hubs during daylight to inspect items before paying.",
     ],
     appLink: UGABYTE_APP_LINKS.marketplace,
     appCtaLabel: "Open Marketplace",
     highlights: [
       {
         title: "UGX 0 Commission",
-        description: "List personal items for free and keep 100% of every sale.",
+        description: "List items for free and keep 100% of every sale.",
       },
       {
-        title: "Gate Meetups",
-        description: "Inspect electronics in daylight at public campus gates before paying.",
+        title: "Public Meetups",
+        description: "Inspect electronics in daylight at central malls and public hubs before paying.",
       },
       {
         title: "Low Data",
-        description: "Compressed photos load fast on hostel Wi-Fi or mobile bundles.",
+        description: "Fast-loading listings optimized for mobile bundles across Uganda.",
       },
     ],
     howToSteps: [
       {
         step: "01",
-        title: "Filter Campus",
-        detail: "Search electronics, calculators, books, or hostel gear nearby.",
+        title: "Filter Area",
+        detail: "Search phones, laptops, home gear, or fashion nearby.",
       },
       {
         step: "02",
         title: "Message Seller",
-        detail: "Check specs, photos, and pickup gate in the Web App.",
+        detail: "Check specs, photos, and pickup point in the Web App.",
       },
       {
         step: "03",
         title: "Inspect & Pay",
-        detail: "Test items in person at a public gate before paying.",
+        detail: "Test items in person at a public spot before paying.",
       },
     ],
     campusZones: [
-      "Makerere Main Gate",
-      "University Halls",
-      "MUBS Nakawa",
-      "Kyambogo Banda",
-      "UCU & MUST (Next)",
+      "Kampala Central",
+      "Ntinda & Bukoto",
+      "Acacia & Kololo",
+      "Nakawa & Bugolobi",
+      "Entebbe & Wakiso",
     ],
-    contributorTitle: "Selling Gadgets or Books?",
+    contributorTitle: "Selling Gadgets or Gear?",
     contributorDescription:
-      "Turn unused electronics or hostel gear into cash in minutes on UgaByte.",
+      "Turn unused electronics, fashion, or gear into cash in minutes on UgaByte.",
     contributorCtaLabel: "List an Item",
     faqs: [
       {
         q: "Does UgaByte take a cut?",
-        a: "No. Student peer-to-peer listings have UGX 0 listing fees and 0% commission.",
+        a: "No. Personal peer-to-peer listings have UGX 0 listing fees and 0% commission.",
       },
       {
         q: "How do buyers stay safe?",
-        a: "Meet at public campus gates in daylight and test items thoroughly before paying.",
+        a: "Meet at public malls or busy city hubs in daylight and test items thoroughly before paying.",
       },
     ],
   },
 
-  "campus-events-uganda": {
-    slug: "campus-events-uganda",
-    path: "/campus-events-uganda",
-    canonicalUrl: `${SITE_ORIGIN}/campus-events-uganda`,
+  "events-uganda": {
+    slug: "events-uganda",
+    path: "/events-uganda",
+    canonicalUrl: `${SITE_ORIGIN}/events-uganda`,
     navLabel: "Events",
-    shortBadge: "Campus Calendar",
+    shortBadge: "Events Calendar",
     feedCategory: "events",
-    title: "University & Campus Events in Uganda — Tech, Guild & Sports | UgaByte",
+    title: "Live Events, Concerts & Meetups in Uganda | UgaByte",
     metaDescription:
-      "Track upcoming university hackathons, career fairs, guild nights, freshers orientation, and inter-university sports across Kampala and Uganda on UgaByte.",
-    h1: "University & Campus Events in Uganda",
+      "Find concerts, live shows, tech meetups, pop-up markets, and sports fixtures happening across Kampala and Uganda on the UgaByte events feed.",
+    h1: "Live Events & Hubs in Uganda",
     subtitle:
-      "Hackathons, career fairs, public lectures, guild nights, and university sports in one live feed.",
-    overviewTitle: "One Live Campus Calendar",
+      "Concerts, tech meetups, pop-up markets, comedy nights, and sports fixtures in one live feed.",
+    overviewTitle: "One Live Events Calendar",
     overviewParagraphs: [
-      "Skip scattered noticeboards and missed WhatsApp flyers—see verified dates, venues, and entry details across Ugandan universities.",
-      "Student clubs, faculties, and guild teams can publish free or ticketed campus events directly in the UgaByte Web App.",
+      "Skip scattered flyers and outdated posts—discover verified event dates, venues, and ticket details across Kampala and Uganda.",
+      "Event organizers, venues, and community hosts can publish free or ticketed listings directly in the UgaByte Web App.",
     ],
     appLink: UGABYTE_APP_LINKS.events,
     appCtaLabel: "Open Events",
     highlights: [
       {
-        title: "Tech & Hackathons",
-        description: "Developer meetups, software hackathons, and startup pitch nights.",
+        title: "Music & Nightlife",
+        description: "Live concerts, festivals, comedy shows, and rooftop sessions.",
       },
       {
-        title: "Careers & Lectures",
-        description: "Graduate recruitment drives, scholarships, and faculty symposiums.",
+        title: "Tech & Networking",
+        description: "Developer meetups, startup pitch nights, workshops, and expos.",
       },
       {
-        title: "Guild & Sports",
-        description: "Cultural galas, freshers nights, and inter-university fixtures.",
+        title: "Markets & Sports",
+        description: "Weekend pop-up markets, cultural showcases, and sports fixtures.",
       },
     ],
     howToSteps: [
       {
         step: "01",
         title: "Check Dates",
-        detail: "Browse events happening this week across Kampala campuses.",
+        detail: "Browse events happening this week across Kampala and Entebbe.",
       },
       {
         step: "02",
         title: "RSVP",
-        detail: "Confirm venue, entry rules, or free registration in the app.",
+        detail: "Confirm venue, entry details, or registration inside the app.",
       },
       {
         step: "03",
         title: "Share",
-        detail: "Send clean event links to your course or hostel group.",
+        detail: "Send clean event links to friends and community groups.",
       },
     ],
     campusZones: [
-      "Makerere Auditoriums",
-      "MUBS Nakawa",
-      "Kyambogo Grounds",
+      "Lugogo & Naguru",
+      "Kololo & Nakasero",
       "Kampala Tech Hubs",
-      "University Leagues",
+      "Makerere & Nakawa",
+      "Entebbe Waterfront",
     ],
-    contributorTitle: "Hosting a Club or Guild Event?",
+    contributorTitle: "Hosting an Event or Pop-Up?",
     contributorDescription:
-      "Share your meetup, hackathon, or gala so students across Uganda can attend.",
+      "Share your concert, workshop, or market so people across Uganda can discover and attend.",
     contributorCtaLabel: "Publish Event",
     faqs: [
       {
-        q: "Are student club events free to list?",
-        a: "Yes. Clubs, faculties, and associations list free campus events at zero cost.",
+        q: "Are community events free to list?",
+        a: "Yes. Hosts and organizers can publish free or ticketed listings directly on UgaByte.",
       },
       {
         q: "Who can attend listed events?",
-        a: "Each listing states whether entry is open to all students or specific faculties.",
+        a: "Listings clearly note public entry, age rules, or registration details.",
       },
     ],
   },
 
-  "student-gigs-uganda": {
-    slug: "student-gigs-uganda",
-    path: "/student-gigs-uganda",
-    canonicalUrl: `${SITE_ORIGIN}/student-gigs-uganda`,
+  "gigs-uganda": {
+    slug: "gigs-uganda",
+    path: "/gigs-uganda",
+    canonicalUrl: `${SITE_ORIGIN}/gigs-uganda`,
     navLabel: "Gigs",
     shortBadge: "Opportunities",
     feedCategory: "gigs",
-    title: "Student Gigs, Internships & Campus Opportunities in Uganda | UgaByte",
+    title: "Gigs, Jobs & Freelance Work in Uganda | UgaByte",
     metaDescription:
-      "Find paid student gigs, brand ambassador roles, freelance services, and university internships in Kampala and across Uganda on the UgaByte platform.",
-    h1: "Student Gigs & Internships in Uganda",
+      "Browse paid freelance gigs, creative contracts, local jobs, and open opportunities across Kampala and Uganda with zero application fees on UgaByte.",
+    h1: "Gigs & Opportunities in Uganda",
     subtitle:
-      "Paid campus gigs, freelance student services, and verified internships built around lecture schedules.",
-    overviewTitle: "Flexible Work for Students",
+      "Paid local contracts, freelance services, and verified opportunities built for flexible work.",
+    overviewTitle: "Flexible Work & Local Talent",
     overviewParagraphs: [
-      "UgaByte connects undergraduates across Uganda with vetted short-term gigs, brand campaigns, freelance tasks, and internships.",
-      "Students offering coding, design, photography, or tutoring can also showcase their skills directly inside the Web App.",
+      "UgaByte connects businesses and clients across Uganda with vetted short-term contracts, creative projects, brand campaigns, and open roles.",
+      "Freelancers offering software engineering, design, photography, video, or consulting can showcase their services directly in the Web App.",
     ],
     appLink: UGABYTE_APP_LINKS.opportunities,
     appCtaLabel: "Open Gigs",
     highlights: [
       {
-        title: "Paid Campus Gigs",
-        description: "Event staffing, research fieldwork, content, and brand roles.",
+        title: "Paid Contracts",
+        description: "Event staffing, field campaigns, content production, and short-term hires.",
       },
       {
-        title: "Internships",
-        description: "Field attachments, graduate tracks, and fellowship deadlines.",
+        title: "Full & Part-Time",
+        description: "Graduate programs, entry roles, and local fellowships.",
       },
       {
-        title: "Peer Freelance",
-        description: "Offer tutoring, coding, photography, or design to peers.",
+        title: "Freelance Showcase",
+        description: "Offer coding, design, media production, or consulting directly.",
       },
     ],
     howToSteps: [
       {
         step: "01",
         title: "Browse Roles",
-        detail: "Explore live gigs, internships, and peer service requests.",
+        detail: "Explore live gigs, local roles, and freelance service requests.",
       },
       {
         step: "02",
         title: "Check Scope",
-        detail: "Review schedule, location, and pay before applying.",
+        detail: "Review schedule, location, and compensation before applying.",
       },
       {
         step: "03",
         title: "Apply or Post",
-        detail: "Connect directly or list your skill in the Web App.",
+        detail: "Connect directly or showcase your service free in the Web App.",
       },
     ],
     campusZones: [
-      "Makerere Colleges",
-      "MUBS Nakawa",
-      "Kyambogo",
+      "Kampala Central",
+      "Kololo & Ntinda",
+      "Nakawa & Bugolobi",
       "Remote Uganda",
-      "Kampala Startups",
+      "Startups & Agencies",
     ],
-    contributorTitle: "Hiring Interns or Student Talent?",
+    contributorTitle: "Hiring Local Talent or Freelancers?",
     contributorDescription:
-      "Reach motivated university students across Uganda for internships or campaigns.",
+      "Reach skilled professionals, creators, and graduates across Uganda for contracts or roles.",
     contributorCtaLabel: "Post Opportunity",
     faqs: [
       {
-        q: "Do students pay to apply?",
+        q: "Do applicants pay to apply?",
         a: "Never. Legitimate roles on UgaByte never charge application fees.",
       },
       {
-        q: "Can students post freelance skills?",
-        a: "Yes. Showcase tutoring, coding, design, or photography free in the app.",
+        q: "Can freelancers post their services?",
+        a: "Yes. Showcase coding, design, photography, writing, or consulting free in the app.",
       },
     ],
   },
 };
 
 export const CATEGORY_PAGE_LIST: CategorySeoPageConfig[] = [
-  CATEGORY_SEO_PAGES["student-deals-uganda"],
-  CATEGORY_SEO_PAGES["student-marketplace-uganda"],
-  CATEGORY_SEO_PAGES["campus-events-uganda"],
-  CATEGORY_SEO_PAGES["student-gigs-uganda"],
+  CATEGORY_SEO_PAGES["deals-uganda"],
+  CATEGORY_SEO_PAGES["marketplace-uganda"],
+  CATEGORY_SEO_PAGES["events-uganda"],
+  CATEGORY_SEO_PAGES["gigs-uganda"],
 ];

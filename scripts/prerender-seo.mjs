@@ -6,85 +6,125 @@ const WEB_APP_ORIGIN = "https://ugabyte.vercel.app";
 
 const ROUTES = [
   {
-    slug: "student-deals-uganda",
+    slug: "deals-uganda",
     navLabel: "Deals",
-    title: "Student Deals & Affordable Campus Food in Uganda | UgaByte",
+    title: "Local Deals & Food Offers in Uganda | UgaByte",
     description:
-      "Discover verified student discounts, affordable meals, printing offers, and hostel deals around Makerere, MUBS Nakawa, and Kyambogo University on UgaByte.",
-    h1: "Student Deals & Campus Food in Uganda",
+      "Explore verified restaurant deals, café combos, and local business discounts across Kampala, Kololo, Ntinda, and Uganda with UgaByte.",
+    h1: "Local Deals & Dining in Uganda",
     intro:
-      "Verified meal drops, printing discounts, and hostel offers near Kampala university gates.",
+      "Verified meal drops, café combos, and local business offers across Kampala and Uganda.",
     paragraphs: [
-      "UgaByte partners with local cafés, restaurants, print shops, and hostels around university gates to share real-time student discounts.",
-      "Every deal shows transparent UGX pricing, gate proximity, and instant access in the Web App or installed phone app at zero cost.",
+      "UgaByte partners with restaurants, cafés, retail shops, and local service businesses across Kampala and Uganda to share real-time verified discounts.",
+      "Every deal shows transparent UGX pricing, neighborhood proximity, and instant access in the Web App or installed phone app at zero cost.",
     ],
     bullets: [
-      "Budget lunch combos and café offers near campus gates.",
-      "Printing, binding, laundry, repairs, and hostel offers.",
-      "Local merchants can publish flash student discounts.",
+      "Lunch specials and café offers across Central Kampala, Kololo, Ntinda, and Wandegeya.",
+      "Discounts on salons, laundry, printing, repairs, and local essentials.",
+      "Trusted local storefronts with clear pickup neighborhoods.",
+    ],
+    faqs: [
+      {
+        q: "Are deals free to claim?",
+        a: "Yes. Claiming offers is free—you only pay the merchant upon redemption.",
+      },
+      {
+        q: "How can a business post a deal?",
+        a: "Submit a partner request or publish offers directly in the UgaByte Web App.",
+      },
     ],
     appUrl: `${WEB_APP_ORIGIN}/campus-deals`,
     appCta: "Open Deals",
   },
   {
-    slug: "student-marketplace-uganda",
+    slug: "marketplace-uganda",
     navLabel: "Marketplace",
-    title: "Student Marketplace in Uganda — Buy & Sell Peer-to-Peer | UgaByte",
+    title: "Direct Marketplace in Uganda (0% Fee) | UgaByte",
     description:
-      "Buy and sell laptops, scientific calculators, textbooks, and hostel essentials peer-to-peer across Ugandan universities with UGX 0 commission on UgaByte.",
-    h1: "Student Marketplace in Uganda",
+      "Buy and sell phones, laptops, electronics, fashion, and everyday essentials peer-to-peer across Kampala and Uganda with 0% commission on UgaByte.",
+    h1: "Direct Marketplace in Uganda",
     intro:
-      "Buy and sell laptops, calculators, books, and hostel gear with fellow students at 0% commission.",
+      "Buy and sell phones, electronics, fashion, and essentials directly with people near you at 0% commission.",
     paragraphs: [
-      "Connect with buyers and sellers on your own campus so study gear and hostel essentials stay affordable and within walking distance.",
-      "Personal student listings carry UGX 0 fees. Meet at busy university gates or hall receptions to inspect items before paying.",
+      "Connect directly with buyers and sellers in your neighborhood so tech gear, fashion, and household items stay affordable and easy to inspect in person.",
+      "Personal listings carry UGX 0 fees. Meet in busy public malls or city hubs during daylight to inspect items before paying.",
     ],
     bullets: [
-      "UGX 0 listing fee and 0% commission on student sales.",
-      "Trade laptops, calculators, textbooks, and hostel gear.",
-      "Daylight campus-gate inspection across Makerere, MUBS, and Kyambogo.",
+      "UGX 0 listing fee and 0% commission on peer-to-peer sales.",
+      "Trade phones, laptops, audio gear, fashion, and home items.",
+      "Daylight meetups at public malls and city hubs across Kampala and Entebbe.",
+    ],
+    faqs: [
+      {
+        q: "Does UgaByte take a cut?",
+        a: "No. Personal peer-to-peer listings have UGX 0 listing fees and 0% commission.",
+      },
+      {
+        q: "How do buyers stay safe?",
+        a: "Meet at public malls or busy city hubs in daylight and test items thoroughly before paying.",
+      },
     ],
     appUrl: `${WEB_APP_ORIGIN}/marketplace`,
     appCta: "Open Marketplace",
   },
   {
-    slug: "campus-events-uganda",
+    slug: "events-uganda",
     navLabel: "Events",
-    title: "University & Campus Events in Uganda — Tech, Guild & Sports | UgaByte",
+    title: "Live Events, Concerts & Meetups in Uganda | UgaByte",
     description:
-      "Track upcoming university hackathons, career fairs, guild nights, freshers orientation, and inter-university sports across Kampala and Uganda on UgaByte.",
-    h1: "University & Campus Events in Uganda",
+      "Find concerts, live shows, tech meetups, pop-up markets, and sports fixtures happening across Kampala and Uganda on the UgaByte events feed.",
+    h1: "Live Events & Hubs in Uganda",
     intro:
-      "Hackathons, career fairs, public lectures, guild nights, and university sports in one live feed.",
+      "Concerts, tech meetups, pop-up markets, comedy nights, and sports fixtures in one live feed.",
     paragraphs: [
-      "Skip scattered noticeboards and missed WhatsApp flyers—see verified dates, venues, and entry details across Ugandan universities.",
-      "Student clubs, faculties, and guild teams can publish free or ticketed campus events directly in the UgaByte Web App.",
+      "Skip scattered flyers and outdated posts—discover verified event dates, venues, and ticket details across Kampala and Uganda.",
+      "Event organizers, venues, and community hosts can publish free or ticketed listings directly in the UgaByte Web App.",
     ],
     bullets: [
-      "Developer meetups, hackathons, and pitch nights.",
-      "Career fairs, scholarships, and faculty symposiums.",
-      "Cultural galas, freshers nights, and university sports.",
+      "Live concerts, festivals, comedy shows, and rooftop sessions.",
+      "Developer meetups, startup pitch nights, workshops, and expos.",
+      "Weekend pop-up markets, cultural showcases, and sports fixtures.",
+    ],
+    faqs: [
+      {
+        q: "Are community events free to list?",
+        a: "Yes. Hosts and organizers can publish free or ticketed listings directly on UgaByte.",
+      },
+      {
+        q: "Who can attend listed events?",
+        a: "Listings clearly note public entry, age rules, or registration details.",
+      },
     ],
     appUrl: `${WEB_APP_ORIGIN}/events`,
     appCta: "Open Events",
   },
   {
-    slug: "student-gigs-uganda",
+    slug: "gigs-uganda",
     navLabel: "Gigs",
-    title: "Student Gigs, Internships & Campus Opportunities in Uganda | UgaByte",
+    title: "Gigs, Jobs & Freelance Work in Uganda | UgaByte",
     description:
-      "Find paid student gigs, brand ambassador roles, freelance services, and university internships in Kampala and across Uganda on the UgaByte platform.",
-    h1: "Student Gigs & Internships in Uganda",
+      "Browse paid freelance gigs, creative contracts, local jobs, and open opportunities across Kampala and Uganda with zero application fees on UgaByte.",
+    h1: "Gigs & Opportunities in Uganda",
     intro:
-      "Paid campus gigs, freelance student services, and verified internships built around lecture schedules.",
+      "Paid local contracts, freelance services, and verified opportunities built for flexible work.",
     paragraphs: [
-      "UgaByte connects undergraduates across Uganda with vetted short-term gigs, brand campaigns, freelance tasks, and internships.",
-      "Students offering coding, design, photography, or tutoring can also showcase their skills directly inside the Web App.",
+      "UgaByte connects businesses and clients across Uganda with vetted short-term contracts, creative projects, brand campaigns, and open roles.",
+      "Freelancers offering software engineering, design, photography, video, or consulting can showcase their services directly in the Web App.",
     ],
     bullets: [
-      "Paid event staffing, research fieldwork, and brand roles.",
-      "Internships and fellowships for Ugandan students.",
-      "Peer freelance showcase for student tutors, coders, and creatives.",
+      "Paid event staffing, field campaigns, content production, and short-term hires.",
+      "Graduate programs, entry roles, and local fellowships.",
+      "Freelance showcase for coding, design, media production, and consulting.",
+    ],
+    faqs: [
+      {
+        q: "Do applicants pay to apply?",
+        a: "Never. Legitimate roles on UgaByte never charge application fees.",
+      },
+      {
+        q: "Can freelancers post their services?",
+        a: "Yes. Showcase coding, design, photography, writing, or consulting free in the app.",
+      },
     ],
     appUrl: `${WEB_APP_ORIGIN}/opportunities`,
     appCta: "Open Gigs",
@@ -171,6 +211,18 @@ for (const route of ROUTES) {
           },
         ],
       },
+      {
+        "@type": "FAQPage",
+        "@id": `${canonicalUrl}#faq`,
+        mainEntity: route.faqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: f.a,
+          },
+        })),
+      },
     ],
   };
 
@@ -182,29 +234,29 @@ for (const route of ROUTES) {
     .join("\n            ");
 
   const bodyShell = `
-      <header class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between border-b border-[#232936]">
+      <header class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between border-b border-[#242424]">
         <a href="/" class="text-lg font-black text-white">UgaByte</a>
-        <nav aria-label="Breadcrumb" class="text-xs text-[#8E98A8]">
+        <nav aria-label="Breadcrumb" class="text-xs text-[#A1A1AA]">
           <a href="/" class="hover:underline">Home</a> / <span>${escapeHtml(route.navLabel)}</span>
         </nav>
       </header>
       <main class="max-w-5xl mx-auto px-4 py-12 space-y-8">
         <article class="space-y-4">
           <h1 class="text-3xl sm:text-5xl font-black text-white">${escapeHtml(route.h1)}</h1>
-          <p class="text-base text-[#e3e2e8]">${escapeHtml(route.intro)}</p>
+          <p class="text-base text-[#E4E4E7]">${escapeHtml(route.intro)}</p>
           ${route.paragraphs
-            .map((p) => `<p class="text-sm text-[#8E98A8] leading-relaxed">${escapeHtml(p)}</p>`)
+            .map((p) => `<p class="text-sm text-[#A1A1AA] leading-relaxed">${escapeHtml(p)}</p>`)
             .join("\n          ")}
-          <ul class="list-disc pl-5 space-y-1.5 text-sm text-[#e3e2e8]">
+          <ul class="list-disc pl-5 space-y-1.5 text-sm text-[#E4E4E7]">
             ${route.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("\n            ")}
           </ul>
           <div class="pt-4 flex flex-wrap gap-3">
-            <a href="${route.appUrl}" class="px-6 py-3 rounded-full bg-[#cef11c] text-[#090A0E] text-xs font-black uppercase">${escapeHtml(route.appCta)}</a>
-            <a href="${WEB_APP_ORIGIN}/" class="px-6 py-3 rounded-full border border-[#232936] text-white text-xs font-bold">Install App</a>
+            <a href="${route.appUrl}" class="px-6 py-3 rounded-full bg-[#cef11c] text-[#080808] text-xs font-black uppercase">${escapeHtml(route.appCta)}</a>
+            <a href="${WEB_APP_ORIGIN}/" class="px-6 py-3 rounded-full border border-[#242424] text-white text-xs font-bold">Install App</a>
           </div>
         </article>
-        <nav aria-label="Related UgaByte Uganda Pages" class="pt-6 border-t border-[#232936]">
-          <h2 class="text-lg font-bold text-white mb-2">More Hubs</h2>
+        <nav aria-label="Related UgaByte Uganda Pages" class="pt-6 border-t border-[#242424]">
+          <h2 class="text-lg font-bold text-white mb-2">More Uganda Guides</h2>
           <ul class="space-y-1.5 text-sm">
             <li><a href="/" class="text-[#cef11c] underline">UgaByte Home</a></li>
             ${otherLinksHtml}

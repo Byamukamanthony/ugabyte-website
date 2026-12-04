@@ -35,7 +35,7 @@ export const ForBusinesses: React.FC<ForBusinessesProps> = ({
       <div aria-hidden="true" className="absolute inset-0 z-0 pointer-events-none select-none">
         <img
           src={merchantBackdropImg}
-          alt="Campus coffee and print merchant kiosk serving university students"
+          alt="Local merchants and storefront marketplace in Kampala, Uganda"
           referrerPolicy="no-referrer"
           className="h-full w-full object-cover object-center grayscale contrast-125 brightness-[0.4]"
           loading="lazy"
@@ -72,10 +72,10 @@ export const ForBusinesses: React.FC<ForBusinessesProps> = ({
             Merchants &amp; Sellers
           </span>
           <h2 className="text-2xl xs:text-3xl sm:text-4xl font-extrabold text-[#FFFFFF] photo-band-title tracking-tight leading-tight text-balance">
-            Sell to 10,000+ Students.
+            Reach 10,000+ Local Buyers.
           </h2>
           <p className="text-xs sm:text-sm text-[#E4E4E7] photo-band-muted max-w-md mx-auto leading-relaxed">
-            Reach students near Makerere, MUBS Nakawa, and Kyambogo directly with zero middleman cut.
+            Connect with shoppers across Kampala, Entebbe, Ntinda, and university neighborhoods with zero middleman cut.
           </p>
         </div>
 

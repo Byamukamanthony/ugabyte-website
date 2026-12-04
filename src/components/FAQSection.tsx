@@ -8,23 +8,23 @@ export const FAQSection: React.FC = () => {
   const faqs = [
     {
       q: "What is UgaByte?",
-      a: "Uganda's student platform for campus deals, affordable food, zero-fee peer-to-peer trading, events, and student gigs.",
+      a: "Uganda's platform for verified local food and lifestyle deals, a zero-fee peer marketplace, live events, and freelance gigs.",
     },
     {
-      q: "Which universities are supported?",
-      a: "Makerere, MUBS Nakawa, and Kyambogo are live, with UCU and MUST rolling out next.",
+      q: "Which areas in Uganda are supported?",
+      a: "Live across Greater Kampala—including Central, Kololo, Ntinda, Bugolobi, Makerere, Nakawa, and Kyambogo—with Entebbe, Mukono, and Mbarara hubs expanding.",
     },
     {
       q: "Are there marketplace fees?",
-      a: "No. Personal student listings cost UGX 0 with 0% commission.",
+      a: "No. Personal peer-to-peer listings cost UGX 0 with 0% commission.",
     },
     {
       q: "How do merchants post offers?",
-      a: "Click 'Partner with UgaByte' above to register your store details or publish directly inside the Web App.",
+      a: "Click 'Partner with UgaByte' above to register your business details or publish offers directly inside the Web App.",
     },
     {
-      q: "How do I install the UgaByte App?",
-      a: "Tap 'Install App' anywhere on this page to launch Google Chrome and install the full-screen UgaByte app without a browser bar, or tap 'Open Web App' directly.",
+      q: "How do I install the full UgaByte App?",
+      a: "Tap 'Install App' anywhere on this site to open UgaByte directly in Google Chrome, then choose Install (or ⋮ → Add to Home screen → Install, not Create shortcut) so it runs full-screen with no browser bar.",
     },
     {
       q: "How do I contact UgaByte?",

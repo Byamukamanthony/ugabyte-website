@@ -240,7 +240,7 @@ export const CategoryHubPage: React.FC<CategoryHubPageProps> = ({
           <div className="py-6 border-t border-[#242424] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="space-y-1">
               <h3 className="text-sm sm:text-base font-bold text-[#FFFFFF]">
-                Live Campus Feed
+                Live UgaByte Feed
               </h3>
               <p className="text-xs sm:text-sm text-[#A1A1AA] max-w-xl leading-relaxed">
                 Browse current {page.navLabel.toLowerCase()} or post for free in the Web App.
@@ -316,7 +316,7 @@ export const CategoryHubPage: React.FC<CategoryHubPageProps> = ({
 
             <div className="pt-4 border-t border-[#242424]">
               <h3 className="text-xs font-black uppercase tracking-wider text-[#cef11c] mb-3">
-                Campus Zones
+                Active Hubs &amp; Zones
               </h3>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#E4E4E7]">
                 {page.campusZones.map((zone) => (
@@ -346,8 +346,8 @@ export const CategoryHubPage: React.FC<CategoryHubPageProps> = ({
               {page.contributorDescription}
             </p>
             <div className="flex flex-wrap gap-3 pt-1">
-              {page.slug === "student-deals-uganda" ||
-              page.slug === "student-gigs-uganda" ? (
+              {page.slug === "deals-uganda" ||
+              page.slug === "gigs-uganda" ? (
                 <button
                   type="button"
                   onClick={onOpenPartnerModal}
