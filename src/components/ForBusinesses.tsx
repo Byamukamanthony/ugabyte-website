@@ -1,7 +1,8 @@
 import React, { useState, useRef } from "react";
 import { ExternalLink, Store } from "lucide-react";
 import { UGABYTE_APP_LINKS } from "../config/ugabyte";
-import merchantBackdropImg from "../assets/real/merchants-kampala.jpg";
+import merchantBackdropImg from "../assets/real/merchants-kampala.webp";
+import merchantBackdropMobileImg from "../assets/real/merchants-kampala-sm.webp";
 
 interface ForBusinessesProps {
   onOpenPartnerModal?: () => void;
@@ -35,10 +36,16 @@ export const ForBusinesses: React.FC<ForBusinessesProps> = ({
       <div aria-hidden="true" className="absolute inset-0 z-0 pointer-events-none select-none">
         <img
           src={merchantBackdropImg}
+          srcSet={`${merchantBackdropMobileImg} 768w, ${merchantBackdropImg} 1200w`}
+          sizes="100vw"
+          width={1200}
+          height={800}
+          loading="eager"
+          decoding="async"
+          fetchPriority="low"
           alt="Local merchants and storefront marketplace in Kampala, Uganda"
           referrerPolicy="no-referrer"
           className="h-full w-full object-cover object-center grayscale contrast-125 brightness-[0.4]"
-          loading="lazy"
         />
       </div>
 
@@ -53,10 +60,16 @@ export const ForBusinesses: React.FC<ForBusinessesProps> = ({
       >
         <img
           src={merchantBackdropImg}
+          srcSet={`${merchantBackdropMobileImg} 768w, ${merchantBackdropImg} 1200w`}
+          sizes="100vw"
+          width={1200}
+          height={800}
+          loading="eager"
+          decoding="async"
+          fetchPriority="low"
           alt=""
           referrerPolicy="no-referrer"
           className="h-full w-full object-cover object-center saturate-125 brightness-75"
-          loading="lazy"
         />
       </div>
 

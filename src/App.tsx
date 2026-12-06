@@ -15,7 +15,7 @@ import { LegalModal } from "./components/LegalModal";
 import { DownloadToast } from "./components/DownloadToast";
 import { OfflineIndicator } from "./components/OfflineIndicator";
 import { UGABYTE_WEB_APP_URL } from "./config/ugabyte";
-import { usePWAInstall } from "./hooks/usePWAInstall";
+import { usePWAInstall, AutomatedInstallOutcome } from "./hooks/usePWAInstall";
 import {
   CATEGORY_SEO_PAGES,
   CategoryRouteSlug,
@@ -43,7 +43,7 @@ function parseCategoryFromPathname(pathname: string): CategoryRouteSlug | null {
 export default function App() {
   const [partnerModalOpen, setPartnerModalOpen] = useState(false);
   const [legalTab, setLegalTab] = useState<"privacy" | "terms" | "cookie" | "refund" | null>(null);
-  const [toastState, setToastState] = useState<"chrome" | "ios" | null>(null);
+  const [toastState, setToastState] = useState<AutomatedInstallOutcome | null>(null);
   const [liveFeed, setLiveFeed] = useState<LiveFeedPayload>(EMPTY_LIVE_FEED);
   const [notFound, setNotFound] = useState(false);
   const [activeCategory, setActiveCategory] = useState<CategoryRouteSlug | null>(() =>
@@ -302,11 +302,7 @@ export default function App() {
       e.preventDefault();
     }
     const outcome = triggerAutomatedInstall();
-    if (outcome === "ios_guide") {
-      setToastState("ios");
-    } else {
-      setToastState("chrome");
-    }
+    setToastState(outcome);
   };
 
   const activeCategoryConfig = activeCategory ? CATEGORY_SEO_PAGES[activeCategory] : null;
@@ -440,10 +436,10 @@ export default function App() {
         onSelectTab={handleOpenLegal}
       />
 
-      {/* App Install Guidance Toast */}
+      {/* App Install Guidance Modal */}
       <DownloadToast
         show={toastState !== null}
-        mode={toastState || "chrome"}
+        mode={toastState || "chrome_android"}
         onClose={() => setToastState(null)}
       />
 

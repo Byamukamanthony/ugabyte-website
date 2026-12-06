@@ -15,10 +15,10 @@ export const UgaByteLogo: React.FC<UgaByteLogoProps> = ({
 }) => {
   return (
     <div className={`inline-flex items-center gap-2.5 select-none ${className}`}>
-      {/* Official 3D Isometric Faceted 'U' Icon (untouched original + responsive sizes) */}
+      {/* Official 3D Isometric Faceted 'U' Icon (untouched original + lightweight responsive sizes) */}
       <img
-        src="/assets/aistudio/ugabyte_icon_29c10976.png"
-        srcSet="/favicon-96x96.png 96w, /favicon.png 192w, /android-chrome-512x512.png 512w, /assets/aistudio/ugabyte_icon_29c10976.png 1600w"
+        src="/favicon-96x96.png"
+        srcSet="/favicon-96x96.png 96w, /favicon.png 192w, /android-chrome-512x512.png 512w"
         sizes="40px"
         width={36}
         height={36}

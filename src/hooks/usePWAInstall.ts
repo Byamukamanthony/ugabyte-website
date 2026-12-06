@@ -3,35 +3,17 @@ import { UGABYTE_WEB_APP_URL } from "../config/ugabyte";
 
 export type AutomatedInstallOutcome =
   | "chrome_intent"
-  | "ios_guide"
-  | "launched";
+  | "chrome_android"
+  | "chrome_desktop"
+  | "ios_guide";
 
-function openTargetInBrowser(href: string, openInNewTab: boolean) {
-  if (typeof window === "undefined") return;
-  if (openInNewTab) {
-    const opened = window.open(href, "_blank", "noopener,noreferrer");
-    if (opened) return;
-  }
-  if (typeof document === "undefined") return;
-  const link = document.createElement("a");
-  link.href = href;
-  if (openInNewTab) {
-    link.setAttribute("target", "_blank");
-    link.setAttribute("rel", "noopener noreferrer");
-  }
-  link.style.display = "none";
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-}
-
-function buildAndroidChromeIntentUrl(targetUrl: string): string {
+export function buildAndroidChromeIntentUrl(targetUrl: string): string {
   try {
     const parsed = new URL(targetUrl);
     const hostAndPath = `${parsed.host}${parsed.pathname}${parsed.search}${parsed.hash}`;
     const scheme = parsed.protocol.replace(":", "") || "https";
     const encodedFallback = encodeURIComponent(targetUrl);
-    return `intent://${hostAndPath}#Intent;scheme=${scheme};package=com.android.chrome;S.browser_fallback_url=${encodedFallback};end`;
+    return `intent://${hostAndPath}#Intent;scheme=${scheme};action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.android.chrome;S.browser_fallback_url=${encodedFallback};end`;
   } catch {
     return targetUrl;
   }
@@ -40,48 +22,74 @@ function buildAndroidChromeIntentUrl(targetUrl: string): string {
 function isAndroidGoogleChrome(ua: string): boolean {
   const isChrome =
     /chrome|crios/i.test(ua) &&
-    !/edga|edg\/|opr|samsungbrowser|ucbrowser|miuibrowser|duckduckgo|firefox|fxios|huaweibrowser|heytapbrowser|vivobrowser|oppobrowser|yabrowser/i.test(
+    !/edga|edg\/|opr|samsungbrowser|ucbrowser|miuibrowser|duckduckgo|firefox|fxios|huaweibrowser|heytapbrowser|vivobrowser|oppobrowser|yabrowser|brave/i.test(
       ua
     );
   const isInAppWebView =
-    /; wv\)|fbav|fban|instagram|tiktok|bytedance|musical_ly|snapchat|whatsapp|line\//i.test(ua);
-  return isChrome && !isInAppWebView;
+    /; wv\)|fbav|fban|instagram|tiktok|bytedance|musical_ly|snapchat|whatsapp|line\/|gsa\//i.test(
+      ua
+    );
+  const launchedFromAndroidApp =
+    typeof document !== "undefined" &&
+    document.referrer.toLowerCase().startsWith("android-app://");
+
+  return isChrome && !isInAppWebView && !launchedFromAndroidApp;
+}
+
+export function detectInstallOutcome(): AutomatedInstallOutcome {
+  if (typeof window === "undefined") return "chrome_desktop";
+
+  const isTopLevel = (() => {
+    try {
+      return window.self === window.top;
+    } catch {
+      return false;
+    }
+  })();
+
+  const ua = window.navigator.userAgent || "";
+  const isAndroid = /android/i.test(ua);
+  const isIOS =
+    /iphone|ipad|ipod/i.test(ua) ||
+    (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+
+  if (isAndroid && !isAndroidGoogleChrome(ua) && isTopLevel) {
+    return "chrome_intent";
+  }
+
+  if (isIOS) return "ios_guide";
+  return isAndroid ? "chrome_android" : "chrome_desktop";
 }
 
 export function usePWAInstall() {
-  const triggerAutomatedInstall = useCallback((): AutomatedInstallOutcome => {
-    if (typeof window === "undefined") return "launched";
+  const [isInstalled, setIsInstalled] = useState(false);
 
-    const isTopLevel = (() => {
-      try {
-        return window.self === window.top;
-      } catch {
-        return false;
-      }
-    })();
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const checkStandalone = () => {
+      const standalone =
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.matchMedia("(display-mode: fullscreen)").matches ||
+        (window.navigator as unknown as { standalone?: boolean }).standalone === true;
+      setIsInstalled(standalone);
+    };
+    checkStandalone();
 
-    const ua = window.navigator.userAgent || "";
-    const isAndroid = /android/i.test(ua);
-    const isIOS =
-      /iphone|ipad|ipod/i.test(ua) ||
-      (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
-
-    // On Android inside WebViews or third-party browsers, hand off directly to Google Chrome
-    // via Chrome Intent so Chrome opens UgaByte and installs it as a standalone app (not a shortcut).
-    if (isTopLevel && isAndroid && !isAndroidGoogleChrome(ua)) {
-      const intentUrl = buildAndroidChromeIntentUrl(UGABYTE_WEB_APP_URL);
-      openTargetInBrowser(intentUrl, false);
-      return "chrome_intent";
-    }
-
-    // Inside Chrome or Safari: open the standalone manifest-backed UgaByte app directly.
-    openTargetInBrowser(UGABYTE_WEB_APP_URL, true);
-    return isIOS ? "ios_guide" : "launched";
+    const mq = window.matchMedia("(display-mode: standalone)");
+    mq.addEventListener?.("change", checkStandalone);
+    return () => mq.removeEventListener?.("change", checkStandalone);
   }, []);
+
+  const triggerAutomatedInstall = useCallback((): AutomatedInstallOutcome => {
+    return detectInstallOutcome();
+  }, []);
+
+  const chromeIntentUrl = buildAndroidChromeIntentUrl(UGABYTE_WEB_APP_URL);
 
   return {
     isInstallable: true,
-    isInstalled: false,
+    isInstalled,
+    chromeIntentUrl,
     triggerAutomatedInstall,
   };
 }

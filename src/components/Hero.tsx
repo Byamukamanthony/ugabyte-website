@@ -2,7 +2,8 @@ import React, { useState, useRef } from "react";
 import { UGABYTE_WEB_APP_URL } from "../config/ugabyte";
 import { HOMEPAGE_SEO } from "../data/seoPages";
 import { shareUgaByteContent } from "../utils/share";
-import heroKampalaImg from "../assets/real/hero-kampala-night.jpg";
+import heroKampalaImg from "../assets/real/hero-kampala-night.webp";
+import heroKampalaMobileImg from "../assets/real/hero-kampala-night-sm.webp";
 import {
   Download,
   Globe,
@@ -68,6 +69,13 @@ export const Hero: React.FC<HeroProps> = ({
       <div aria-hidden="true" className="absolute inset-0 z-0 pointer-events-none select-none">
         <img
           src={heroKampalaImg}
+          srcSet={`${heroKampalaMobileImg} 768w, ${heroKampalaImg} 1280w`}
+          sizes="100vw"
+          width={1280}
+          height={959}
+          loading="eager"
+          decoding="sync"
+          fetchPriority="high"
           alt="Aerial twilight skyline of downtown Kampala and illuminated Nakivubo Stadium in Uganda"
           referrerPolicy="no-referrer"
           className="h-full w-full object-cover object-center grayscale contrast-125 brightness-[0.5]"
@@ -85,6 +93,13 @@ export const Hero: React.FC<HeroProps> = ({
       >
         <img
           src={heroKampalaImg}
+          srcSet={`${heroKampalaMobileImg} 768w, ${heroKampalaImg} 1280w`}
+          sizes="100vw"
+          width={1280}
+          height={959}
+          loading="eager"
+          decoding="async"
+          fetchPriority="low"
           alt=""
           referrerPolicy="no-referrer"
           className="h-full w-full object-cover object-center saturate-125 contrast-105 brightness-90"

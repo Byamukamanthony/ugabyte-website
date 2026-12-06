@@ -1,22 +1,81 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
-import {defineConfig} from 'vite';
-import {VitePWA} from 'vite-plugin-pwa';
+import { defineConfig, type Plugin } from 'vite';
+import { VitePWA } from 'vite-plugin-pwa';
+
+/**
+ * Automatically injects <link rel="preload" as="image"> into built HTML for the
+ * above-the-fold hero Kampala WebP assets so the browser fetches them immediately
+ * before React hydrates.
+ */
+function heroImagePreloadPlugin(): Plugin {
+  return {
+    name: 'ugabyte-hero-image-preload',
+    enforce: 'post',
+    transformIndexHtml(html, ctx) {
+      if (!ctx.bundle) return html;
+      const assetFiles = Object.keys(ctx.bundle);
+      const desktopHero = assetFiles.find(
+        (f) => f.includes('hero-kampala-night-') && !f.includes('hero-kampala-night-sm-') && f.endsWith('.webp')
+      );
+      const mobileHero = assetFiles.find(
+        (f) => f.includes('hero-kampala-night-sm-') && f.endsWith('.webp')
+      );
+      if (!desktopHero && !mobileHero) return html;
+
+      const href = `/${desktopHero || mobileHero}`;
+      const imageSrcSet =
+        mobileHero && desktopHero
+          ? `/${mobileHero} 768w, /${desktopHero} 1280w`
+          : undefined;
+      const attrs = [
+        'rel="preload"',
+        'as="image"',
+        'type="image/webp"',
+        `href="${href}"`,
+        imageSrcSet ? `imagesrcset="${imageSrcSet}" imagesizes="100vw"` : '',
+        'fetchpriority="high"',
+      ]
+        .filter(Boolean)
+        .join(' ');
+
+      return html.replace('</head>', `    <link ${attrs} />\n  </head>`);
+    },
+  };
+}
 
 export default defineConfig(() => {
   return {
     plugins: [
       react(),
       tailwindcss(),
+      heroImagePreloadPlugin(),
       VitePWA({
-        registerType: 'prompt',
+        registerType: 'autoUpdate',
         manifest: false,
         includeManifestIcons: false,
         workbox: {
-          globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
+          cleanupOutdatedCaches: true,
+          clientsClaim: true,
+          skipWaiting: true,
+          globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,jpg,jpeg,woff,woff2}'],
           globIgnores: ['**/*.apk', '**/og-image.png'],
           runtimeCaching: [
+            {
+              urlPattern: /\/assets\/.*\.(?:webp|png|jpg|jpeg|svg|avif)$/i,
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'ugabyte-media-cache',
+                expiration: {
+                  maxEntries: 40,
+                  maxAgeSeconds: 60 * 60 * 24 * 365,
+                },
+                cacheableResponse: {
+                  statuses: [0, 200],
+                },
+              },
+            },
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
               handler: 'CacheFirst',

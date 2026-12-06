@@ -10,7 +10,7 @@ if (import.meta.env.DEV && typeof navigator !== 'undefined' && 'serviceWorker' i
     });
   });
 } else if (import.meta.env.PROD) {
-  registerSW({immediate: false});
+  registerSW({immediate: true});
 }
 
 createRoot(document.getElementById('root')!).render(<App />);

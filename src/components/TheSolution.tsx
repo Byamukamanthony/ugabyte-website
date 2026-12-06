@@ -11,10 +11,10 @@ import { LiveFeedPayload, EMPTY_LIVE_FEED } from "../services/liveFeed";
 import { UGABYTE_APP_LINKS } from "../config/ugabyte";
 import { CategoryRouteSlug, SITE_ORIGIN } from "../data/seoPages";
 import { shareUgaByteContent } from "../utils/share";
-import topDealImg from "../assets/real/pillar-food.jpg";
-import topProductImg from "../assets/real/pillar-marketplace.jpg";
-import topEventImg from "../assets/real/pillar-events.jpg";
-import topGigImg from "../assets/real/pillar-gigs-laptop.jpg";
+import topDealImg from "../assets/real/pillar-food.webp";
+import topProductImg from "../assets/real/pillar-marketplace.webp";
+import topEventImg from "../assets/real/pillar-events.webp";
+import topGigImg from "../assets/real/pillar-gigs-laptop.webp";
 
 interface TheSolutionProps {
   onClaimDrop?: () => void;
@@ -52,6 +52,11 @@ const PillarImage: React.FC<PillarImageProps> = ({
     <img
       src={imgSrc}
       alt={alt}
+      width={800}
+      height={500}
+      loading="eager"
+      decoding="async"
+      fetchPriority="low"
       referrerPolicy="no-referrer"
       onError={() => {
         if (imgSrc !== fallbackSrc) {
@@ -61,7 +66,6 @@ const PillarImage: React.FC<PillarImageProps> = ({
         }
       }}
       className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
-      loading="lazy"
     />
   );
 };
@@ -119,7 +123,7 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
           <div className="overflow-hidden border border-[#242424] bg-[#141414] mb-5">
             <div className="aspect-[16/10] w-full overflow-hidden">
               <PillarImage
-                src={featuredDeal?.image || topDealImg}
+                src={topDealImg}
                 fallbackSrc={topDealImg}
                 alt={featuredDeal?.title || "Gourmet Burger, Fries and Fresh Hibiscus Drink Deal on UgaByte"}
                 label="Local Deals & Dining"
@@ -209,7 +213,7 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
           <div className="overflow-hidden border border-[#242424] bg-[#141414] mb-5">
             <div className="aspect-[16/10] w-full overflow-hidden">
               <PillarImage
-                src={topProducts[0]?.image || topProductImg}
+                src={topProductImg}
                 fallbackSrc={topProductImg}
                 alt={topProducts[0]?.title || "Studio Headphones and Smartphone Listing on UgaByte"}
                 label="Zero-Fee Marketplace"
@@ -269,7 +273,7 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
           <div className="overflow-hidden border border-[#242424] bg-[#141414] mb-5">
             <div className="aspect-[16/10] w-full overflow-hidden">
               <PillarImage
-                src={featuredEvent?.image || topEventImg}
+                src={topEventImg}
                 fallbackSrc={topEventImg}
                 alt={featuredEvent?.title || "Ugandan artist Cindy Sanyu performing live concert with dancers and band in Kampala"}
                 label="Live Events & Hubs"
@@ -332,7 +336,7 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
           <div className="overflow-hidden border border-[#242424] bg-[#141414] mb-5">
             <div className="aspect-[16/10] w-full overflow-hidden">
               <PillarImage
-                src={topGigs[0]?.image || topGigImg}
+                src={topGigImg}
                 fallbackSrc={topGigImg}
                 alt={topGigs[0]?.title || "Freelance Designer Workspace on UgaByte"}
                 label="Gigs & Opportunities"
