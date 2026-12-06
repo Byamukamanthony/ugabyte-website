@@ -108,7 +108,7 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
           Four Core Pillars
         </h2>
         <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed">
-          Save money, trade safely, attend live events, and find work across Uganda.
+          Save money, trade safely, attend live events, and find work—for locals, creators, and uni students across Uganda.
         </p>
       </div>
 
@@ -149,7 +149,7 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
             {featuredDeal?.title || "Gourmet Burger, Fries & Fresh Juice"} — {featuredDeal?.location || "Kololo · Kampala"}
           </p>
           <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed mb-5">
-            Verified meal drops, café combos, printing discounts, and everyday local offers across Uganda.
+            Verified meal drops, café combos, hostel &amp; printing discounts, and everyday local offers across Uganda.
           </p>
 
           <div className="pt-4 border-t border-[#242424] flex items-center justify-between gap-4">
@@ -237,7 +237,7 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
             {topProducts[0]?.title || "Studio Over-Ear Headphones & Phone Gear"} — {topProducts[0]?.location || "Ntinda · Direct Pickup"}
           </p>
           <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed mb-5">
-            Buy and sell phones, laptops, fashion, books, and home electronics directly with people near you.
+            Buy and sell phones, laptops, fashion, uni textbooks, and home electronics directly with people near you.
           </p>
 
           <div className="pt-4 border-t border-[#242424] flex items-center justify-between gap-4">
@@ -300,7 +300,7 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
               : "Lugogo Grounds · Sat 7:00 PM"}
           </p>
           <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed mb-5">
-            Concerts, tech meetups, pop-up markets, comedy nights, and sports fixtures across Uganda.
+            Concerts, tech meetups, uni festivals, pop-up markets, comedy nights, and sports fixtures across Uganda.
           </p>
 
           <div className="pt-4 border-t border-[#242424] flex items-center justify-between gap-4">
@@ -363,7 +363,7 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
             {topGigs[0]?.location || "Kampala Central · Remote"}
           </p>
           <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed mb-5">
-            Paid local contracts, freelance creative services, and verified roles built for flexible schedules.
+            Paid local contracts, freelance creative services, and part-time roles built for flexible schedules and university life.
           </p>
 
           <div className="pt-4 border-t border-[#242424] flex items-center justify-between gap-4">

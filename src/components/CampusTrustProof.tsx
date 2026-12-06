@@ -11,12 +11,12 @@ export const CampusTrustProof: React.FC = () => {
     {
       icon: MapPin,
       title: "Public Hub Meetups",
-      detail: "Recommended daylight handover points at Acacia Mall, Garden City, Ntinda Complex, Makerere Gate, and Nakawa.",
+      detail: "Recommended daylight handover points at Acacia Mall, Garden City, Ntinda Complex, Makerere Gate, and Kyambogo.",
     },
     {
       icon: Banknote,
       title: "Inspect Before Paying",
-      detail: "Buyers inspect electronics, fashion, and home items in person before paying Cash or Mobile Money.",
+      detail: "Buyers inspect electronics, textbooks, fashion, and home items in person before paying Cash or Mobile Money.",
     },
     {
       icon: Users,
@@ -38,7 +38,7 @@ export const CampusTrustProof: React.FC = () => {
           Safe Local Trading
         </h2>
         <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed">
-          Clear safety standards for buyers and merchants across Kampala &amp; Uganda.
+          Clear safety standards for everyday buyers, uni students, and merchants across Uganda.
         </p>
       </div>
 

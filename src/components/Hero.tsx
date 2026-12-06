@@ -45,7 +45,7 @@ export const Hero: React.FC<HeroProps> = ({
   const handleShareUgaByte = async () => {
     const res = await shareUgaByteContent({
       title: HOMEPAGE_SEO.title,
-      text: "Check out UgaByte — verified local deals, zero-fee marketplace, live events & gigs across Uganda",
+      text: "Check out UgaByte — verified local deals, zero-fee marketplace, live events & gigs for Kampala, uni hubs, and Uganda",
       url: UGABYTE_WEB_APP_URL,
     });
     if (res === "copied" || res === "shared") {
@@ -117,7 +117,7 @@ export const Hero: React.FC<HeroProps> = ({
 
         {/* Subtitle */}
         <p className="text-sm sm:text-base text-[#E4E4E7] photo-band-muted max-w-lg mx-auto mb-7 sm:mb-9 leading-relaxed px-2">
-          Verified local deals, great food, zero-fee peer trading, live events, and freelance gigs across Kampala and Uganda.
+          Verified local deals, great food, zero-fee peer trading, live events, and gigs built for everyone and university hubs across Uganda.
         </p>
 
         {/* Primary & Secondary Action CTAs */}
@@ -182,7 +182,7 @@ export const Hero: React.FC<HeroProps> = ({
               10+ Hubs
             </span>
             <span className="text-[11px] sm:text-xs font-medium text-[#E4E4E7] photo-band-muted mt-1 truncate max-w-full">
-              Kampala · Entebbe · MAK
+              Kampala · Uni Hubs · Entebbe
             </span>
           </div>
 

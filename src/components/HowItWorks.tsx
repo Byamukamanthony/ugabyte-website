@@ -13,7 +13,7 @@ export const HowItWorks: React.FC = () => {
     {
       num: "02.",
       title: "Pick Your Area & Category",
-      desc: "Filter meal drops, electronics, concerts, and gigs around Kampala Central, Kololo, Ntinda, Entebbe, Makerere, and Nakawa.",
+      desc: "Filter meal drops, electronics, concerts, and gigs around Kampala Central, Kololo, Ntinda, Entebbe, Makerere, and MUBS Nakawa.",
       meta: "Localized across Ugandan hubs",
       icon: MapPin,
     },
@@ -39,7 +39,7 @@ export const HowItWorks: React.FC = () => {
           From Browser to Local Pickup in Minutes
         </h2>
         <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed">
-          Built for fast, low-data discovery across Uganda with zero middleman fees.
+          Built for fast, low-data discovery across Ugandan cities and university neighborhoods with zero middleman fees.
         </p>
       </div>
 

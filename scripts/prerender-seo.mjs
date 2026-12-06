@@ -10,17 +10,17 @@ const ROUTES = [
     navLabel: "Deals",
     title: "Local Deals & Food Offers in Uganda | UgaByte",
     description:
-      "Explore verified restaurant deals, café combos, and local business discounts across Kampala, Kololo, Ntinda, and Uganda with UgaByte.",
+      "Explore verified restaurant deals, café combos, and student-friendly local offers across Kampala, Kololo, Ntinda, and Uganda on UgaByte.",
     h1: "Local Deals & Dining in Uganda",
     intro:
-      "Verified meal drops, café combos, and local business offers across Kampala and Uganda.",
+      "Verified meal drops, café combos, and everyday offers for Kampala locals and university students.",
     paragraphs: [
-      "UgaByte partners with restaurants, cafés, retail shops, and local service businesses across Kampala and Uganda to share real-time verified discounts.",
-      "Every deal shows transparent UGX pricing, neighborhood proximity, and instant access in the Web App or installed phone app at zero cost.",
+      "UgaByte partners with restaurants, cafés, retail shops, and neighborhood spots across Kampala and Uganda to share real-time verified discounts.",
+      "Every deal shows transparent UGX pricing, neighborhood and uni-hub proximity, and instant access in the Web App or installed phone app at zero cost.",
     ],
     bullets: [
       "Lunch specials and café offers across Central Kampala, Kololo, Ntinda, and Wandegeya.",
-      "Discounts on salons, laundry, printing, repairs, and local essentials.",
+      "Discounts on salons, hostel essentials, laundry, printing, repairs, and daily needs.",
       "Trusted local storefronts with clear pickup neighborhoods.",
     ],
     faqs: [
@@ -41,18 +41,18 @@ const ROUTES = [
     navLabel: "Marketplace",
     title: "Direct Marketplace in Uganda (0% Fee) | UgaByte",
     description:
-      "Buy and sell phones, laptops, electronics, fashion, and everyday essentials peer-to-peer across Kampala and Uganda with 0% commission on UgaByte.",
+      "Buy and sell phones, laptops, textbooks, and electronics peer-to-peer across Kampala, uni hubs, and Uganda with 0% fees on UgaByte.",
     h1: "Direct Marketplace in Uganda",
     intro:
-      "Buy and sell phones, electronics, fashion, and essentials directly with people near you at 0% commission.",
+      "Buy and sell phones, electronics, fashion, and uni essentials directly with people near you at 0% commission.",
     paragraphs: [
-      "Connect directly with buyers and sellers in your neighborhood so tech gear, fashion, and household items stay affordable and easy to inspect in person.",
-      "Personal listings carry UGX 0 fees. Meet in busy public malls or city hubs during daylight to inspect items before paying.",
+      "Connect directly with neighbors and university students nearby so tech gear, fashion, textbooks, and household items stay affordable and easy to inspect in person.",
+      "Personal listings carry UGX 0 fees. Meet in busy public malls or city and uni hubs during daylight to inspect items before paying.",
     ],
     bullets: [
       "UGX 0 listing fee and 0% commission on peer-to-peer sales.",
-      "Trade phones, laptops, audio gear, fashion, and home items.",
-      "Daylight meetups at public malls and city hubs across Kampala and Entebbe.",
+      "Trade phones, laptops, textbooks, audio gear, fashion, and home items.",
+      "Daylight meetups at public malls and city or uni hubs across Kampala and Entebbe.",
     ],
     faqs: [
       {
@@ -72,17 +72,17 @@ const ROUTES = [
     navLabel: "Events",
     title: "Live Events, Concerts & Meetups in Uganda | UgaByte",
     description:
-      "Find concerts, live shows, tech meetups, pop-up markets, and sports fixtures happening across Kampala and Uganda on the UgaByte events feed.",
+      "Find concerts, live shows, tech meetups, university festivals, and pop-up markets happening across Kampala and Uganda on UgaByte.",
     h1: "Live Events & Hubs in Uganda",
     intro:
-      "Concerts, tech meetups, pop-up markets, comedy nights, and sports fixtures in one live feed.",
+      "Concerts, tech meetups, university festivals, pop-up markets, and sports fixtures in one live feed.",
     paragraphs: [
-      "Skip scattered flyers and outdated posts—discover verified event dates, venues, and ticket details across Kampala and Uganda.",
+      "Skip scattered flyers and outdated posts—discover verified event dates, venues, and ticket details across Kampala, uni neighborhoods, and Uganda.",
       "Event organizers, venues, and community hosts can publish free or ticketed listings directly in the UgaByte Web App.",
     ],
     bullets: [
       "Live concerts, festivals, comedy shows, and rooftop sessions.",
-      "Developer meetups, startup pitch nights, workshops, and expos.",
+      "Developer meetups, hackathons, startup pitch nights, and workshops.",
       "Weekend pop-up markets, cultural showcases, and sports fixtures.",
     ],
     faqs: [
@@ -103,17 +103,17 @@ const ROUTES = [
     navLabel: "Gigs",
     title: "Gigs, Jobs & Freelance Work in Uganda | UgaByte",
     description:
-      "Browse paid freelance gigs, creative contracts, local jobs, and open opportunities across Kampala and Uganda with zero application fees on UgaByte.",
+      "Browse paid freelance gigs, creative contracts, student internships, and local roles across Kampala and Uganda with zero fees on UgaByte.",
     h1: "Gigs & Opportunities in Uganda",
     intro:
-      "Paid local contracts, freelance services, and verified opportunities built for flexible work.",
+      "Paid local contracts, freelance services, and flexible roles built for professionals and uni students.",
     paragraphs: [
-      "UgaByte connects businesses and clients across Uganda with vetted short-term contracts, creative projects, brand campaigns, and open roles.",
+      "UgaByte connects businesses and clients across Uganda with vetted short-term contracts, creative projects, student internships, and open roles.",
       "Freelancers offering software engineering, design, photography, video, or consulting can showcase their services directly in the Web App.",
     ],
     bullets: [
       "Paid event staffing, field campaigns, content production, and short-term hires.",
-      "Graduate programs, entry roles, and local fellowships.",
+      "Graduate programs, entry roles, uni internships, and local fellowships.",
       "Freelance showcase for coding, design, media production, and consulting.",
     ],
     faqs: [

@@ -8,11 +8,11 @@ export const FAQSection: React.FC = () => {
   const faqs = [
     {
       q: "What is UgaByte?",
-      a: "Uganda's platform for verified local food and lifestyle deals, a zero-fee peer marketplace, live events, and freelance gigs.",
+      a: "Uganda's platform for verified local food and lifestyle deals, a zero-fee peer marketplace, live events, and freelance gigs—built for everyday locals and university students alike.",
     },
     {
       q: "Which areas in Uganda are supported?",
-      a: "Live across Greater Kampala—including Central, Kololo, Ntinda, Bugolobi, Makerere, Nakawa, and Kyambogo—with Entebbe, Mukono, and Mbarara hubs expanding.",
+      a: "Live across Greater Kampala—including Central, Kololo, Ntinda, Bugolobi, and uni hubs around Makerere, MUBS Nakawa, and Kyambogo—with Entebbe, Mukono, and Mbarara expanding.",
     },
     {
       q: "Are there marketplace fees?",

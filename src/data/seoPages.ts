@@ -52,7 +52,7 @@ export interface CategorySeoPageConfig {
 export const HOMEPAGE_SEO = {
   title: "UgaByte — Deals, Marketplace, Events & Gigs in Uganda",
   metaDescription:
-    "Discover verified local deals, great food, a zero-fee peer marketplace, live events, and freelance gigs across Kampala and Uganda on UgaByte.",
+    "Discover verified local deals, great food, a zero-fee marketplace, live events, and gigs for everyone and uni students in Uganda.",
   canonicalUrl: `${SITE_ORIGIN}/`,
   ogImage: `${SITE_ORIGIN}/og-image.png`,
 } as const;
@@ -67,14 +67,14 @@ export const CATEGORY_SEO_PAGES: Record<CategoryRouteSlug, CategorySeoPageConfig
     feedCategory: "deals",
     title: "Local Deals & Food Offers in Uganda | UgaByte",
     metaDescription:
-      "Explore verified restaurant deals, café combos, and local business discounts across Kampala, Kololo, Ntinda, and Uganda with UgaByte.",
+      "Explore verified restaurant deals, café combos, and student-friendly local offers across Kampala, Kololo, Ntinda, and Uganda on UgaByte.",
     h1: "Local Deals & Dining in Uganda",
     subtitle:
-      "Verified meal drops, café combos, and local business offers across Kampala and Uganda.",
+      "Verified meal drops, café combos, and everyday offers for Kampala locals and university students.",
     overviewTitle: "How Local Deals Work",
     overviewParagraphs: [
-      "UgaByte partners with restaurants, cafés, retail shops, and local service businesses across Kampala and Uganda to share real-time verified discounts.",
-      "Every deal shows transparent UGX pricing, neighborhood proximity, and instant access in the Web App or installed phone app at zero cost.",
+      "UgaByte partners with restaurants, cafés, retail shops, and neighborhood spots across Kampala and Uganda to share real-time verified discounts.",
+      "Every deal shows transparent UGX pricing, neighborhood and uni-hub proximity, and instant access in the Web App or installed phone app at zero cost.",
     ],
     appLink: UGABYTE_APP_LINKS.deals,
     appCtaLabel: "Open Deals",
@@ -84,8 +84,8 @@ export const CATEGORY_SEO_PAGES: Record<CategoryRouteSlug, CategorySeoPageConfig
         description: "Lunch specials and café offers across Central Kampala, Kololo, Ntinda, and Wandegeya.",
       },
       {
-        title: "Everyday Services",
-        description: "Discounts on salons, laundry, printing, repairs, and local essentials.",
+        title: "Everyday & Hostel Services",
+        description: "Discounts on salons, hostel essentials, laundry, printing, repairs, and daily needs.",
       },
       {
         title: "Verified Merchants",
@@ -141,14 +141,14 @@ export const CATEGORY_SEO_PAGES: Record<CategoryRouteSlug, CategorySeoPageConfig
     feedCategory: "products",
     title: "Direct Marketplace in Uganda (0% Fee) | UgaByte",
     metaDescription:
-      "Buy and sell phones, laptops, electronics, fashion, and everyday essentials peer-to-peer across Kampala and Uganda with 0% commission on UgaByte.",
+      "Buy and sell phones, laptops, textbooks, and electronics peer-to-peer across Kampala, uni hubs, and Uganda with 0% fees on UgaByte.",
     h1: "Direct Marketplace in Uganda",
     subtitle:
-      "Buy and sell phones, electronics, fashion, and essentials directly with people near you at 0% commission.",
+      "Buy and sell phones, electronics, fashion, and uni essentials directly with people near you at 0% commission.",
     overviewTitle: "Zero-Fee Local Trading",
     overviewParagraphs: [
-      "Connect directly with buyers and sellers in your neighborhood so tech gear, fashion, and household items stay affordable and easy to inspect in person.",
-      "Personal listings carry UGX 0 fees. Meet in busy public malls or city hubs during daylight to inspect items before paying.",
+      "Connect directly with neighbors and university students nearby so tech gear, fashion, textbooks, and household items stay affordable and easy to inspect in person.",
+      "Personal listings carry UGX 0 fees. Meet in busy public malls or city and uni hubs during daylight to inspect items before paying.",
     ],
     appLink: UGABYTE_APP_LINKS.marketplace,
     appCtaLabel: "Open Marketplace",
@@ -215,13 +215,13 @@ export const CATEGORY_SEO_PAGES: Record<CategoryRouteSlug, CategorySeoPageConfig
     feedCategory: "events",
     title: "Live Events, Concerts & Meetups in Uganda | UgaByte",
     metaDescription:
-      "Find concerts, live shows, tech meetups, pop-up markets, and sports fixtures happening across Kampala and Uganda on the UgaByte events feed.",
+      "Find concerts, live shows, tech meetups, university festivals, and pop-up markets happening across Kampala and Uganda on UgaByte.",
     h1: "Live Events & Hubs in Uganda",
     subtitle:
-      "Concerts, tech meetups, pop-up markets, comedy nights, and sports fixtures in one live feed.",
+      "Concerts, tech meetups, university festivals, pop-up markets, and sports fixtures in one live feed.",
     overviewTitle: "One Live Events Calendar",
     overviewParagraphs: [
-      "Skip scattered flyers and outdated posts—discover verified event dates, venues, and ticket details across Kampala and Uganda.",
+      "Skip scattered flyers and outdated posts—discover verified event dates, venues, and ticket details across Kampala, uni neighborhoods, and Uganda.",
       "Event organizers, venues, and community hosts can publish free or ticketed listings directly in the UgaByte Web App.",
     ],
     appLink: UGABYTE_APP_LINKS.events,
@@ -233,7 +233,7 @@ export const CATEGORY_SEO_PAGES: Record<CategoryRouteSlug, CategorySeoPageConfig
       },
       {
         title: "Tech & Networking",
-        description: "Developer meetups, startup pitch nights, workshops, and expos.",
+        description: "Developer meetups, hackathons, startup pitch nights, and workshops.",
       },
       {
         title: "Markets & Sports",
@@ -289,13 +289,13 @@ export const CATEGORY_SEO_PAGES: Record<CategoryRouteSlug, CategorySeoPageConfig
     feedCategory: "gigs",
     title: "Gigs, Jobs & Freelance Work in Uganda | UgaByte",
     metaDescription:
-      "Browse paid freelance gigs, creative contracts, local jobs, and open opportunities across Kampala and Uganda with zero application fees on UgaByte.",
+      "Browse paid freelance gigs, creative contracts, student internships, and local roles across Kampala and Uganda with zero fees on UgaByte.",
     h1: "Gigs & Opportunities in Uganda",
     subtitle:
-      "Paid local contracts, freelance services, and verified opportunities built for flexible work.",
+      "Paid local contracts, freelance services, and flexible roles built for professionals and uni students.",
     overviewTitle: "Flexible Work & Local Talent",
     overviewParagraphs: [
-      "UgaByte connects businesses and clients across Uganda with vetted short-term contracts, creative projects, brand campaigns, and open roles.",
+      "UgaByte connects businesses and clients across Uganda with vetted short-term contracts, creative projects, student internships, and open roles.",
       "Freelancers offering software engineering, design, photography, video, or consulting can showcase their services directly in the Web App.",
     ],
     appLink: UGABYTE_APP_LINKS.opportunities,
@@ -306,8 +306,8 @@ export const CATEGORY_SEO_PAGES: Record<CategoryRouteSlug, CategorySeoPageConfig
         description: "Event staffing, field campaigns, content production, and short-term hires.",
       },
       {
-        title: "Full & Part-Time",
-        description: "Graduate programs, entry roles, and local fellowships.",
+        title: "Internships & Part-Time",
+        description: "Graduate programs, entry roles, uni internships, and local fellowships.",
       },
       {
         title: "Freelance Showcase",

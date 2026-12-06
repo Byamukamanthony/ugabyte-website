@@ -5,11 +5,11 @@ export const CampusTicker: React.FC = () => {
     "Kampala Central",
     "Kololo",
     "Ntinda",
-    "Bugolobi",
-    "Makindye",
-    "Entebbe",
     "Makerere",
-    "Nakawa",
+    "MUBS Nakawa",
+    "Kyambogo",
+    "Bugolobi",
+    "Entebbe",
   ];
 
   return (

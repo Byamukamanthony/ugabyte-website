@@ -75,7 +75,7 @@ export const ForBusinesses: React.FC<ForBusinessesProps> = ({
             Reach 10,000+ Local Buyers.
           </h2>
           <p className="text-xs sm:text-sm text-[#E4E4E7] photo-band-muted max-w-md mx-auto leading-relaxed">
-            Connect with shoppers across Kampala, Entebbe, Ntinda, and university neighborhoods with zero middleman cut.
+            Connect with everyday shoppers and university students across Kampala, Ntinda, Entebbe, and Makerere with zero middleman cut.
           </p>
         </div>
 
