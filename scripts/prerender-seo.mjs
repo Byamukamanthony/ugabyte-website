@@ -8,9 +8,9 @@ const ROUTES = [
   {
     slug: "deals-uganda",
     navLabel: "Deals",
-    title: "Local Deals & Food Offers in Uganda | UgaByte",
+    title: "Local Deals & Food Offers in Uganda | UgaByte Inc.",
     description:
-      "Explore verified restaurant deals, café combos, and student-friendly local offers across Kampala, Kololo, Ntinda, and Uganda on UgaByte.",
+      "Explore verified restaurant deals, café combos, and student-friendly local offers across Kampala, Kololo, Ntinda, and Uganda on UgaByte Inc.",
     h1: "Local Deals & Dining in Uganda",
     intro:
       "Verified meal drops, café combos, and everyday offers for Kampala locals and university students.",
@@ -160,15 +160,15 @@ for (const route of ROUTES) {
       {
         "@type": "WebSite",
         "@id": `${SITE_ORIGIN}/#website`,
-        name: "UgaByte",
-        alternateName: "Ugabyte",
+        name: "UgaByte Inc.",
+        alternateName: "UgaByte",
         url: `${SITE_ORIGIN}/`,
       },
       {
         "@type": "Organization",
         "@id": `${SITE_ORIGIN}/#organization`,
-        name: "UgaByte",
-        alternateName: "Ugabyte",
+        name: "UgaByte Inc.",
+        alternateName: "UgaByte",
         url: `${SITE_ORIGIN}/`,
         logo: {
           "@type": "ImageObject",
@@ -200,7 +200,7 @@ for (const route of ROUTES) {
           {
             "@type": "ListItem",
             position: 1,
-            name: "UgaByte",
+            name: "UgaByte Inc.",
             item: `${SITE_ORIGIN}/`,
           },
           {
@@ -235,7 +235,7 @@ for (const route of ROUTES) {
 
   const bodyShell = `
       <header class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between border-b border-[#242424]">
-        <a href="/" class="text-lg font-black text-white">UgaByte</a>
+        <a href="/" class="text-lg font-black text-white">UgaByte Inc.</a>
         <nav aria-label="Breadcrumb" class="text-xs text-[#A1A1AA]">
           <a href="/" class="hover:underline">Home</a> / <span>${escapeHtml(route.navLabel)}</span>
         </nav>
@@ -258,7 +258,7 @@ for (const route of ROUTES) {
         <nav aria-label="Related UgaByte Uganda Pages" class="pt-6 border-t border-[#242424]">
           <h2 class="text-lg font-bold text-white mb-2">More Uganda Guides</h2>
           <ul class="space-y-1.5 text-sm">
-            <li><a href="/" class="text-[#cef11c] underline">UgaByte Home</a></li>
+            <li><a href="/" class="text-[#cef11c] underline">UgaByte Inc. Home</a></li>
             ${otherLinksHtml}
           </ul>
         </nav>
