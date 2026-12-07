@@ -22,7 +22,7 @@ export const UgaByteLogo: React.FC<UgaByteLogoProps> = ({
         sizes="40px"
         width={36}
         height={36}
-        alt="UgaByte"
+        alt="UgaByte Inc."
         className="h-full w-auto aspect-square shrink-0 object-contain drop-shadow-[0_2px_10px_rgba(198,242,0,0.3)]"
         style={size ? { width: size, height: size } : undefined}
         loading="eager"
@@ -34,6 +34,7 @@ export const UgaByteLogo: React.FC<UgaByteLogoProps> = ({
         <span className={wordmarkClassName}>
           <span className="text-[#FFFFFF]">Uga</span>
           <span className="text-[#cef11c] logo-accent">Byte</span>
+          <span className="text-[#FFFFFF] ml-1">Inc.</span>
         </span>
       )}
     </div>
