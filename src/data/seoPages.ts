@@ -50,9 +50,9 @@ export interface CategorySeoPageConfig {
 }
 
 export const HOMEPAGE_SEO = {
-  title: "UgaByte — Deals, Marketplace, Events & Gigs in Uganda",
+  title: "UgaByte Inc. | Official Website",
   metaDescription:
-    "Discover verified local deals, great food, a zero-fee marketplace, live events, and gigs for everyone and uni students in Uganda.",
+    "UgaByte Inc. builds digital products and platforms that connect people with opportunities, services, deals, and commerce.",
   canonicalUrl: `${SITE_ORIGIN}/`,
   ogImage: `${SITE_ORIGIN}/og-image.png`,
 } as const;
@@ -65,7 +65,7 @@ export const CATEGORY_SEO_PAGES: Record<CategoryRouteSlug, CategorySeoPageConfig
     navLabel: "Deals",
     shortBadge: "Deals & Dining",
     feedCategory: "deals",
-    title: "Local Deals & Food Offers in Uganda | UgaByte",
+    title: "Local Deals & Food Offers in Uganda | UgaByte Inc.",
     metaDescription:
       "Explore verified restaurant deals, café combos, and student-friendly local offers across Kampala, Kololo, Ntinda, and Uganda on UgaByte.",
     h1: "Local Deals & Dining in Uganda",
