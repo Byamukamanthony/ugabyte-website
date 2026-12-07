@@ -171,10 +171,11 @@ export const Navbar: React.FC<NavbarProps> = ({
               }
             }}
             className="flex items-center gap-2 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#cef11c] rounded min-h-[44px] shrink-0"
-            aria-label="UgaByte Home"
+            aria-label="UgaByte Inc. Home"
           >
             <UgaByteLogo
-              showWordmark={false}
+              showWordmark={true}
+              wordmarkClassName="text-base sm:text-lg font-black tracking-tight"
               className="h-8 sm:h-9 hover:brightness-110 transition-all"
             />
           </a>
