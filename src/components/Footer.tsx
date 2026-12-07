@@ -261,7 +261,7 @@ export const Footer: React.FC<FooterProps> = ({
 
         {/* Bottom copyright, campus coverage & Back to top */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-[#A1A1AA]/80 gap-3 text-center sm:text-left">
-          <div>&copy; 2026 UgaByte · Kampala · Entebbe · Uni Hubs · Uganda</div>
+          <div>&copy; 2026 UgaByte Inc. · Kampala · Entebbe · Uni Hubs · Uganda</div>
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
