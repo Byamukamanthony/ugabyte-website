@@ -46,8 +46,8 @@ function setStructuredJsonLd(options: SeoHeadOptions) {
     {
       "@type": "WebSite",
       "@id": `${SITE_ORIGIN}/#website`,
-      name: "UgaByte",
-      alternateName: "Ugabyte",
+      name: "UgaByte Inc.",
+      alternateName: "UgaByte",
       url: `${SITE_ORIGIN}/`,
       inLanguage: "en-UG",
       publisher: { "@id": `${SITE_ORIGIN}/#organization` },
@@ -56,8 +56,8 @@ function setStructuredJsonLd(options: SeoHeadOptions) {
     {
       "@type": "Organization",
       "@id": `${SITE_ORIGIN}/#organization`,
-      name: "UgaByte",
-      alternateName: "Ugabyte",
+      name: "UgaByte Inc.",
+      alternateName: "UgaByte",
       url: `${SITE_ORIGIN}/`,
       logo: {
         "@type": "ImageObject",
@@ -91,7 +91,7 @@ function setStructuredJsonLd(options: SeoHeadOptions) {
       "@type": "BreadcrumbList",
       "@id": `${options.canonicalUrl}#breadcrumb`,
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "UgaByte", item: `${SITE_ORIGIN}/` },
+        { "@type": "ListItem", position: 1, name: "UgaByte Inc.", item: `${SITE_ORIGIN}/` },
         {
           "@type": "ListItem",
           position: 2,
@@ -158,7 +158,7 @@ export function updateDocumentSeo({
 
   setMetaTag("property", "og:type", "website");
   setMetaTag("property", "og:locale", "en_UG");
-  setMetaTag("property", "og:site_name", "UgaByte");
+  setMetaTag("property", "og:site_name", "UgaByte Inc.");
   setMetaTag("property", "og:title", title);
   setMetaTag("property", "og:description", description);
   setMetaTag("property", "og:url", canonicalUrl);
