@@ -45,7 +45,7 @@ export const DownloadToast: React.FC<DownloadToastProps> = ({
       >
         <div className="flex items-start justify-between gap-3 pb-4 border-b border-[#242424]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#cef11c] text-[#080808] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[#D8C84A] text-[#080808] flex items-center justify-center shrink-0">
               <Download className="w-5 h-5 stroke-[2.25]" />
             </div>
             <div>
@@ -56,7 +56,7 @@ export const DownloadToast: React.FC<DownloadToastProps> = ({
                 {isIos ? "Install Full-Screen on iPhone" : "Install Standalone UgaByte App"}
               </h3>
               <p className="text-xs text-[#A1A1AA] mt-0.5 flex items-center gap-1">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#cef11c] shrink-0" />
+                <ShieldCheck className="w-3.5 h-3.5 text-[#D8C84A] shrink-0" />
                 <span>Opens full-screen · No browser URL bar</span>
               </p>
             </div>
@@ -75,22 +75,22 @@ export const DownloadToast: React.FC<DownloadToastProps> = ({
         {isIos ? (
           <ol className="space-y-2.5 text-xs text-[#E4E4E7]">
             <li className="p-3 rounded-xl bg-[#080808] border border-[#242424] leading-relaxed">
-              <span className="font-bold text-[#cef11c] mr-1.5">1.</span>
+              <span className="font-bold text-[#D8C84A] mr-1.5">1.</span>
               Tap <strong className="text-[#FFFFFF]">Open UgaByte in Safari</strong> below.
             </li>
             <li className="p-3 rounded-xl bg-[#080808] border border-[#242424] leading-relaxed">
-              <span className="font-bold text-[#cef11c] mr-1.5">2.</span>
+              <span className="font-bold text-[#D8C84A] mr-1.5">2.</span>
               Tap Safari&apos;s <strong className="text-[#FFFFFF]">Share → Add to Home Screen → Add</strong> so UgaByte launches as a standalone full-screen app.
             </li>
           </ol>
         ) : isDesktop ? (
           <ol className="space-y-2.5 text-xs text-[#E4E4E7]">
             <li className="p-3 rounded-xl bg-[#080808] border border-[#242424] leading-relaxed">
-              <span className="font-bold text-[#cef11c] mr-1.5">1.</span>
+              <span className="font-bold text-[#D8C84A] mr-1.5">1.</span>
               Click <strong className="text-[#FFFFFF]">Continue to Chrome &amp; Install</strong> below to open UgaByte.
             </li>
             <li className="p-3 rounded-xl bg-[#080808] border border-[#242424] leading-relaxed">
-              <span className="font-bold text-[#cef11c] mr-1.5">2.</span>
+              <span className="font-bold text-[#D8C84A] mr-1.5">2.</span>
               Click <strong className="text-[#FFFFFF]">Install App</strong> in UgaByte&apos;s top bar (or Chrome&apos;s{" "}
               <strong className="text-[#FFFFFF]">Install ⊕</strong> icon in the address bar) and confirm{" "}
               <strong className="text-[#FFFFFF]">Install</strong> — never <em>Create shortcut</em>.
@@ -99,11 +99,11 @@ export const DownloadToast: React.FC<DownloadToastProps> = ({
         ) : (
           <ol className="space-y-2.5 text-xs text-[#E4E4E7]">
             <li className="p-3 rounded-xl bg-[#080808] border border-[#242424] leading-relaxed">
-              <span className="font-bold text-[#cef11c] mr-1.5">1.</span>
+              <span className="font-bold text-[#D8C84A] mr-1.5">1.</span>
               Tap <strong className="text-[#FFFFFF]">Continue to Google Chrome</strong> below so UgaByte opens directly inside Chrome.
             </li>
             <li className="p-3 rounded-xl bg-[#080808] border border-[#242424] leading-relaxed">
-              <span className="font-bold text-[#cef11c] mr-1.5">2.</span>
+              <span className="font-bold text-[#D8C84A] mr-1.5">2.</span>
               Tap <strong className="text-[#FFFFFF]">Install</strong> at the top of UgaByte (or Chrome{" "}
               <strong className="text-[#FFFFFF]">⋮ → Add to home screen → Install</strong>, not{" "}
               <em>Create shortcut</em>) to install the real standalone app with no URL bar.
@@ -117,7 +117,7 @@ export const DownloadToast: React.FC<DownloadToastProps> = ({
             target={useChromeIntent ? undefined : "_blank"}
             rel={useChromeIntent ? undefined : "noopener noreferrer"}
             onClick={onClose}
-            className="flex-1 px-5 py-3.5 min-h-[46px] rounded-full bg-[#cef11c] text-[#080808] text-xs font-bold tracking-tight glow-lime hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+            className="flex-1 px-5 py-3.5 min-h-[46px] rounded-full bg-[#D8C84A] text-[#080808] text-xs font-bold tracking-tight glow-gold hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
           >
             {isAndroid ? (
               <Smartphone className="w-4 h-4 stroke-[2.25]" />

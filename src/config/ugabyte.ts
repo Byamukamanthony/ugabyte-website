@@ -83,6 +83,6 @@ export const UGABYTE_APP_META = {
 } as const;
 
 export const BRAND_ASSETS = {
-  icon: "/assets/aistudio/ugabyte_icon_29c10976.png",
-  logo: "/assets/aistudio/ugabyte_icon_29c10976.png",
+  icon: "/assets/aistudio/IMG_0016_4daec0b8.jpeg",
+  logo: "/ugabyte-icon.png",
 } as const;

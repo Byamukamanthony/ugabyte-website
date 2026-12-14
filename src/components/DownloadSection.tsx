@@ -18,7 +18,7 @@ export const DownloadSection: React.FC<DownloadSectionProps> = ({
     >
       <div className="text-center max-w-xl mx-auto space-y-5">
         <div className="space-y-2">
-          <span className="text-[11px] font-bold text-[#cef11c] uppercase tracking-widest">
+          <span className="text-[11px] font-bold text-[#D8C84A] uppercase tracking-widest">
             Web &amp; Mobile
           </span>
           <h2 className="text-2xl sm:text-4xl font-extrabold text-[#FFFFFF] tracking-tight text-balance">
@@ -37,7 +37,7 @@ export const DownloadSection: React.FC<DownloadSectionProps> = ({
             target="_blank"
             rel="noopener noreferrer"
             onClick={onOpenWebApp}
-            className="w-full sm:w-auto px-7 py-3.5 min-h-[46px] rounded-full bg-[#cef11c] text-[#080808] text-sm font-bold tracking-tight glow-lime hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#cef11c] order-1"
+            className="w-full sm:w-auto px-7 py-3.5 min-h-[46px] rounded-full bg-[#D8C84A] text-[#080808] text-sm font-bold tracking-tight glow-gold hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D8C84A] order-1"
           >
             <Globe className="w-4 h-4 stroke-[2.25]" />
             <span>Launch Web App</span>
@@ -46,9 +46,9 @@ export const DownloadSection: React.FC<DownloadSectionProps> = ({
           <button
             type="button"
             onClick={onInstallApp}
-            className="w-full sm:w-auto px-7 py-3.5 min-h-[46px] rounded-full bg-transparent border border-[#242424] hover:border-[#363636] text-[#FFFFFF] text-sm font-semibold tracking-tight hover:bg-[#1B1B1B] active:scale-[0.98] transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#cef11c] order-2"
+            className="w-full sm:w-auto px-7 py-3.5 min-h-[46px] rounded-full bg-transparent border border-[#242424] hover:border-[#363636] text-[#FFFFFF] text-sm font-semibold tracking-tight hover:bg-[#1B1B1B] active:scale-[0.98] transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D8C84A] order-2"
           >
-            <Download className="w-4 h-4 text-[#cef11c]" />
+            <Download className="w-4 h-4 text-[#D8C84A]" />
             <span>Install App</span>
           </button>
         </div>

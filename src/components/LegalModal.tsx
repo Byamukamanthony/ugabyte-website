@@ -76,11 +76,11 @@ export const LegalModal: React.FC<LegalModalProps> = ({
                 onClick={() => onSelectTab(t.id)}
                 className={`flex-1 min-h-[38px] py-1.5 px-2.5 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-all whitespace-nowrap active:scale-95 ${
                   active
-                    ? "bg-[#141414] border border-[#242424] shadow-sm text-[#cef11c]"
+                    ? "bg-[#141414] border border-[#242424] shadow-sm text-[#D8C84A]"
                     : "text-[#A1A1AA] hover:text-[#FFFFFF]"
                 }`}
               >
-                <Icon className={`w-3.5 h-3.5 ${active ? "text-[#cef11c]" : ""}`} />
+                <Icon className={`w-3.5 h-3.5 ${active ? "text-[#D8C84A]" : ""}`} />
                 <span>{t.label}</span>
               </button>
             );
@@ -92,7 +92,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
             <>
               <h4 className="text-xs sm:text-sm font-bold text-[#FFFFFF]">Privacy</h4>
               <p>
-                UgaByte stores only essential account and campus preferences. We never sell student data. Message <strong className="text-[#cef11c]">{UGABYTE_HANDLE}</strong> for data requests.
+                UgaByte stores only essential account and campus preferences. We never sell student data. Message <strong className="text-[#D8C84A]">{UGABYTE_HANDLE}</strong> for data requests.
               </p>
             </>
           )}
@@ -128,7 +128,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
         <div className="mt-4 pt-3 border-t border-[#242424] flex justify-end">
           <button
             onClick={onClose}
-            className="w-full sm:w-auto px-5 py-2.5 min-h-[44px] rounded-lg bg-[#cef11c] text-[#080808] text-xs font-bold active:scale-95 transition-all text-center"
+            className="w-full sm:w-auto px-5 py-2.5 min-h-[44px] rounded-lg bg-[#D8C84A] text-[#080808] text-xs font-bold active:scale-95 transition-all text-center"
           >
             Done
           </button>

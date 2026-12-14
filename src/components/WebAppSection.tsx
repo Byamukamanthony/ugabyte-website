@@ -11,7 +11,7 @@ export const WebAppSection: React.FC<WebAppSectionProps> = ({ onOpenWebApp }) =>
     <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-[#232936]" id="webapp">
       <div className="bg-[#12151C] border border-[#232936] rounded-2xl p-6 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-8">
         <div className="space-y-4 max-w-2xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#181C26] border border-[#232936] text-[#cef11c] text-xs font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#181C26] border border-[#232936] text-[#D8C84A] text-xs font-bold uppercase tracking-wider">
             <Laptop className="w-3.5 h-3.5" />
             <span>Browser &amp; Desktop Ready</span>
           </div>
@@ -26,15 +26,15 @@ export const WebAppSection: React.FC<WebAppSectionProps> = ({ onOpenWebApp }) =>
 
           <div className="flex flex-wrap items-center gap-5 pt-2 text-xs text-[#8E98A8]">
             <div className="flex items-center gap-1.5">
-              <Zap className="w-4 h-4 text-[#cef11c]" />
+              <Zap className="w-4 h-4 text-[#D8C84A]" />
               <span>Instant PWA Launch</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <RefreshCw className="w-4 h-4 text-[#cef11c]" />
+              <RefreshCw className="w-4 h-4 text-[#D8C84A]" />
               <span>Real-time Sync</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <WifiOff className="w-4 h-4 text-[#cef11c]" />
+              <WifiOff className="w-4 h-4 text-[#D8C84A]" />
               <span>Low-Data Mode</span>
             </div>
           </div>
@@ -46,7 +46,7 @@ export const WebAppSection: React.FC<WebAppSectionProps> = ({ onOpenWebApp }) =>
             target="_blank"
             rel="noopener noreferrer"
             onClick={onOpenWebApp}
-            className="w-full md:w-auto px-8 py-3.5 rounded-full bg-[#cef11c] text-[#090A0E] text-xs font-black uppercase tracking-wider hover:brightness-105 active:scale-95 transition-all flex items-center justify-center gap-2 shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#cef11c]"
+            className="w-full md:w-auto px-8 py-3.5 rounded-full bg-[#D8C84A] text-[#090A0E] text-xs font-black uppercase tracking-wider hover:brightness-105 active:scale-95 transition-all flex items-center justify-center gap-2 shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D8C84A]"
           >
             <ExternalLink className="w-4 h-4 stroke-[2.5]" />
             <span>OPEN WEB APP</span>

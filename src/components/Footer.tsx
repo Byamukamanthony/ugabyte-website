@@ -98,7 +98,7 @@ export const Footer: React.FC<FooterProps> = ({
                   <a
                     href={cat.path}
                     onClick={(e) => onNavigateCategory?.(cat.slug, e)}
-                    className="hover:text-[#cef11c] transition-colors block py-0.5 truncate focus:outline-none focus-visible:text-[#cef11c]"
+                    className="hover:text-[#D8C84A] transition-colors block py-0.5 truncate focus:outline-none focus-visible:text-[#D8C84A]"
                   >
                     {cat.navLabel} Guide
                   </a>
@@ -118,7 +118,7 @@ export const Footer: React.FC<FooterProps> = ({
                   href={UGABYTE_APP_LINKS.deals}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#cef11c] transition-colors inline-flex items-center gap-1 py-0.5 max-w-full focus:outline-none group"
+                  className="hover:text-[#D8C84A] transition-colors inline-flex items-center gap-1 py-0.5 max-w-full focus:outline-none group"
                 >
                   <span className="truncate">Deals</span>
                   <ExternalLink className="hidden sm:block w-3 h-3 opacity-0 group-hover:opacity-75 transition-opacity shrink-0" />
@@ -129,7 +129,7 @@ export const Footer: React.FC<FooterProps> = ({
                   href={UGABYTE_APP_LINKS.marketplace}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#cef11c] transition-colors inline-flex items-center gap-1 py-0.5 max-w-full focus:outline-none group"
+                  className="hover:text-[#D8C84A] transition-colors inline-flex items-center gap-1 py-0.5 max-w-full focus:outline-none group"
                 >
                   <span className="truncate">Market</span>
                   <ExternalLink className="hidden sm:block w-3 h-3 opacity-0 group-hover:opacity-75 transition-opacity shrink-0" />
@@ -140,7 +140,7 @@ export const Footer: React.FC<FooterProps> = ({
                   href={UGABYTE_APP_LINKS.events}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#cef11c] transition-colors inline-flex items-center gap-1 py-0.5 max-w-full focus:outline-none group"
+                  className="hover:text-[#D8C84A] transition-colors inline-flex items-center gap-1 py-0.5 max-w-full focus:outline-none group"
                 >
                   <span className="truncate">Events</span>
                   <ExternalLink className="hidden sm:block w-3 h-3 opacity-0 group-hover:opacity-75 transition-opacity shrink-0" />
@@ -151,7 +151,7 @@ export const Footer: React.FC<FooterProps> = ({
                   href={UGABYTE_APP_LINKS.opportunities}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#cef11c] transition-colors inline-flex items-center gap-1 py-0.5 max-w-full focus:outline-none group"
+                  className="hover:text-[#D8C84A] transition-colors inline-flex items-center gap-1 py-0.5 max-w-full focus:outline-none group"
                 >
                   <span className="truncate">Gigs</span>
                   <ExternalLink className="hidden sm:block w-3 h-3 opacity-0 group-hover:opacity-75 transition-opacity shrink-0" />
@@ -172,7 +172,7 @@ export const Footer: React.FC<FooterProps> = ({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={onOpenWebApp}
-                  className="hover:text-[#cef11c] transition-colors block py-0.5 truncate focus:outline-none"
+                  className="hover:text-[#D8C84A] transition-colors block py-0.5 truncate focus:outline-none"
                 >
                   Web App
                 </a>
@@ -181,7 +181,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <button
                   type="button"
                   onClick={onInstallApp}
-                  className="hover:text-[#cef11c] transition-colors block py-0.5 text-left truncate max-w-full focus:outline-none"
+                  className="hover:text-[#D8C84A] transition-colors block py-0.5 text-left truncate max-w-full focus:outline-none"
                 >
                   Install App
                 </button>
@@ -199,7 +199,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenLegal("privacy")}
-                  className="hover:text-[#cef11c] transition-colors block py-0.5 text-left truncate max-w-full focus:outline-none"
+                  className="hover:text-[#D8C84A] transition-colors block py-0.5 text-left truncate max-w-full focus:outline-none"
                 >
                   Privacy
                 </button>
@@ -208,7 +208,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenLegal("terms")}
-                  className="hover:text-[#cef11c] transition-colors block py-0.5 text-left truncate max-w-full focus:outline-none"
+                  className="hover:text-[#D8C84A] transition-colors block py-0.5 text-left truncate max-w-full focus:outline-none"
                 >
                   Terms
                 </button>
@@ -217,7 +217,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenLegal("cookie")}
-                  className="hover:text-[#cef11c] transition-colors block py-0.5 text-left truncate max-w-full focus:outline-none"
+                  className="hover:text-[#D8C84A] transition-colors block py-0.5 text-left truncate max-w-full focus:outline-none"
                 >
                   Cookies
                 </button>
@@ -226,7 +226,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenLegal("refund")}
-                  className="hover:text-[#cef11c] transition-colors block py-0.5 text-left truncate max-w-full focus:outline-none"
+                  className="hover:text-[#D8C84A] transition-colors block py-0.5 text-left truncate max-w-full focus:outline-none"
                 >
                   Refunds
                 </button>
@@ -251,7 +251,7 @@ export const Footer: React.FC<FooterProps> = ({
                 rel="noopener noreferrer"
                 aria-label={platform.name}
                 title={platform.name}
-                className="w-9 h-9 rounded-full bg-transparent hover:bg-[#141414] border border-[#242424] hover:border-[#cef11c]/60 text-[#A1A1AA] hover:text-[#cef11c] flex items-center justify-center transition-all active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#cef11c]"
+                className="w-9 h-9 rounded-full bg-transparent hover:bg-[#141414] border border-[#242424] hover:border-[#D8C84A]/60 text-[#A1A1AA] hover:text-[#D8C84A] flex items-center justify-center transition-all active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D8C84A]"
               >
                 <PlatformIcon id={platform.id} className="w-4 h-4" />
               </a>
@@ -265,10 +265,10 @@ export const Footer: React.FC<FooterProps> = ({
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#A1A1AA] hover:text-[#cef11c] transition-colors py-1"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#A1A1AA] hover:text-[#D8C84A] transition-colors py-1"
           >
             <span>Back to top</span>
-            <ArrowUp className="w-3.5 h-3.5 text-[#cef11c]" />
+            <ArrowUp className="w-3.5 h-3.5 text-[#D8C84A]" />
           </button>
         </div>
       </div>

@@ -6,7 +6,7 @@ export const TheProblem: React.FC = () => {
     <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-[#232936]">
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
         <div>
-          <span className="text-[11px] font-black text-[#cef11c] uppercase tracking-wider">
+          <span className="text-[11px] font-black text-[#D8C84A] uppercase tracking-wider">
             The Campus Friction
           </span>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#FFFFFF] mt-1 tracking-tight">
@@ -69,26 +69,26 @@ export const TheProblem: React.FC = () => {
         </div>
 
         {/* The UgaByte Way */}
-        <div className="bg-[#181C26] border border-[#cef11c]/40 rounded-xl p-6 flex flex-col justify-between relative overflow-hidden shadow-xl shadow-black/30">
-          <div className="absolute -top-12 -right-12 w-48 h-48 bg-[#cef11c]/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="bg-[#181C26] border border-[#D8C84A]/40 rounded-xl p-6 flex flex-col justify-between relative overflow-hidden shadow-xl shadow-black/30">
+          <div className="absolute -top-12 -right-12 w-48 h-48 bg-[#D8C84A]/10 rounded-full blur-3xl pointer-events-none" />
 
           <div className="flex items-center justify-between pb-4 border-b border-[#232936]">
-            <span className="text-xs font-black uppercase text-[#cef11c] tracking-wider flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-[#cef11c]" />
+            <span className="text-xs font-black uppercase text-[#D8C84A] tracking-wider flex items-center gap-1.5">
+              <CheckCircle2 className="w-4 h-4 text-[#D8C84A]" />
               The UgaByte Unified Stream
             </span>
-            <span className="text-[10px] font-black bg-[#cef11c]/20 text-[#cef11c] px-2 py-0.5 rounded-full uppercase tracking-wider">
+            <span className="text-[10px] font-black bg-[#D8C84A]/20 text-[#D8C84A] px-2 py-0.5 rounded-full uppercase tracking-wider">
               100% Peer Verified
             </span>
           </div>
 
           <div className="my-6 space-y-3">
             <div className="p-3 bg-[#12151C] rounded-lg border border-[#232936] flex items-start gap-3 text-xs">
-              <Store className="w-4 h-4 text-[#cef11c] shrink-0 mt-0.5" />
+              <Store className="w-4 h-4 text-[#D8C84A] shrink-0 mt-0.5" />
               <div className="flex-1">
                 <div className="flex items-center justify-between">
                   <p className="text-[#FFFFFF] font-semibold">Campus Market: Mini Fridge 90L</p>
-                  <span className="text-[#cef11c] font-black tabular-nums">UGX 220,000</span>
+                  <span className="text-[#D8C84A] font-black tabular-nums">UGX 220,000</span>
                 </div>
                 <span className="text-[10px] text-[#8E98A8]">Kikoni · Seller: Derrick K. (Eng Year 3, Makerere)</span>
               </div>
@@ -99,14 +99,14 @@ export const TheProblem: React.FC = () => {
               <div className="flex-1">
                 <div className="flex items-center justify-between">
                   <p className="text-[#FFFFFF] font-semibold">Live Drop: Rolex Combo (3 Eggs + Chapati + Tea)</p>
-                  <span className="text-[#cef11c] font-black tabular-nums">UGX 3,500</span>
+                  <span className="text-[#D8C84A] font-black tabular-nums">UGX 3,500</span>
                 </div>
                 <span className="text-[10px] text-[#8E98A8]">Wandegeya Stall 4 · Valid till 11:30 PM tonight</span>
               </div>
             </div>
 
             <div className="p-3 bg-[#12151C] rounded-lg border border-[#232936] flex items-start gap-3 text-xs">
-              <Calendar className="w-4 h-4 text-[#cef11c] shrink-0 mt-0.5" />
+              <Calendar className="w-4 h-4 text-[#D8C84A] shrink-0 mt-0.5" />
               <div className="flex-1">
                 <div className="flex items-center justify-between">
                   <p className="text-[#FFFFFF] font-semibold">Google Developer Student Club Hack Day</p>
@@ -117,8 +117,8 @@ export const TheProblem: React.FC = () => {
             </div>
           </div>
 
-          <div className="text-xs text-[#cef11c] flex items-center gap-2 font-bold pt-2 border-t border-[#232936]/60">
-            <CheckCircle2 className="w-4 h-4 text-[#cef11c] shrink-0" />
+          <div className="text-xs text-[#D8C84A] flex items-center gap-2 font-bold pt-2 border-t border-[#232936]/60">
+            <CheckCircle2 className="w-4 h-4 text-[#D8C84A] shrink-0" />
             <span>Single feed. Zero noise. Filtered by your faculty and residence.</span>
           </div>
         </div>

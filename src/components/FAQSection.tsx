@@ -55,7 +55,7 @@ export const FAQSection: React.FC = () => {
     >
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-12">
         <div className="space-y-2 text-center sm:text-left">
-          <span className="text-[11px] font-bold text-[#cef11c] uppercase tracking-widest">
+          <span className="text-[11px] font-bold text-[#D8C84A] uppercase tracking-widest">
             FAQ
           </span>
           <h2 className="text-2xl xs:text-3xl sm:text-4xl font-extrabold text-[#FFFFFF] tracking-tight text-balance">
@@ -66,7 +66,7 @@ export const FAQSection: React.FC = () => {
         <button
           type="button"
           onClick={toggleAll}
-          className="self-center sm:self-auto text-xs font-semibold text-[#A1A1AA] hover:text-[#cef11c] transition-colors py-1 hover:underline"
+          className="self-center sm:self-auto text-xs font-semibold text-[#A1A1AA] hover:text-[#D8C84A] transition-colors py-1 hover:underline"
         >
           {allExpanded ? "Collapse all" : "Expand all"}
         </button>
@@ -83,14 +83,14 @@ export const FAQSection: React.FC = () => {
                 id={buttonId}
                 type="button"
                 onClick={() => toggle(idx)}
-                className="w-full py-4 sm:py-5 min-h-[52px] text-left flex items-center justify-between text-sm sm:text-base font-semibold text-[#FFFFFF] hover:text-[#cef11c] transition-colors focus:outline-none focus-visible:text-[#cef11c]"
+                className="w-full py-4 sm:py-5 min-h-[52px] text-left flex items-center justify-between text-sm sm:text-base font-semibold text-[#FFFFFF] hover:text-[#D8C84A] transition-colors focus:outline-none focus-visible:text-[#D8C84A]"
                 aria-expanded={isOpen}
                 aria-controls={panelId}
               >
                 <span>{faq.q}</span>
                 <ChevronDown
                   className={`w-4 h-4 sm:w-5 sm:h-5 text-[#A1A1AA] transition-transform duration-200 shrink-0 ml-4 ${
-                    isOpen ? "rotate-180 text-[#cef11c]" : ""
+                    isOpen ? "rotate-180 text-[#D8C84A]" : ""
                   }`}
                 />
               </button>

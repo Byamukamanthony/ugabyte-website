@@ -7,8 +7,8 @@
   --color-surface-elevated: #1B1B1B;
   --color-border-subtle: #242424;
   --color-border-strong: #363636;
-  --color-primary-container: #cef11c;
-  --color-primary-dim: #b4d400;
+  --color-primary-container: #D8C84A;
+  --color-primary-dim: #B5A535;
   --color-accent-warning: #FFA800;
   --color-text-primary: #FFFFFF;
   --color-text-muted: #A1A1AA;
@@ -18,11 +18,11 @@
 }
 
 @layer utilities {
-  .glow-lime {
-    box-shadow: 0 8px 24px -6px rgba(206, 241, 28, 0.28);
+  .glow-gold {
+    box-shadow: 0 8px 24px -6px rgba(216, 200, 74, 0.30);
   }
   .glow-subtle {
-    box-shadow: 0 0 12px rgba(206, 241, 28, 0.1);
+    box-shadow: 0 0 12px rgba(216, 200, 74, 0.14);
   }
   .shadow-elegant {
     box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.65);
@@ -79,11 +79,11 @@
 
 /* Accessible Focus-Visible Rings Across Light & Dark Modes */
 :focus-visible {
-  outline: 2px solid #cef11c;
+  outline: 2px solid #D8C84A;
   outline-offset: 2px;
 }
 html.light :focus-visible {
-  outline-color: #4D7C0F;
+  outline-color: #7D6E12;
 }
 
 /* Touch responsiveness improvements for smartphones */
@@ -167,20 +167,20 @@ html.light .border-\[\#363636\],
 html.light .hover\:border-\[\#363636\]:hover {
   border-color: #CBD5E1 !important;
 }
-html.light .border-\[\#cef11c\],
-html.light .border-\[\#cef11c\]\/30,
-html.light .border-\[\#cef11c\]\/40,
-html.light .border-\[\#cef11c\]\/50,
-html.light .border-\[\#cef11c\]\/60,
-html.light .border-\[\#cef11c\]\/80,
-html.light .hover\:border-\[\#cef11c\]:hover,
-html.light .hover\:border-\[\#cef11c\]\/80:hover {
-  border-color: #65A30D !important;
+html.light .border-\[\#D8C84A\],
+html.light .border-\[\#D8C84A\]\/30,
+html.light .border-\[\#D8C84A\]\/40,
+html.light .border-\[\#D8C84A\]\/50,
+html.light .border-\[\#D8C84A\]\/60,
+html.light .border-\[\#D8C84A\]\/80,
+html.light .hover\:border-\[\#D8C84A\]:hover,
+html.light .hover\:border-\[\#D8C84A\]\/80:hover {
+  border-color: #8A7A16 !important;
 }
 
 /* Category Hub Accent Glow in Light Mode */
 html.light .hero-radial-glow {
-  background-color: rgba(132, 204, 22, 0.12) !important;
+  background-color: rgba(216, 200, 74, 0.14) !important;
 }
 
 /* Interactive Architectural Hero Grid & Cursor Spotlight */
@@ -202,7 +202,7 @@ html.light .hero-grid-pattern {
 .hero-cursor-glow {
   background: radial-gradient(
     420px circle at var(--mx, 50%) var(--my, 40%),
-    rgba(206, 241, 28, 0.075),
+    rgba(216, 200, 74, 0.085),
     transparent 70%
   );
 }
@@ -210,14 +210,14 @@ html.light .hero-grid-pattern {
 html.light .hero-cursor-glow {
   background: radial-gradient(
     420px circle at var(--mx, 50%) var(--my, 40%),
-    rgba(101, 163, 13, 0.11),
+    rgba(138, 122, 22, 0.11),
     transparent 70%
   );
 }
 
-/* Hero Headline Gradient in Light Mode: Bold Dark Slate to Forest Green */
+/* Hero Headline Gradient in Light Mode: Bold Dark Slate to Burnished Gold */
 html.light .hero-gradient-text {
-  background-image: linear-gradient(to right, #0F172A 0%, #1E293B 40%, #3F6212 100%) !important;
+  background-image: linear-gradient(to right, #0F172A 0%, #1E293B 40%, #6B5E0B 100%) !important;
   -webkit-background-clip: text !important;
   background-clip: text !important;
   color: transparent !important;
@@ -242,7 +242,7 @@ html.light .hover\:text-\[\#FFFFFF\]:hover {
 html.light .text-\[\#A1A1AA\],
 html.light .text-\[\#A1A1AA\]\/80,
 html.light .text-\[\#A1A1AA\]\/75 {
-  color: #334155 !important; /* High WCAG AA 8.5:1 contrast */
+  color: #334155 !important;
 }
 
 /* Semantic Error Readability in Light Mode */
@@ -253,42 +253,42 @@ html.light .text-red-400 {
   color: #DC2626 !important;
 }
 
-/* Lime Brand Text converted to Deep Forest Green for AAA Readability */
-html.light .text-\[\#cef11c\],
-html.light .text-\[\#cef11c\]\/75,
-html.light .text-\[\#cef11c\]\/80,
-html.light .hover\:text-\[\#cef11c\]:hover,
-html.light .group:hover .group-hover\:text-\[\#cef11c\],
-html.light .group\/nav:hover .group-hover\/nav\:text-\[\#cef11c\],
-html.light .group\/guide:hover .group-hover\/guide\:text-\[\#cef11c\],
-html.light .group\/item:hover .group-hover\/item\:text-\[\#cef11c\] {
-  color: #3F6212 !important; /* 7.0:1 contrast against light background */
+/* Burnished Gold Text converted for WCAG AAA Readability in Light Mode */
+html.light .text-\[\#D8C84A\],
+html.light .text-\[\#D8C84A\]\/75,
+html.light .text-\[\#D8C84A\]\/80,
+html.light .hover\:text-\[\#D8C84A\]:hover,
+html.light .group:hover .group-hover\:text-\[\#D8C84A\],
+html.light .group\/nav:hover .group-hover\/nav\:text-\[\#D8C84A\],
+html.light .group\/guide:hover .group-hover\/guide\:text-\[\#D8C84A\],
+html.light .group\/item:hover .group-hover\/item\:text-\[\#D8C84A\] {
+  color: #6B5E0B !important;
 }
 html.light .logo-accent {
-  color: #4D7C0F !important;
+  color: #7D6E12 !important;
 }
 
 /* Amber text converted to readable dark amber in Light Mode */
 html.light .text-\[\#FFA800\] {
-  color: #B45309 !important; /* 4.8:1 contrast */
+  color: #B45309 !important;
 }
 html.light .bg-\[\#FFA800\] {
   background-color: #D97706 !important;
 }
 
 /* Accent Background Tints */
-html.light .bg-\[\#cef11c\]\/10,
-html.light .bg-\[\#cef11c\]\/15,
-html.light .bg-\[\#cef11c\]\/20 {
-  background-color: rgba(132, 204, 22, 0.16) !important;
+html.light .bg-\[\#D8C84A\]\/10,
+html.light .bg-\[\#D8C84A\]\/15,
+html.light .bg-\[\#D8C84A\]\/20 {
+  background-color: rgba(216, 200, 74, 0.18) !important;
 }
 
 /* Action Buttons */
-html.light .bg-\[\#cef11c\] {
-  background-color: #cef11c !important;
+html.light .bg-\[\#D8C84A\] {
+  background-color: #D8C84A !important;
   color: #080808 !important;
-  border: 1px solid rgba(15, 23, 42, 0.15) !important;
-  box-shadow: 0 4px 14px rgba(132, 204, 22, 0.3) !important;
+  border: 1px solid rgba(15, 23, 42, 0.14) !important;
+  box-shadow: 0 4px 14px rgba(181, 165, 53, 0.28) !important;
 }
 
 /* Sticky Header in Light Mode */
@@ -351,8 +351,6 @@ html.light [role="status"][aria-live="polite"] h4 {
 
 /* ==========================================================================
    FEATURE CARD SHOWCASE OVERLAYS IN BOTH LIGHT & DARK MODES
-   Ensures words, prices, locations and icons on image previews remain
-   100% luminous, crystal-clear, and high-contrast in Light Mode
    ========================================================================== */
 .card-media-overlay {
   background: linear-gradient(to top, rgba(8, 8, 8, 0.94) 0%, rgba(8, 8, 8, 0.72) 65%, transparent 100%) !important;
@@ -380,8 +378,8 @@ html.light .card-media-overlay [data-media-subtext] {
 html.light .card-media-overlay .media-accent,
 html.light .card-media-overlay [data-media-accent],
 html.light .card-media-overlay svg {
-  color: #CEF11C !important;
-  stroke: #CEF11C !important;
+  color: #D8C84A !important;
+  stroke: #D8C84A !important;
   filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.9)) !important;
 }
 
@@ -395,16 +393,16 @@ html.light .card-media-badge-warning {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4) !important;
 }
 
-html.light .card-media-badge-lime {
-  background-color: #CEF11C !important;
+html.light .card-media-badge-gold {
+  background-color: #D8C84A !important;
   color: #080808 !important;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4) !important;
 }
 
 /* ==========================================================================
    FULL-BLEED PHOTOGRAPHIC GALLERY BANDS (.photo-band)
-   Preserves luminous white & lime contrast in both Light and Dark modes
-   over dark-scrimmed campus photography (mod-gallery style).
+   Preserves luminous white & metallic gold contrast in both Light and Dark modes
+   over dark-scrimmed photography.
    ========================================================================== */
 html.light .photo-band {
   background-color: #080808 !important;
@@ -417,7 +415,7 @@ html.light .photo-band .photo-band-muted {
   color: #E4E4E7 !important;
 }
 html.light .photo-band .photo-band-accent {
-  color: #CEF11C !important;
+  color: #D8C84A !important;
 }
 html.light .photo-band .photo-band-border {
   border-color: rgba(255, 255, 255, 0.22) !important;
@@ -435,9 +433,8 @@ html.light .photo-band .photo-band-btn-secondary:hover {
   border-color: #FFFFFF !important;
 }
 html.light .photo-band .hero-gradient-text {
-  background-image: linear-gradient(to right, #FFFFFF 0%, #E4E4E7 45%, #CEF11C 100%) !important;
+  background-image: linear-gradient(to right, #FFFFFF 0%, #F1F0AE 45%, #D8C84A 100%) !important;
   -webkit-background-clip: text !important;
   background-clip: text !important;
   color: transparent !important;
 }
-

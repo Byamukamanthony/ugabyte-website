@@ -50,7 +50,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!assets/|favicon|android-chrome|apple-touch|pwa-maskable|og-image\\.png|ugabyte-icon|robots\\.txt|sitemap\\.xml|site\\.webmanifest|manifest\\.webmanifest|sw\\.js|registerSW\\.js|workbox-.*|deals-uganda|marketplace-uganda|events-uganda|gigs-uganda).*)",
+      "source": "/((?!assets/|favicon|android-chrome|apple-touch|pwa-maskable|og-image\\.png|ugabyte-icon|ugabyte-logo|robots\\.txt|sitemap\\.xml|site\\.webmanifest|manifest\\.webmanifest|sw\\.js|registerSW\\.js|workbox-.*|deals-uganda|marketplace-uganda|events-uganda|gigs-uganda).*)",
       "destination": "/index.html"
     }
   ],
@@ -91,7 +91,7 @@
       ]
     },
     {
-      "source": "/(favicon.*|android-chrome.*|apple-touch-icon\\.png|pwa-maskable.*|og-image\\.png)",
+      "source": "/(favicon.*|android-chrome.*|apple-touch-icon\\.png|pwa-maskable.*|og-image\\.png|ugabyte-logo.*|ugabyte-icon.*)",
       "headers": [
         {
           "key": "Cache-Control",

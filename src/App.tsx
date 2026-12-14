@@ -308,11 +308,11 @@ export default function App() {
   const activeCategoryConfig = activeCategory ? CATEGORY_SEO_PAGES[activeCategory] : null;
 
   return (
-    <div className="min-h-screen bg-[#080808] text-[#E4E4E7] flex flex-col font-sans selection:bg-[#cef11c] selection:text-[#080808] transition-colors duration-200">
+    <div className="min-h-screen bg-[#080808] text-[#E4E4E7] flex flex-col font-sans selection:bg-[#D8C84A] selection:text-[#080808] transition-colors duration-200">
       {/* Skip to Main Content Accessibility Link */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-full focus:bg-[#cef11c] focus:text-[#080808] focus:text-xs focus:font-bold focus:shadow-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-full focus:bg-[#D8C84A] focus:text-[#080808] focus:text-xs focus:font-bold focus:shadow-lg"
       >
         Skip to main content
       </a>
@@ -332,7 +332,7 @@ export default function App() {
       <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
         {notFound ? (
           <section className="pt-36 pb-24 max-w-2xl mx-auto px-4 sm:px-6 text-center space-y-6">
-            <span className="text-[11px] font-bold text-[#cef11c] uppercase tracking-widest">
+            <span className="text-[11px] font-bold text-[#D8C84A] uppercase tracking-widest">
               404 · Not Found
             </span>
             <h1 className="text-3xl sm:text-5xl font-extrabold text-[#FFFFFF] tracking-tight text-balance">
@@ -345,7 +345,7 @@ export default function App() {
               <a
                 href="/"
                 onClick={(e) => handleNavigateHome(e)}
-                className="px-6 py-3 min-h-[44px] rounded-full bg-[#cef11c] text-[#080808] text-xs font-bold tracking-tight hover:brightness-105 transition-all inline-flex items-center justify-center"
+                className="px-6 py-3 min-h-[44px] rounded-full bg-[#D8C84A] text-[#080808] text-xs font-bold tracking-tight hover:brightness-105 transition-all inline-flex items-center justify-center"
               >
                 Back to Homepage
               </a>

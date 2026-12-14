@@ -148,7 +148,7 @@ export const PartnerInquiryModal: React.FC<PartnerInquiryModalProps> = ({
         {!submitted ? (
           <>
             <div className="flex items-center gap-2.5 mb-2">
-              <div className="w-8 h-8 rounded-lg bg-[#cef11c]/15 border border-[#cef11c]/30 flex items-center justify-center text-[#cef11c]">
+              <div className="w-8 h-8 rounded-lg bg-[#D8C84A]/15 border border-[#D8C84A]/30 flex items-center justify-center text-[#D8C84A]">
                 <Store className="w-4 h-4" />
               </div>
               <h3
@@ -188,7 +188,7 @@ export const PartnerInquiryModal: React.FC<PartnerInquiryModalProps> = ({
                   value={businessName}
                   onChange={(e) => setBusinessName(e.target.value)}
                   placeholder="e.g. Acacia Bistro & Grill"
-                  className="w-full bg-[#1B1B1B] border border-[#242424] rounded-xl px-3.5 py-2.5 text-base sm:text-xs text-[#FFFFFF] focus:outline-none focus:border-[#cef11c]"
+                  className="w-full bg-[#1B1B1B] border border-[#242424] rounded-xl px-3.5 py-2.5 text-base sm:text-xs text-[#FFFFFF] focus:outline-none focus:border-[#D8C84A]"
                 />
               </div>
 
@@ -207,7 +207,7 @@ export const PartnerInquiryModal: React.FC<PartnerInquiryModalProps> = ({
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="e.g. +256 770 000000"
-                  className="w-full bg-[#1B1B1B] border border-[#242424] rounded-xl px-3.5 py-2.5 text-base sm:text-xs text-[#FFFFFF] focus:outline-none focus:border-[#cef11c]"
+                  className="w-full bg-[#1B1B1B] border border-[#242424] rounded-xl px-3.5 py-2.5 text-base sm:text-xs text-[#FFFFFF] focus:outline-none focus:border-[#D8C84A]"
                 />
               </div>
 
@@ -222,7 +222,7 @@ export const PartnerInquiryModal: React.FC<PartnerInquiryModalProps> = ({
                   id="partner-hub"
                   value={hub}
                   onChange={(e) => setHub(e.target.value)}
-                  className="w-full bg-[#1B1B1B] border border-[#242424] rounded-xl px-3.5 py-2.5 text-base sm:text-xs text-[#FFFFFF] focus:outline-none focus:border-[#cef11c]"
+                  className="w-full bg-[#1B1B1B] border border-[#242424] rounded-xl px-3.5 py-2.5 text-base sm:text-xs text-[#FFFFFF] focus:outline-none focus:border-[#D8C84A]"
                 >
                   <option value="Kampala Central">Kampala Central / Nakasero</option>
                   <option value="Kololo / Acacia">Kololo / Acacia / Kamwokya</option>
@@ -246,7 +246,7 @@ export const PartnerInquiryModal: React.FC<PartnerInquiryModalProps> = ({
                   id="partner-category"
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full bg-[#1B1B1B] border border-[#242424] rounded-xl px-3.5 py-2.5 text-base sm:text-xs text-[#FFFFFF] focus:outline-none focus:border-[#cef11c]"
+                  className="w-full bg-[#1B1B1B] border border-[#242424] rounded-xl px-3.5 py-2.5 text-base sm:text-xs text-[#FFFFFF] focus:outline-none focus:border-[#D8C84A]"
                 >
                   <option value="Food & Dining">Food, Cafés &amp; Drinks</option>
                   <option value="Tech & Electronics">Electronics &amp; Gadgets</option>
@@ -262,7 +262,7 @@ export const PartnerInquiryModal: React.FC<PartnerInquiryModalProps> = ({
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full py-3 min-h-[46px] rounded-xl bg-[#cef11c] text-[#080808] text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 active:scale-95 transition-all shadow-md disabled:opacity-60"
+                  className="w-full py-3 min-h-[46px] rounded-xl bg-[#D8C84A] text-[#080808] text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 active:scale-95 transition-all shadow-md disabled:opacity-60"
                 >
                   <Send className="w-4 h-4 stroke-[2.5]" />
                   <span>{submitting ? "Preparing..." : "Continue Merchant Setup"}</span>
@@ -273,7 +273,7 @@ export const PartnerInquiryModal: React.FC<PartnerInquiryModalProps> = ({
         ) : (
           <div className="py-3 space-y-4">
             <div className="text-center space-y-2">
-              <div className="w-12 h-12 rounded-full bg-[#cef11c]/20 border border-[#cef11c] text-[#cef11c] flex items-center justify-center mx-auto">
+              <div className="w-12 h-12 rounded-full bg-[#D8C84A]/20 border border-[#D8C84A] text-[#D8C84A] flex items-center justify-center mx-auto">
                 <CheckCircle2 className="w-6 h-6" />
               </div>
               <h3 className="text-base font-bold text-[#FFFFFF]">
@@ -293,7 +293,7 @@ export const PartnerInquiryModal: React.FC<PartnerInquiryModalProps> = ({
                 href={UGABYTE_WEB_APP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3 min-h-[44px] rounded-xl bg-[#cef11c] text-[#080808] text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 hover:brightness-105 transition-all"
+                className="w-full py-3 min-h-[44px] rounded-xl bg-[#D8C84A] text-[#080808] text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 hover:brightness-105 transition-all"
               >
                 <span>Post in Web App</span>
                 <ExternalLink className="w-3.5 h-3.5 stroke-[2.5]" />
@@ -303,16 +303,16 @@ export const PartnerInquiryModal: React.FC<PartnerInquiryModalProps> = ({
                 <button
                   type="button"
                   onClick={handleCopyBrief}
-                  className="py-2.5 px-3 min-h-[42px] rounded-xl bg-[#1B1B1B] border border-[#242424] hover:border-[#cef11c]/50 text-xs font-bold text-[#FFFFFF] flex items-center justify-center gap-1.5 transition-colors"
+                  className="py-2.5 px-3 min-h-[42px] rounded-xl bg-[#1B1B1B] border border-[#242424] hover:border-[#D8C84A]/50 text-xs font-bold text-[#FFFFFF] flex items-center justify-center gap-1.5 transition-colors"
                 >
                   {copiedBrief ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-[#cef11c]" />
-                      <span className="text-[#cef11c]">Copied!</span>
+                      <Check className="w-3.5 h-3.5 text-[#D8C84A]" />
+                      <span className="text-[#D8C84A]">Copied!</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="w-3.5 h-3.5 text-[#cef11c]" />
+                      <Copy className="w-3.5 h-3.5 text-[#D8C84A]" />
                       <span>Copy Details</span>
                     </>
                   )}
@@ -322,10 +322,10 @@ export const PartnerInquiryModal: React.FC<PartnerInquiryModalProps> = ({
                   href={UGABYTE_SOCIALS.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="py-2.5 px-3 min-h-[42px] rounded-xl bg-[#1B1B1B] border border-[#242424] hover:border-[#cef11c]/50 text-xs font-bold text-[#FFFFFF] flex items-center justify-center gap-1.5 transition-colors"
+                  className="py-2.5 px-3 min-h-[42px] rounded-xl bg-[#1B1B1B] border border-[#242424] hover:border-[#D8C84A]/50 text-xs font-bold text-[#FFFFFF] flex items-center justify-center gap-1.5 transition-colors"
                 >
                   <span>DM {UGABYTE_HANDLE}</span>
-                  <ExternalLink className="w-3 h-3 text-[#cef11c]" />
+                  <ExternalLink className="w-3 h-3 text-[#D8C84A]" />
                 </a>
               </div>
             </div>

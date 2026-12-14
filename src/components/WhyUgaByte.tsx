@@ -28,7 +28,7 @@ export const WhyUgaByte: React.FC = () => {
   return (
     <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-[#232936]">
       <div className="text-center max-w-2xl mx-auto mb-14">
-        <span className="text-[11px] font-black text-[#cef11c] uppercase tracking-wider">
+        <span className="text-[11px] font-black text-[#D8C84A] uppercase tracking-wider">
           Product Philosophy
         </span>
         <h2 className="text-2xl sm:text-3xl font-extrabold text-[#FFFFFF] mt-1 tracking-tight">
@@ -42,9 +42,9 @@ export const WhyUgaByte: React.FC = () => {
           return (
             <div
               key={item.title}
-              className="p-6 rounded-xl bg-[#12151C] border border-[#232936] hover:border-[#cef11c]/30 transition-all space-y-3"
+              className="p-6 rounded-xl bg-[#12151C] border border-[#232936] hover:border-[#D8C84A]/30 transition-all space-y-3"
             >
-              <div className="w-10 h-10 rounded-lg bg-[#181C26] text-[#cef11c] flex items-center justify-center border border-[#232936]">
+              <div className="w-10 h-10 rounded-lg bg-[#181C26] text-[#D8C84A] flex items-center justify-center border border-[#232936]">
                 <Icon className="w-5 h-5" />
               </div>
               <h3 className="text-base font-bold text-[#FFFFFF]">
