@@ -19,10 +19,10 @@
 
 @layer utilities {
   .glow-gold {
-    box-shadow: 0 8px 24px -6px rgba(216, 200, 74, 0.30);
+    box-shadow: 0 8px 24px -6px rgba(216, 200, 74, 0.34);
   }
   .glow-subtle {
-    box-shadow: 0 0 12px rgba(216, 200, 74, 0.14);
+    box-shadow: 0 0 12px rgba(216, 200, 74, 0.16);
   }
   .shadow-elegant {
     box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.65);
@@ -83,7 +83,14 @@
   outline-offset: 2px;
 }
 html.light :focus-visible {
-  outline-color: #7D6E12;
+  outline-color: #73630C;
+}
+
+/* Brushed Metallic Gold Finish for Primary Interactive CTAs */
+a.bg-\[\#D8C84A\],
+button.bg-\[\#D8C84A\] {
+  background-image: linear-gradient(180deg, #E9DF76 0%, #D8C84A 54%, #C2B036 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 20px -6px rgba(216, 200, 74, 0.36);
 }
 
 /* Touch responsiveness improvements for smartphones */
@@ -111,16 +118,16 @@ html {
 }
 
 /* ==========================================================================
-   HIGH-CONTRAST ACCESSIBLE LIGHT MODE THEME (WCAG AAA COMPLIANT)
+   HIGH-CONTRAST ACCESSIBLE LIGHT MODE THEME (WARM ALABASTER & METALLIC GOLD)
    ========================================================================== */
 html.light body {
-  background-color: #F8FAFC !important;
-  color: #0F172A !important;
+  background-color: #FAFAF8 !important;
+  color: #121210 !important;
 }
 
 /* Structural Background Surfaces */
 html.light .bg-\[\#080808\] {
-  background-color: #F8FAFC !important;
+  background-color: #FAFAF8 !important;
 }
 html.light .bg-\[\#080808\]\/95,
 html.light .bg-\[\#080808\]\/92,
@@ -128,14 +135,14 @@ html.light .bg-\[\#080808\]\/90,
 html.light .bg-\[\#080808\]\/85,
 html.light .bg-\[\#080808\]\/80,
 html.light .bg-\[\#080808\]\/75 {
-  background-color: rgba(255, 255, 255, 0.95) !important;
+  background-color: rgba(255, 255, 255, 0.96) !important;
 }
 html.light .bg-\[\#0F0F0F\] {
-  background-color: #F1F5F9 !important;
+  background-color: #F3F2EC !important;
 }
 html.light .bg-\[\#141414\] {
   background-color: #FFFFFF !important;
-  box-shadow: 0 2px 14px -2px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 2px 14px -2px rgba(18, 18, 16, 0.06);
 }
 html.light .bg-\[\#141414\]\/95,
 html.light .bg-\[\#141414\]\/90,
@@ -143,12 +150,12 @@ html.light .bg-\[\#141414\]\/80 {
   background-color: rgba(255, 255, 255, 0.96) !important;
 }
 html.light .bg-\[\#1B1B1B\] {
-  background-color: #F8FAFC !important;
+  background-color: #F6F5F0 !important;
 }
 html.light .hover\:bg-\[\#242424\]:hover,
 html.light .hover\:bg-\[\#1B1B1B\]:hover,
 html.light .hover\:bg-\[\#141414\]:hover {
-  background-color: #E2E8F0 !important;
+  background-color: #ECEAE1 !important;
 }
 
 /* Border Contrasts */
@@ -161,11 +168,11 @@ html.light .border-\[\#242424\]\/40,
 html.light .divide-\[\#242424\] > :not([hidden]) ~ :not([hidden]),
 html.light .divide-\[\#242424\]\/80 > :not([hidden]) ~ :not([hidden]),
 html.light .divide-\[\#242424\]\/70 > :not([hidden]) ~ :not([hidden]) {
-  border-color: #E2E8F0 !important;
+  border-color: #E5E2D6 !important;
 }
 html.light .border-\[\#363636\],
 html.light .hover\:border-\[\#363636\]:hover {
-  border-color: #CBD5E1 !important;
+  border-color: #D6D2C2 !important;
 }
 html.light .border-\[\#D8C84A\],
 html.light .border-\[\#D8C84A\]\/30,
@@ -175,12 +182,12 @@ html.light .border-\[\#D8C84A\]\/60,
 html.light .border-\[\#D8C84A\]\/80,
 html.light .hover\:border-\[\#D8C84A\]:hover,
 html.light .hover\:border-\[\#D8C84A\]\/80:hover {
-  border-color: #8A7A16 !important;
+  border-color: #9E8B22 !important;
 }
 
 /* Category Hub Accent Glow in Light Mode */
 html.light .hero-radial-glow {
-  background-color: rgba(216, 200, 74, 0.14) !important;
+  background-color: rgba(216, 200, 74, 0.16) !important;
 }
 
 /* Interactive Architectural Hero Grid & Cursor Spotlight */
@@ -195,8 +202,8 @@ html.light .hero-radial-glow {
 
 html.light .hero-grid-pattern {
   background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.055) 1px, transparent 1px);
+    linear-gradient(to right, rgba(18, 18, 16, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 18, 16, 0.05) 1px, transparent 1px);
 }
 
 .hero-cursor-glow {
@@ -210,14 +217,14 @@ html.light .hero-grid-pattern {
 html.light .hero-cursor-glow {
   background: radial-gradient(
     420px circle at var(--mx, 50%) var(--my, 40%),
-    rgba(138, 122, 22, 0.11),
+    rgba(158, 139, 34, 0.11),
     transparent 70%
   );
 }
 
-/* Hero Headline Gradient in Light Mode: Bold Dark Slate to Burnished Gold */
+/* Hero Headline Gradient in Light Mode: Deep Obsidian to Burnished Gold */
 html.light .hero-gradient-text {
-  background-image: linear-gradient(to right, #0F172A 0%, #1E293B 40%, #6B5E0B 100%) !important;
+  background-image: linear-gradient(to right, #121210 0%, #3E3916 55%, #73630C 100%) !important;
   -webkit-background-clip: text !important;
   background-clip: text !important;
   color: transparent !important;
@@ -225,24 +232,24 @@ html.light .hero-gradient-text {
 
 /* University Campus Ticker in Light Mode */
 html.light .ticker-mask-left {
-  background: linear-gradient(to right, #F1F5F9, transparent) !important;
+  background: linear-gradient(to right, #F3F2EC, transparent) !important;
 }
 html.light .ticker-mask-right {
-  background: linear-gradient(to left, #F1F5F9, transparent) !important;
+  background: linear-gradient(to left, #F3F2EC, transparent) !important;
 }
 
 /* Typography High-Contrast in Light Mode */
 html.light .text-\[\#FFFFFF\],
 html.light .text-\[\#E4E4E7\] {
-  color: #0F172A !important;
+  color: #121210 !important;
 }
 html.light .hover\:text-\[\#FFFFFF\]:hover {
-  color: #0F172A !important;
+  color: #121210 !important;
 }
 html.light .text-\[\#A1A1AA\],
 html.light .text-\[\#A1A1AA\]\/80,
 html.light .text-\[\#A1A1AA\]\/75 {
-  color: #334155 !important;
+  color: #525049 !important;
 }
 
 /* Semantic Error Readability in Light Mode */
@@ -262,10 +269,10 @@ html.light .group:hover .group-hover\:text-\[\#D8C84A\],
 html.light .group\/nav:hover .group-hover\/nav\:text-\[\#D8C84A\],
 html.light .group\/guide:hover .group-hover\/guide\:text-\[\#D8C84A\],
 html.light .group\/item:hover .group-hover\/item\:text-\[\#D8C84A\] {
-  color: #6B5E0B !important;
+  color: #73630C !important;
 }
 html.light .logo-accent {
-  color: #7D6E12 !important;
+  color: #827110 !important;
 }
 
 /* Amber text converted to readable dark amber in Light Mode */
@@ -280,73 +287,74 @@ html.light .bg-\[\#FFA800\] {
 html.light .bg-\[\#D8C84A\]\/10,
 html.light .bg-\[\#D8C84A\]\/15,
 html.light .bg-\[\#D8C84A\]\/20 {
-  background-color: rgba(216, 200, 74, 0.18) !important;
+  background-color: rgba(216, 200, 74, 0.16) !important;
 }
 
 /* Action Buttons */
 html.light .bg-\[\#D8C84A\] {
   background-color: #D8C84A !important;
+  background-image: linear-gradient(180deg, #E9DF76 0%, #D8C84A 54%, #C2B036 100%) !important;
   color: #080808 !important;
-  border: 1px solid rgba(15, 23, 42, 0.14) !important;
-  box-shadow: 0 4px 14px rgba(181, 165, 53, 0.28) !important;
+  border: 1px solid rgba(18, 18, 16, 0.16) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 14px rgba(158, 139, 34, 0.28) !important;
 }
 
 /* Sticky Header in Light Mode */
 html.light header {
-  background-color: rgba(255, 255, 255, 0.95) !important;
-  border-color: #E2E8F0 !important;
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  border-color: #E5E2D6 !important;
 }
 
 /* Modals & Dialogs in Light Mode */
 html.light [role="dialog"] > div {
   background-color: #FFFFFF !important;
-  border-color: #CBD5E1 !important;
-  color: #0F172A !important;
-  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25) !important;
+  border-color: #D6D2C2 !important;
+  color: #121210 !important;
+  box-shadow: 0 25px 50px -12px rgba(18, 18, 16, 0.22) !important;
 }
 html.light [role="dialog"] input,
 html.light [role="dialog"] select {
-  background-color: #F8FAFC !important;
-  border-color: #CBD5E1 !important;
-  color: #0F172A !important;
+  background-color: #FAFAF8 !important;
+  border-color: #D6D2C2 !important;
+  color: #121210 !important;
 }
 html.light [role="dialog"] input::placeholder {
-  color: #94A3B8 !important;
+  color: #858277 !important;
 }
 
 /* Mobile Thumb Dock in Light Mode */
 html.light [role="region"][aria-label="Mobile quick actions"] > div {
   background-color: rgba(255, 255, 255, 0.96) !important;
-  border-color: #CBD5E1 !important;
-  box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.15) !important;
+  border-color: #D6D2C2 !important;
+  box-shadow: 0 10px 30px -5px rgba(18, 18, 16, 0.14) !important;
 }
 html.light [role="region"][aria-label="Mobile quick actions"] a {
-  background-color: #F1F5F9 !important;
-  color: #0F172A !important;
-  border: 1px solid #E2E8F0 !important;
+  background-color: #F3F2EC !important;
+  color: #121210 !important;
+  border: 1px solid #E5E2D6 !important;
 }
 
 /* Mobile Drawer in Light Mode */
 html.light #mobile-drawer {
   background-color: #FFFFFF !important;
-  border-color: #E2E8F0 !important;
-  box-shadow: -8px 0 30px rgba(15, 23, 42, 0.1) !important;
+  border-color: #E5E2D6 !important;
+  box-shadow: -8px 0 30px rgba(18, 18, 16, 0.1) !important;
 }
 html.light #mobile-drawer a {
-  color: #0F172A !important;
+  color: #121210 !important;
 }
 html.light #mobile-drawer a:hover {
-  background-color: #F1F5F9 !important;
+  background-color: #F3F2EC !important;
 }
 
 /* Download Alert Toast in Light Mode */
 html.light [role="status"][aria-live="polite"] {
   background-color: #FFFFFF !important;
-  border-color: #CBD5E1 !important;
-  box-shadow: 0 15px 35px -5px rgba(15, 23, 42, 0.15) !important;
+  border-color: #D6D2C2 !important;
+  box-shadow: 0 15px 35px -5px rgba(18, 18, 16, 0.14) !important;
 }
 html.light [role="status"][aria-live="polite"] h4 {
-  color: #0F172A !important;
+  color: #121210 !important;
 }
 
 /* ==========================================================================

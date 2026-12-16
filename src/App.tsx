@@ -71,7 +71,7 @@ export default function App() {
     }
     const themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
     if (themeMeta) {
-      themeMeta.setAttribute("content", theme === "light" ? "#F8FAFC" : "#080808");
+      themeMeta.setAttribute("content", theme === "light" ? "#FAFAF8" : "#080808");
     }
   }, [theme]);
 
