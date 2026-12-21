@@ -1,42 +1,57 @@
 import React from "react";
+import { BRAND_CONFIG } from "../config/brand";
 
-interface UgaByteLogoProps {
+interface GoBashLogoProps {
   className?: string;
   size?: number | string;
   showWordmark?: boolean;
   wordmarkClassName?: string;
+  variant?: "tile" | "symbol";
 }
 
-export const UgaByteLogo: React.FC<UgaByteLogoProps> = ({
+export const GoBashLogo: React.FC<GoBashLogoProps> = ({
   className = "h-8",
   size,
   showWordmark = true,
   wordmarkClassName = "text-xl font-black tracking-tight",
+  variant = "tile",
 }) => {
+  const isSymbol = variant === "symbol";
+
   return (
     <div className={`inline-flex items-center gap-2.5 select-none ${className}`}>
-      {/* Official Metallic Gold 'U' Emblem */}
+      {/* Official Supplied GoBash Emblem */}
       <img
-        src="/ugabyte-logo-96.webp"
-        srcSet="/ugabyte-logo-96.webp 96w, /ugabyte-logo-192.webp 192w, /ugabyte-icon.png 192w"
-        sizes="40px"
-        width={36}
+        src={isSymbol ? BRAND_CONFIG.symbol : BRAND_CONFIG.logoWebp96}
+        srcSet={
+          isSymbol
+            ? undefined
+            : `${BRAND_CONFIG.logoWebp96} 96w, ${BRAND_CONFIG.logoWebp192} 192w, ${BRAND_CONFIG.icon} 192w`
+        }
+        sizes={isSymbol ? undefined : "40px"}
+        width={isSymbol ? 64 : 36}
         height={36}
-        alt="UgaByte Inc."
-        className="h-full w-auto aspect-square shrink-0 object-contain rounded-[22%] ring-1 ring-[#D8C84A]/25 drop-shadow-[0_2px_10px_rgba(216,200,74,0.28)]"
-        style={size ? { width: size, height: size } : undefined}
+        alt={BRAND_CONFIG.brandName}
+        className={
+          isSymbol
+            ? "h-full w-auto shrink-0 object-contain drop-shadow-[0_2px_10px_rgba(215,176,80,0.28)]"
+            : "h-full w-auto aspect-square shrink-0 object-contain rounded-[22%] ring-1 ring-[#D7B050]/30 drop-shadow-[0_2px_10px_rgba(215,176,80,0.26)]"
+        }
+        style={size ? { width: size, height: isSymbol ? "auto" : size } : undefined}
         loading="eager"
         decoding="async"
       />
 
-      {/* Brand Name Typography */}
+      {/* Official GoBash Wordmark */}
       {showWordmark && (
         <span className={wordmarkClassName}>
-          <span className="text-[#FFFFFF]">Uga</span>
-          <span className="text-[#D8C84A] logo-accent">Byte</span>
-          <span className="text-[#FFFFFF] ml-1">Inc.</span>
+          <span className="text-[#FFFFFF]">Go</span>
+          <span className="text-[#D7B050] logo-accent">Bash</span>
         </span>
       )}
     </div>
   );
 };
+
+// Backwards-compatible alias for any external imports
+export const UgaByteLogo = GoBashLogo;

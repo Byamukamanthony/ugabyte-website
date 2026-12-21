@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { X, Shield, FileText, Cookie, RotateCcw } from "lucide-react";
-import { UGABYTE_HANDLE } from "../config/ugabyte";
+import { BRAND_CONFIG, GOBASH_HANDLE } from "../config/brand";
 
 interface LegalModalProps {
   isOpen: boolean;
@@ -54,7 +54,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
       >
         <div className="flex items-center justify-between pb-3 sm:pb-4 border-b border-[#242424]">
           <h3 id="legal-modal-title" className="text-sm sm:text-base font-bold text-[#FFFFFF]">
-            UgaByte Inc. Policies
+            {BRAND_CONFIG.brandName} Policies
           </h3>
           <button
             onClick={onClose}
@@ -76,11 +76,11 @@ export const LegalModal: React.FC<LegalModalProps> = ({
                 onClick={() => onSelectTab(t.id)}
                 className={`flex-1 min-h-[38px] py-1.5 px-2.5 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-all whitespace-nowrap active:scale-95 ${
                   active
-                    ? "bg-[#141414] border border-[#242424] shadow-sm text-[#D8C84A]"
+                    ? "bg-[#141414] border border-[#242424] shadow-sm text-[#D7B050]"
                     : "text-[#A1A1AA] hover:text-[#FFFFFF]"
                 }`}
               >
-                <Icon className={`w-3.5 h-3.5 ${active ? "text-[#D8C84A]" : ""}`} />
+                <Icon className={`w-3.5 h-3.5 ${active ? "text-[#D7B050]" : ""}`} />
                 <span>{t.label}</span>
               </button>
             );
@@ -92,7 +92,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
             <>
               <h4 className="text-xs sm:text-sm font-bold text-[#FFFFFF]">Privacy</h4>
               <p>
-                UgaByte stores only essential account and campus preferences. We never sell student data. Message <strong className="text-[#D8C84A]">{UGABYTE_HANDLE}</strong> for data requests.
+                {BRAND_CONFIG.brandName} stores only essential account and local preferences. We never sell user data. Message <strong className="text-[#D7B050]">{GOBASH_HANDLE}</strong> for data requests.
               </p>
             </>
           )}
@@ -128,7 +128,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
         <div className="mt-4 pt-3 border-t border-[#242424] flex justify-end">
           <button
             onClick={onClose}
-            className="w-full sm:w-auto px-5 py-2.5 min-h-[44px] rounded-lg bg-[#D8C84A] text-[#080808] text-xs font-bold active:scale-95 transition-all text-center"
+            className="w-full sm:w-auto px-5 py-2.5 min-h-[44px] rounded-lg bg-[#D7B050] text-[#080808] text-xs font-bold active:scale-95 transition-all text-center"
           >
             Done
           </button>

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
-import { UGABYTE_WEB_APP_URL } from "../config/ugabyte";
+import { BRAND_CONFIG, GOBASH_WEB_APP_URL } from "../config/brand";
 import { CATEGORY_PAGE_LIST, CategoryRouteSlug } from "../data/seoPages";
-import { UgaByteLogo } from "./UgaByteLogo";
+import { GoBashLogo } from "./UgaByteLogo";
 import {
   Download,
   Globe,
@@ -161,7 +161,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         }`}
       >
         <div className="max-w-7xl mx-auto h-14 sm:h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-          {/* Zone 1: Official UgaByte Brand Mark */}
+          {/* Zone 1: Official GoBash Brand Mark */}
           <a
             href="/"
             onClick={(e) => {
@@ -170,10 +170,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onNavigateHome(e);
               }
             }}
-            className="flex items-center gap-2 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D8C84A] rounded min-h-[44px] shrink-0"
-            aria-label="UgaByte Inc. Home"
+            className="flex items-center gap-2 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D7B050] rounded min-h-[44px] shrink-0"
+            aria-label={`${BRAND_CONFIG.brandName} Home`}
           >
-            <UgaByteLogo
+            <GoBashLogo
               showWordmark={true}
               wordmarkClassName="text-base sm:text-lg font-black tracking-tight"
               className="h-8 sm:h-9 hover:brightness-110 transition-all"
@@ -198,17 +198,17 @@ export const Navbar: React.FC<NavbarProps> = ({
                       handleSectionClick(link.href, e);
                     }}
                     aria-current={isActive ? "location" : undefined}
-                    className={`group/nav inline-flex items-center gap-1.5 transition-colors focus:outline-none focus-visible:text-[#D8C84A] py-1 border-b-2 ${
+                    className={`group/nav inline-flex items-center gap-1.5 transition-colors focus:outline-none focus-visible:text-[#D7B050] py-1 border-b-2 ${
                       isActive
-                        ? "text-[#FFFFFF] border-[#D8C84A]"
+                        ? "text-[#FFFFFF] border-[#D7B050]"
                         : "border-transparent hover:text-[#FFFFFF]"
                     }`}
                   >
                     <Icon
                       className={`w-3.5 h-3.5 transition-colors shrink-0 ${
                         isActive
-                          ? "text-[#D8C84A]"
-                          : "text-[#D8C84A]/75 group-hover/nav:text-[#D8C84A]"
+                          ? "text-[#D7B050]"
+                          : "text-[#D7B050]/75 group-hover/nav:text-[#D7B050]"
                       }`}
                     />
                     <span>{link.label}</span>
@@ -223,17 +223,17 @@ export const Navbar: React.FC<NavbarProps> = ({
                   onClick={() => setGuidesMenuOpen((prev) => !prev)}
                   aria-haspopup="menu"
                   aria-expanded={guidesMenuOpen}
-                  className={`group/nav inline-flex items-center gap-1.5 transition-colors focus:outline-none focus-visible:text-[#D8C84A] py-1 ${
+                  className={`group/nav inline-flex items-center gap-1.5 transition-colors focus:outline-none focus-visible:text-[#D7B050] py-1 ${
                     isGuideActive || guidesMenuOpen
-                      ? "text-[#D8C84A]"
+                      ? "text-[#D7B050]"
                       : "text-[#E4E4E7] hover:text-[#FFFFFF]"
                   }`}
                 >
-                  <BookOpen className="w-3.5 h-3.5 text-[#D8C84A] shrink-0" />
+                  <BookOpen className="w-3.5 h-3.5 text-[#D7B050] shrink-0" />
                   <span>Guides</span>
                   <ChevronDown
                     className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                      guidesMenuOpen ? "rotate-180 text-[#D8C84A]" : "opacity-75"
+                      guidesMenuOpen ? "rotate-180 text-[#D7B050]" : "opacity-75"
                     }`}
                   />
                 </button>
@@ -259,21 +259,21 @@ export const Navbar: React.FC<NavbarProps> = ({
                               setGuidesMenuOpen(false);
                               if (onNavigateCategory) onNavigateCategory(cat.slug, e);
                             }}
-                            className={`group/item px-3 py-2.5 rounded-xl transition-colors flex items-center justify-between gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D8C84A] ${
+                            className={`group/item px-3 py-2.5 rounded-xl transition-colors flex items-center justify-between gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D7B050] ${
                               isActive
-                                ? "bg-[#1B1B1B] text-[#D8C84A]"
+                                ? "bg-[#1B1B1B] text-[#D7B050]"
                                 : "hover:bg-[#1B1B1B] text-[#FFFFFF]"
                             }`}
                           >
                             <div className="min-w-0">
-                              <div className="text-xs font-semibold truncate group-hover/item:text-[#D8C84A] transition-colors">
+                              <div className="text-xs font-semibold truncate group-hover/item:text-[#D7B050] transition-colors">
                                 {cat.navLabel} Guide
                               </div>
                               <div className="text-[11px] text-[#A1A1AA] truncate">
                                 {cat.shortBadge}
                               </div>
                             </div>
-                            <ArrowRight className="w-3.5 h-3.5 text-[#D8C84A] shrink-0 opacity-75 group-hover/item:opacity-100 group-hover/item:translate-x-0.5 transition-all" />
+                            <ArrowRight className="w-3.5 h-3.5 text-[#D7B050] shrink-0 opacity-75 group-hover/item:opacity-100 group-hover/item:translate-x-0.5 transition-all" />
                           </a>
                         );
                       })}
@@ -290,12 +290,12 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={onToggleTheme}
-              className="w-9 h-9 rounded-full border border-[#242424] hover:border-[#363636] bg-[#141414] hover:bg-[#1B1B1B] text-[#E4E4E7] transition-all active:scale-95 flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D8C84A]"
+              className="w-9 h-9 rounded-full border border-[#242424] hover:border-[#363636] bg-[#141414] hover:bg-[#1B1B1B] text-[#E4E4E7] transition-all active:scale-95 flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D7B050]"
               title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
               aria-label={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
             >
               {theme === "dark" ? (
-                <Sun className="w-4 h-4 text-[#D8C84A]" />
+                <Sun className="w-4 h-4 text-[#D7B050]" />
               ) : (
                 <Moon className="w-4 h-4 text-[#121210]" />
               )}
@@ -306,22 +306,22 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 type="button"
                 onClick={onInstallApp}
-                title="Install UgaByte App to your device"
-                className="hidden xl:inline-flex items-center gap-1.5 px-3.5 py-1.5 min-h-[36px] rounded-full border border-[#242424] hover:border-[#363636] bg-transparent hover:bg-[#141414] text-[#A1A1AA] hover:text-[#FFFFFF] text-xs font-semibold transition-all active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D8C84A]"
+                title={`Install ${BRAND_CONFIG.brandName} App to your device`}
+                className="hidden xl:inline-flex items-center gap-1.5 px-3.5 py-1.5 min-h-[36px] rounded-full border border-[#242424] hover:border-[#363636] bg-transparent hover:bg-[#141414] text-[#A1A1AA] hover:text-[#FFFFFF] text-xs font-semibold transition-all active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D7B050]"
               >
-                <Download className="w-3.5 h-3.5 text-[#D8C84A]" />
+                <Download className="w-3.5 h-3.5 text-[#D7B050]" />
                 <span>Install App</span>
               </button>
             )}
 
             {/* Primary Action in Top Right: Open Web App */}
             <a
-              href={UGABYTE_WEB_APP_URL}
+              href={GOBASH_WEB_APP_URL}
               target="_blank"
               rel="noopener noreferrer"
               onClick={onOpenWebApp}
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 min-h-[36px] sm:min-h-[38px] rounded-full bg-[#D8C84A] text-[#080808] text-xs font-bold tracking-tight hover:brightness-105 active:scale-95 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D8C84A]"
-              title="Open UgaByte Web App"
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 min-h-[36px] sm:min-h-[38px] rounded-full bg-[#D7B050] text-[#080808] text-xs font-bold tracking-tight hover:brightness-105 active:scale-95 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D7B050]"
+              title={`Open ${BRAND_CONFIG.brandName} Web App`}
             >
               <Globe className="w-3.5 h-3.5 stroke-[2.25]" />
               <span className="hidden xs:inline">Open Web App</span>
@@ -332,7 +332,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
-              className="md:hidden w-10 h-10 rounded-lg text-[#A1A1AA] hover:text-[#D8C84A] hover:bg-[#141414] flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D8C84A]"
+              className="md:hidden w-10 h-10 rounded-lg text-[#A1A1AA] hover:text-[#D7B050] hover:bg-[#141414] flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D7B050]"
               aria-label="Open mobile menu"
               aria-expanded={mobileMenuOpen}
             >
@@ -364,7 +364,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   isActive ? "text-[#FFFFFF] font-semibold" : "hover:text-[#FFFFFF]"
                 }`}
               >
-                <Icon className="w-3.5 h-3.5 text-[#D8C84A]/80 shrink-0" />
+                <Icon className="w-3.5 h-3.5 text-[#D7B050]/80 shrink-0" />
                 <span>{link.label}</span>
               </a>
             );
@@ -377,11 +377,11 @@ export const Navbar: React.FC<NavbarProps> = ({
             aria-expanded={guidesMenuOpen}
             className={`inline-flex items-center gap-1 transition-colors shrink-0 focus:outline-none ${
               isGuideActive || guidesMenuOpen
-                ? "text-[#D8C84A] font-semibold"
+                ? "text-[#D7B050] font-semibold"
                 : "text-[#E4E4E7] hover:text-[#FFFFFF]"
             }`}
           >
-            <BookOpen className="w-3.5 h-3.5 text-[#D8C84A] shrink-0" />
+            <BookOpen className="w-3.5 h-3.5 text-[#D7B050] shrink-0" />
             <span>Guides</span>
             <ChevronDown
               className={`w-3 h-3 transition-transform duration-200 ${
@@ -412,7 +412,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     }}
                     className={`px-3 py-2.5 rounded-xl border transition-colors flex items-center justify-between gap-2 ${
                       isActive
-                        ? "bg-[#1B1B1B] border-[#D8C84A]/40 text-[#D8C84A]"
+                        ? "bg-[#1B1B1B] border-[#D7B050]/40 text-[#D7B050]"
                         : "bg-[#080808] border-[#242424] hover:border-[#363636] text-[#FFFFFF]"
                     }`}
                   >
@@ -424,7 +424,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         {cat.shortBadge}
                       </div>
                     </div>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#D8C84A] shrink-0" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#D7B050] shrink-0" />
                   </a>
                 );
               })}
@@ -461,12 +461,12 @@ export const Navbar: React.FC<NavbarProps> = ({
                 if (onNavigateHome) onNavigateHome(e);
               }}
             >
-              <UgaByteLogo className="h-7" />
+              <GoBashLogo className="h-7" />
             </a>
             <button
               type="button"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-9 h-9 flex items-center justify-center text-[#A1A1AA] hover:text-[#FFFFFF] rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D8C84A]"
+              className="w-9 h-9 flex items-center justify-center text-[#A1A1AA] hover:text-[#FFFFFF] rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D7B050]"
               aria-label="Close mobile menu"
             >
               <X className="w-5 h-5" />
@@ -484,9 +484,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                     setMobileMenuOpen(false);
                     handleSectionClick(link.href, e);
                   }}
-                  className="px-3 py-2.5 min-h-[42px] rounded-xl text-[#E4E4E7] hover:bg-[#1B1B1B] hover:text-[#D8C84A] text-sm font-semibold transition-colors flex items-center gap-2.5 active:bg-[#1B1B1B]"
+                  className="px-3 py-2.5 min-h-[42px] rounded-xl text-[#E4E4E7] hover:bg-[#1B1B1B] hover:text-[#D7B050] text-sm font-semibold transition-colors flex items-center gap-2.5 active:bg-[#1B1B1B]"
                 >
-                  <Icon className="w-4 h-4 text-[#D8C84A]" />
+                  <Icon className="w-4 h-4 text-[#D7B050]" />
                   <span>{link.label}</span>
                 </a>
               );
@@ -507,10 +507,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                     setMobileMenuOpen(false);
                     if (onNavigateCategory) onNavigateCategory(cat.slug, e);
                   }}
-                  className="px-3 py-2 min-h-[40px] rounded-xl text-[#E4E4E7] hover:bg-[#1B1B1B] hover:text-[#D8C84A] text-xs font-semibold transition-colors flex items-center justify-between"
+                  className="px-3 py-2 min-h-[40px] rounded-xl text-[#E4E4E7] hover:bg-[#1B1B1B] hover:text-[#D7B050] text-xs font-semibold transition-colors flex items-center justify-between"
                 >
                   <span>{cat.navLabel} Guide</span>
-                  <ChevronRight className="w-3.5 h-3.5 text-[#D8C84A]" />
+                  <ChevronRight className="w-3.5 h-3.5 text-[#D7B050]" />
                 </a>
               ))}
             </div>
@@ -519,14 +519,14 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         <div className="pt-5 mt-4 border-t border-[#242424] space-y-2.5 pb-safe">
           <a
-            href={UGABYTE_WEB_APP_URL}
+            href={GOBASH_WEB_APP_URL}
             target="_blank"
             rel="noopener noreferrer"
             onClick={(e) => {
               setMobileMenuOpen(false);
               onOpenWebApp(e);
             }}
-            className="w-full py-3 min-h-[46px] rounded-full bg-[#D8C84A] text-[#080808] text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 shadow-md active:scale-95 transition-all"
+            className="w-full py-3 min-h-[46px] rounded-full bg-[#D7B050] text-[#080808] text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 shadow-md active:scale-95 transition-all"
           >
             <Globe className="w-4 h-4 stroke-[2.5]" />
             <span>Open Web App</span>
@@ -541,7 +541,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               }}
               className="w-full py-3 min-h-[46px] rounded-full bg-[#1B1B1B] border border-[#242424] text-[#E4E4E7] text-xs font-bold tracking-wide flex items-center justify-center gap-2 active:scale-95 transition-all"
             >
-              <Download className="w-4 h-4 text-[#D8C84A]" />
+              <Download className="w-4 h-4 text-[#D7B050]" />
               <span>Install App</span>
             </button>
           )}

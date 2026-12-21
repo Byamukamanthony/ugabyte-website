@@ -8,14 +8,14 @@ const ROUTES = [
   {
     slug: "deals-uganda",
     navLabel: "Deals",
-    title: "Local Deals & Food Offers in Uganda | UgaByte",
+    title: "Local Deals & Food Offers in Uganda | GoBash",
     description:
-      "Explore verified restaurant deals, café combos, and student-friendly local offers across Kampala, Kololo, Ntinda, and Uganda on UgaByte.",
+      "Explore verified restaurant deals, café combos, and student-friendly local offers across Kampala, Kololo, Ntinda, and Uganda on GoBash.",
     h1: "Local Deals & Dining in Uganda",
     intro:
       "Verified meal drops, café combos, and everyday offers for Kampala locals and university students.",
     paragraphs: [
-      "UgaByte partners with restaurants, cafés, retail shops, and neighborhood spots across Kampala and Uganda to share real-time verified discounts.",
+      "GoBash partners with restaurants, cafés, retail shops, and neighborhood spots across Kampala and Uganda to share real-time verified discounts.",
       "Every deal shows transparent UGX pricing, neighborhood and uni-hub proximity, and instant access in the Web App or installed phone app at zero cost.",
     ],
     bullets: [
@@ -30,7 +30,7 @@ const ROUTES = [
       },
       {
         q: "How can a business post a deal?",
-        a: "Submit a partner request or publish offers directly in the UgaByte Web App.",
+        a: "Submit a partner request or publish offers directly in the GoBash Web App.",
       },
     ],
     appUrl: `${WEB_APP_ORIGIN}/campus-deals`,
@@ -39,9 +39,9 @@ const ROUTES = [
   {
     slug: "marketplace-uganda",
     navLabel: "Marketplace",
-    title: "Direct Marketplace in Uganda (0% Fee) | UgaByte",
+    title: "Direct Marketplace in Uganda (0% Fee) | GoBash",
     description:
-      "Buy and sell phones, laptops, textbooks, and electronics peer-to-peer across Kampala, uni hubs, and Uganda with 0% fees on UgaByte.",
+      "Buy and sell phones, laptops, textbooks, and electronics peer-to-peer across Kampala, uni hubs, and Uganda with 0% fees on GoBash.",
     h1: "Direct Marketplace in Uganda",
     intro:
       "Buy and sell phones, electronics, fashion, and uni essentials directly with people near you at 0% commission.",
@@ -56,7 +56,7 @@ const ROUTES = [
     ],
     faqs: [
       {
-        q: "Does UgaByte take a cut?",
+        q: "Does GoBash take a cut?",
         a: "No. Personal peer-to-peer listings have UGX 0 listing fees and 0% commission.",
       },
       {
@@ -70,15 +70,15 @@ const ROUTES = [
   {
     slug: "events-uganda",
     navLabel: "Events",
-    title: "Live Events, Concerts & Meetups in Uganda | UgaByte",
+    title: "Live Events, Concerts & Meetups in Uganda | GoBash",
     description:
-      "Find concerts, live shows, tech meetups, university festivals, and pop-up markets happening across Kampala and Uganda on UgaByte.",
+      "Find concerts, live shows, tech meetups, university festivals, and pop-up markets happening across Kampala and Uganda on GoBash.",
     h1: "Live Events & Hubs in Uganda",
     intro:
       "Concerts, tech meetups, university festivals, pop-up markets, and sports fixtures in one live feed.",
     paragraphs: [
       "Skip scattered flyers and outdated posts—discover verified event dates, venues, and ticket details across Kampala, uni neighborhoods, and Uganda.",
-      "Event organizers, venues, and community hosts can publish free or ticketed listings directly in the UgaByte Web App.",
+      "Event organizers, venues, and community hosts can publish free or ticketed listings directly in the GoBash Web App.",
     ],
     bullets: [
       "Live concerts, festivals, comedy shows, and rooftop sessions.",
@@ -88,7 +88,7 @@ const ROUTES = [
     faqs: [
       {
         q: "Are community events free to list?",
-        a: "Yes. Hosts and organizers can publish free or ticketed listings directly on UgaByte.",
+        a: "Yes. Hosts and organizers can publish free or ticketed listings directly on GoBash.",
       },
       {
         q: "Who can attend listed events?",
@@ -101,14 +101,14 @@ const ROUTES = [
   {
     slug: "gigs-uganda",
     navLabel: "Gigs",
-    title: "Gigs, Jobs & Freelance Work in Uganda | UgaByte",
+    title: "Gigs, Jobs & Freelance Work in Uganda | GoBash",
     description:
-      "Browse paid freelance gigs, creative contracts, student internships, and local roles across Kampala and Uganda with zero fees on UgaByte.",
+      "Browse paid freelance gigs, creative contracts, student internships, and local roles across Kampala and Uganda with zero fees on GoBash.",
     h1: "Gigs & Opportunities in Uganda",
     intro:
       "Paid local contracts, freelance services, and flexible roles built for professionals and uni students.",
     paragraphs: [
-      "UgaByte connects businesses and clients across Uganda with vetted short-term contracts, creative projects, student internships, and open roles.",
+      "GoBash connects businesses and clients across Uganda with vetted short-term contracts, creative projects, student internships, and open roles.",
       "Freelancers offering software engineering, design, photography, video, or consulting can showcase their services directly in the Web App.",
     ],
     bullets: [
@@ -119,7 +119,7 @@ const ROUTES = [
     faqs: [
       {
         q: "Do applicants pay to apply?",
-        a: "Never. Legitimate roles on UgaByte never charge application fees.",
+        a: "Never. Legitimate roles on GoBash never charge application fees.",
       },
       {
         q: "Can freelancers post their services?",
@@ -160,27 +160,25 @@ for (const route of ROUTES) {
       {
         "@type": "WebSite",
         "@id": `${SITE_ORIGIN}/#website`,
-        name: "UgaByte",
-        alternateName: "Ugabyte",
+        name: "GoBash",
         url: `${SITE_ORIGIN}/`,
       },
       {
         "@type": "Organization",
         "@id": `${SITE_ORIGIN}/#organization`,
-        name: "UgaByte",
-        alternateName: "Ugabyte",
+        name: "GoBash",
         url: `${SITE_ORIGIN}/`,
         logo: {
           "@type": "ImageObject",
-          url: `${SITE_ORIGIN}/favicon.png`,
+          url: `${SITE_ORIGIN}/favicon.png?v=gobash2026`,
           width: 192,
           height: 192,
         },
         sameAs: [
-          "https://x.com/ugabyteinc",
-          "https://instagram.com/ugabyteinc",
-          "https://tiktok.com/@ugabyteinc",
-          "https://facebook.com/ugabyteinc",
+          "https://x.com/gobashinc",
+          "https://instagram.com/gobashinc",
+          "https://tiktok.com/@gobashinc",
+          "https://facebook.com/gobashinc",
         ],
       },
       {
@@ -200,7 +198,7 @@ for (const route of ROUTES) {
           {
             "@type": "ListItem",
             position: 1,
-            name: "UgaByte",
+            name: "GoBash",
             item: `${SITE_ORIGIN}/`,
           },
           {
@@ -229,13 +227,13 @@ for (const route of ROUTES) {
   const otherLinksHtml = ROUTES.filter((r) => r.slug !== route.slug)
     .map(
       (r) =>
-        `<li><a href="/${r.slug}" class="text-[#D8C84A] underline">${escapeHtml(r.h1)}</a></li>`
+        `<li><a href="/${r.slug}" class="text-[#D7B050] underline">${escapeHtml(r.h1)}</a></li>`
     )
     .join("\n            ");
 
   const bodyShell = `
       <header class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between border-b border-[#242424]">
-        <a href="/" class="text-lg font-black text-white">UgaByte</a>
+        <a href="/" class="text-lg font-black text-white">GoBash</a>
         <nav aria-label="Breadcrumb" class="text-xs text-[#A1A1AA]">
           <a href="/" class="hover:underline">Home</a> / <span>${escapeHtml(route.navLabel)}</span>
         </nav>
@@ -251,14 +249,14 @@ for (const route of ROUTES) {
             ${route.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("\n            ")}
           </ul>
           <div class="pt-4 flex flex-wrap gap-3">
-            <a href="${route.appUrl}" class="px-6 py-3 rounded-full bg-[#D8C84A] text-[#080808] text-xs font-black uppercase">${escapeHtml(route.appCta)}</a>
+            <a href="${route.appUrl}" class="px-6 py-3 rounded-full bg-[#D7B050] text-[#080808] text-xs font-black uppercase">${escapeHtml(route.appCta)}</a>
             <a href="${WEB_APP_ORIGIN}/" class="px-6 py-3 rounded-full border border-[#242424] text-white text-xs font-bold">Install App</a>
           </div>
         </article>
-        <nav aria-label="Related UgaByte Uganda Pages" class="pt-6 border-t border-[#242424]">
+        <nav aria-label="Related GoBash Uganda Pages" class="pt-6 border-t border-[#242424]">
           <h2 class="text-lg font-bold text-white mb-2">More Uganda Guides</h2>
           <ul class="space-y-1.5 text-sm">
-            <li><a href="/" class="text-[#D8C84A] underline">UgaByte Home</a></li>
+            <li><a href="/" class="text-[#D7B050] underline">GoBash Home</a></li>
             ${otherLinksHtml}
           </ul>
         </nav>
@@ -295,8 +293,8 @@ for (const route of ROUTES) {
       `<meta name="twitter:description" content="${escapedDesc}" />`
     )
     .replace(
-      /<script type="application\/ld\+json" id="ugabyte-jsonld">[\s\S]*?<\/script>/,
-      `<script type="application/ld+json" id="ugabyte-jsonld">\n${JSON.stringify(jsonLd, null, 2)}\n    </script>`
+      /<script type="application\/ld\+json" id="gobash-jsonld">[\s\S]*?<\/script>/,
+      `<script type="application/ld+json" id="gobash-jsonld">\n${JSON.stringify(jsonLd, null, 2)}\n    </script>`
     )
     .replace(
       /<div id="root">[\s\S]*<\/div>(\s*(?:<script[^>]*><\/script>\s*)*<\/body>)/,

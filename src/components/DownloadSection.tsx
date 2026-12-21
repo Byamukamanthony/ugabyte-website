@@ -1,5 +1,5 @@
 import React from "react";
-import { UGABYTE_WEB_APP_URL } from "../config/ugabyte";
+import { BRAND_CONFIG, GOBASH_WEB_APP_URL } from "../config/brand";
 import { Download, Globe } from "lucide-react";
 
 interface DownloadSectionProps {
@@ -18,26 +18,26 @@ export const DownloadSection: React.FC<DownloadSectionProps> = ({
     >
       <div className="text-center max-w-xl mx-auto space-y-5">
         <div className="space-y-2">
-          <span className="text-[11px] font-bold text-[#D8C84A] uppercase tracking-widest">
+          <span className="text-[11px] font-bold text-[#D7B050] uppercase tracking-widest">
             Web &amp; Mobile
           </span>
           <h2 className="text-2xl sm:text-4xl font-extrabold text-[#FFFFFF] tracking-tight text-balance">
-            Get UgaByte Anywhere
+            Get {BRAND_CONFIG.brandName} Anywhere
           </h2>
         </div>
 
         <p className="text-xs sm:text-sm text-[#A1A1AA] max-w-md mx-auto leading-relaxed">
-          Open immediately in your browser or install the full <span className="text-[#E4E4E7] font-medium">UgaByte App</span> via Google Chrome with no browser bar.
+          Open immediately in your browser or install the full <span className="text-[#E4E4E7] font-medium">{BRAND_CONFIG.brandName} App</span> via Google Chrome with no browser bar.
         </p>
 
         {/* Action Buttons */}
         <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
           <a
-            href={UGABYTE_WEB_APP_URL}
+            href={GOBASH_WEB_APP_URL}
             target="_blank"
             rel="noopener noreferrer"
             onClick={onOpenWebApp}
-            className="w-full sm:w-auto px-7 py-3.5 min-h-[46px] rounded-full bg-[#D8C84A] text-[#080808] text-sm font-bold tracking-tight glow-gold hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D8C84A] order-1"
+            className="w-full sm:w-auto px-7 py-3.5 min-h-[46px] rounded-full bg-[#D7B050] text-[#080808] text-sm font-bold tracking-tight glow-gold hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D7B050] order-1"
           >
             <Globe className="w-4 h-4 stroke-[2.25]" />
             <span>Launch Web App</span>
@@ -46,9 +46,9 @@ export const DownloadSection: React.FC<DownloadSectionProps> = ({
           <button
             type="button"
             onClick={onInstallApp}
-            className="w-full sm:w-auto px-7 py-3.5 min-h-[46px] rounded-full bg-transparent border border-[#242424] hover:border-[#363636] text-[#FFFFFF] text-sm font-semibold tracking-tight hover:bg-[#1B1B1B] active:scale-[0.98] transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D8C84A] order-2"
+            className="w-full sm:w-auto px-7 py-3.5 min-h-[46px] rounded-full bg-transparent border border-[#242424] hover:border-[#363636] text-[#FFFFFF] text-sm font-semibold tracking-tight hover:bg-[#1B1B1B] active:scale-[0.98] transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D7B050] order-2"
           >
-            <Download className="w-4 h-4 text-[#D8C84A]" />
+            <Download className="w-4 h-4 text-[#D7B050]" />
             <span>Install App</span>
           </button>
         </div>

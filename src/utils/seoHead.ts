@@ -1,3 +1,4 @@
+import { BRAND_CONFIG, GOBASH_HANDLE, GOBASH_PLATFORMS, GOBASH_WEB_APP_URL } from "../config/brand";
 import { HOMEPAGE_SEO, SITE_ORIGIN } from "../data/seoPages";
 
 export interface SeoFaqItem {
@@ -38,7 +39,9 @@ function setCanonicalLink(href: string) {
 
 function setStructuredJsonLd(options: SeoHeadOptions) {
   if (typeof document === "undefined") return;
-  const el = document.getElementById("ugabyte-jsonld");
+  const el =
+    document.getElementById("gobash-jsonld") ||
+    document.getElementById("ugabyte-jsonld");
   if (!el) return;
 
   const isHome = options.canonicalUrl === `${SITE_ORIGIN}/`;
@@ -46,8 +49,7 @@ function setStructuredJsonLd(options: SeoHeadOptions) {
     {
       "@type": "WebSite",
       "@id": `${SITE_ORIGIN}/#website`,
-      name: "UgaByte Inc.",
-      alternateName: "UgaByte",
+      name: BRAND_CONFIG.brandName,
       url: `${SITE_ORIGIN}/`,
       inLanguage: "en-UG",
       publisher: { "@id": `${SITE_ORIGIN}/#organization` },
@@ -56,23 +58,17 @@ function setStructuredJsonLd(options: SeoHeadOptions) {
     {
       "@type": "Organization",
       "@id": `${SITE_ORIGIN}/#organization`,
-      name: "UgaByte Inc.",
-      alternateName: "UgaByte",
+      name: BRAND_CONFIG.brandName,
       url: `${SITE_ORIGIN}/`,
       logo: {
         "@type": "ImageObject",
-        url: `${SITE_ORIGIN}/favicon.png`,
+        url: `${SITE_ORIGIN}/favicon.png?v=gobash2026`,
         width: 192,
         height: 192,
       },
-      image: `${SITE_ORIGIN}/android-chrome-512x512.png`,
+      image: `${SITE_ORIGIN}/android-chrome-512x512.png?v=gobash2026`,
       areaServed: { "@type": "Country", name: "Uganda" },
-      sameAs: [
-        "https://x.com/ugabyteinc",
-        "https://instagram.com/ugabyteinc",
-        "https://tiktok.com/@ugabyteinc",
-        "https://facebook.com/ugabyteinc",
-      ],
+      sameAs: GOBASH_PLATFORMS.map((p) => p.url),
     },
   ];
 
@@ -91,7 +87,7 @@ function setStructuredJsonLd(options: SeoHeadOptions) {
       "@type": "BreadcrumbList",
       "@id": `${options.canonicalUrl}#breadcrumb`,
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "UgaByte Inc.", item: `${SITE_ORIGIN}/` },
+        { "@type": "ListItem", position: 1, name: BRAND_CONFIG.brandName, item: `${SITE_ORIGIN}/` },
         {
           "@type": "ListItem",
           position: 2,
@@ -104,11 +100,11 @@ function setStructuredJsonLd(options: SeoHeadOptions) {
     graph.push({
       "@type": "SoftwareApplication",
       "@id": `${SITE_ORIGIN}/#software`,
-      name: "UgaByte",
+      name: BRAND_CONFIG.brandName,
       applicationCategory: "LifestyleApplication",
       operatingSystem: "Web, Android, iOS",
-      url: "https://ugabyte.vercel.app/",
-      installUrl: "https://ugabyte.vercel.app/",
+      url: GOBASH_WEB_APP_URL,
+      installUrl: GOBASH_WEB_APP_URL,
       softwareVersion: "1.0.0",
       publisher: { "@id": `${SITE_ORIGIN}/#organization` },
       description: HOMEPAGE_SEO.metaDescription,
@@ -158,13 +154,15 @@ export function updateDocumentSeo({
 
   setMetaTag("property", "og:type", "website");
   setMetaTag("property", "og:locale", "en_UG");
-  setMetaTag("property", "og:site_name", "UgaByte Inc.");
+  setMetaTag("property", "og:site_name", BRAND_CONFIG.brandName);
   setMetaTag("property", "og:title", title);
   setMetaTag("property", "og:description", description);
   setMetaTag("property", "og:url", canonicalUrl);
   setMetaTag("property", "og:image", HOMEPAGE_SEO.ogImage);
 
   setMetaTag("name", "twitter:card", "summary_large_image");
+  setMetaTag("name", "twitter:site", GOBASH_HANDLE);
+  setMetaTag("name", "twitter:creator", GOBASH_HANDLE);
   setMetaTag("name", "twitter:title", title);
   setMetaTag("name", "twitter:description", description);
   setMetaTag("name", "twitter:image", HOMEPAGE_SEO.ogImage);

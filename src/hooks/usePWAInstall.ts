@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
-import { UGABYTE_WEB_APP_URL } from "../config/ugabyte";
+import { GOBASH_WEB_APP_URL } from "../config/brand";
 
 export type AutomatedInstallOutcome =
   | "chrome_intent"
@@ -84,7 +84,7 @@ export function usePWAInstall() {
     return detectInstallOutcome();
   }, []);
 
-  const chromeIntentUrl = buildAndroidChromeIntentUrl(UGABYTE_WEB_APP_URL);
+  const chromeIntentUrl = buildAndroidChromeIntentUrl(GOBASH_WEB_APP_URL);
 
   return {
     isInstallable: true,

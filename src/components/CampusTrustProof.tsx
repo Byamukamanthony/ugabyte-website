@@ -31,7 +31,7 @@ export const CampusTrustProof: React.FC = () => {
       id="trust"
     >
       <div className="text-center max-w-xl mx-auto mb-12 sm:mb-16 space-y-2">
-        <span className="text-[11px] font-bold text-[#D8C84A] uppercase tracking-widest">
+        <span className="text-[11px] font-bold text-[#D7B050] uppercase tracking-widest">
           Trust &amp; Safety
         </span>
         <h2 className="text-2xl xs:text-3xl sm:text-4xl font-extrabold text-[#FFFFFF] tracking-tight text-balance">
@@ -51,7 +51,7 @@ export const CampusTrustProof: React.FC = () => {
               key={item.title}
               className="pt-5 border-t border-[#242424] flex flex-col gap-2.5"
             >
-              <Icon className="w-5 h-5 text-[#D8C84A]" />
+              <Icon className="w-5 h-5 text-[#D7B050]" />
               <h3 className="text-sm sm:text-base font-bold text-[#FFFFFF] tracking-tight">
                 {item.title}
               </h3>

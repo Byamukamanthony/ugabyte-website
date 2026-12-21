@@ -1,4 +1,4 @@
-import { UGABYTE_APP_LINKS } from "../config/ugabyte";
+import { BRAND_CONFIG, GOBASH_APP_LINKS } from "../config/brand";
 
 export const SITE_ORIGIN = "https://ugabyte-website.vercel.app";
 
@@ -50,11 +50,10 @@ export interface CategorySeoPageConfig {
 }
 
 export const HOMEPAGE_SEO = {
-  title: "UgaByte Inc. | Official Website",
-  metaDescription:
-    "UgaByte Inc. builds digital products and platforms that connect people with opportunities, services, deals, and commerce.",
+  title: `${BRAND_CONFIG.brandName} — ${BRAND_CONFIG.tagline}`,
+  metaDescription: BRAND_CONFIG.description,
   canonicalUrl: `${SITE_ORIGIN}/`,
-  ogImage: `${SITE_ORIGIN}/og-image.png`,
+  ogImage: `${SITE_ORIGIN}/og-image.png?v=gobash2026`,
 } as const;
 
 export const CATEGORY_SEO_PAGES: Record<CategoryRouteSlug, CategorySeoPageConfig> = {
@@ -65,18 +64,18 @@ export const CATEGORY_SEO_PAGES: Record<CategoryRouteSlug, CategorySeoPageConfig
     navLabel: "Deals",
     shortBadge: "Deals & Dining",
     feedCategory: "deals",
-    title: "Local Deals & Food Offers in Uganda | UgaByte Inc.",
+    title: "Local Deals & Food Offers in Uganda | GoBash",
     metaDescription:
-      "Explore verified restaurant deals, café combos, and student-friendly local offers across Kampala, Kololo, Ntinda, and Uganda on UgaByte.",
+      "Explore verified restaurant deals, café combos, and student-friendly local offers across Kampala, Kololo, Ntinda, and Uganda on GoBash.",
     h1: "Local Deals & Dining in Uganda",
     subtitle:
       "Verified meal drops, café combos, and everyday offers for Kampala locals and university students.",
     overviewTitle: "How Local Deals Work",
     overviewParagraphs: [
-      "UgaByte partners with restaurants, cafés, retail shops, and neighborhood spots across Kampala and Uganda to share real-time verified discounts.",
+      "GoBash partners with restaurants, cafés, retail shops, and neighborhood spots across Kampala and Uganda to share real-time verified discounts.",
       "Every deal shows transparent UGX pricing, neighborhood and uni-hub proximity, and instant access in the Web App or installed phone app at zero cost.",
     ],
-    appLink: UGABYTE_APP_LINKS.deals,
+    appLink: GOBASH_APP_LINKS.deals,
     appCtaLabel: "Open Deals",
     highlights: [
       {
@@ -127,7 +126,7 @@ export const CATEGORY_SEO_PAGES: Record<CategoryRouteSlug, CategorySeoPageConfig
       },
       {
         q: "How can a business post a deal?",
-        a: "Submit a partner request or publish offers directly in the UgaByte Web App.",
+        a: "Submit a partner request or publish offers directly in the GoBash Web App.",
       },
     ],
   },
@@ -139,9 +138,9 @@ export const CATEGORY_SEO_PAGES: Record<CategoryRouteSlug, CategorySeoPageConfig
     navLabel: "Marketplace",
     shortBadge: "0% Fee",
     feedCategory: "products",
-    title: "Direct Marketplace in Uganda (0% Fee) | UgaByte",
+    title: "Direct Marketplace in Uganda (0% Fee) | GoBash",
     metaDescription:
-      "Buy and sell phones, laptops, textbooks, and electronics peer-to-peer across Kampala, uni hubs, and Uganda with 0% fees on UgaByte.",
+      "Buy and sell phones, laptops, textbooks, and electronics peer-to-peer across Kampala, uni hubs, and Uganda with 0% fees on GoBash.",
     h1: "Direct Marketplace in Uganda",
     subtitle:
       "Buy and sell phones, electronics, fashion, and uni essentials directly with people near you at 0% commission.",
@@ -150,7 +149,7 @@ export const CATEGORY_SEO_PAGES: Record<CategoryRouteSlug, CategorySeoPageConfig
       "Connect directly with neighbors and university students nearby so tech gear, fashion, textbooks, and household items stay affordable and easy to inspect in person.",
       "Personal listings carry UGX 0 fees. Meet in busy public malls or city and uni hubs during daylight to inspect items before paying.",
     ],
-    appLink: UGABYTE_APP_LINKS.marketplace,
+    appLink: GOBASH_APP_LINKS.marketplace,
     appCtaLabel: "Open Marketplace",
     highlights: [
       {
@@ -192,11 +191,11 @@ export const CATEGORY_SEO_PAGES: Record<CategoryRouteSlug, CategorySeoPageConfig
     ],
     contributorTitle: "Selling Gadgets or Gear?",
     contributorDescription:
-      "Turn unused electronics, fashion, or gear into cash in minutes on UgaByte.",
+      "Turn unused electronics, fashion, or gear into cash in minutes on GoBash.",
     contributorCtaLabel: "List an Item",
     faqs: [
       {
-        q: "Does UgaByte take a cut?",
+        q: "Does GoBash take a cut?",
         a: "No. Personal peer-to-peer listings have UGX 0 listing fees and 0% commission.",
       },
       {
@@ -213,18 +212,18 @@ export const CATEGORY_SEO_PAGES: Record<CategoryRouteSlug, CategorySeoPageConfig
     navLabel: "Events",
     shortBadge: "Events Calendar",
     feedCategory: "events",
-    title: "Live Events, Concerts & Meetups in Uganda | UgaByte",
+    title: "Live Events, Concerts & Meetups in Uganda | GoBash",
     metaDescription:
-      "Find concerts, live shows, tech meetups, university festivals, and pop-up markets happening across Kampala and Uganda on UgaByte.",
+      "Find concerts, live shows, tech meetups, university festivals, and pop-up markets happening across Kampala and Uganda on GoBash.",
     h1: "Live Events & Hubs in Uganda",
     subtitle:
       "Concerts, tech meetups, university festivals, pop-up markets, and sports fixtures in one live feed.",
     overviewTitle: "One Live Events Calendar",
     overviewParagraphs: [
       "Skip scattered flyers and outdated posts—discover verified event dates, venues, and ticket details across Kampala, uni neighborhoods, and Uganda.",
-      "Event organizers, venues, and community hosts can publish free or ticketed listings directly in the UgaByte Web App.",
+      "Event organizers, venues, and community hosts can publish free or ticketed listings directly in the GoBash Web App.",
     ],
-    appLink: UGABYTE_APP_LINKS.events,
+    appLink: GOBASH_APP_LINKS.events,
     appCtaLabel: "Open Events",
     highlights: [
       {
@@ -271,7 +270,7 @@ export const CATEGORY_SEO_PAGES: Record<CategoryRouteSlug, CategorySeoPageConfig
     faqs: [
       {
         q: "Are community events free to list?",
-        a: "Yes. Hosts and organizers can publish free or ticketed listings directly on UgaByte.",
+        a: "Yes. Hosts and organizers can publish free or ticketed listings directly on GoBash.",
       },
       {
         q: "Who can attend listed events?",
@@ -287,18 +286,18 @@ export const CATEGORY_SEO_PAGES: Record<CategoryRouteSlug, CategorySeoPageConfig
     navLabel: "Gigs",
     shortBadge: "Opportunities",
     feedCategory: "gigs",
-    title: "Gigs, Jobs & Freelance Work in Uganda | UgaByte",
+    title: "Gigs, Jobs & Freelance Work in Uganda | GoBash",
     metaDescription:
-      "Browse paid freelance gigs, creative contracts, student internships, and local roles across Kampala and Uganda with zero fees on UgaByte.",
+      "Browse paid freelance gigs, creative contracts, student internships, and local roles across Kampala and Uganda with zero fees on GoBash.",
     h1: "Gigs & Opportunities in Uganda",
     subtitle:
       "Paid local contracts, freelance services, and flexible roles built for professionals and uni students.",
     overviewTitle: "Flexible Work & Local Talent",
     overviewParagraphs: [
-      "UgaByte connects businesses and clients across Uganda with vetted short-term contracts, creative projects, student internships, and open roles.",
+      "GoBash connects businesses and clients across Uganda with vetted short-term contracts, creative projects, student internships, and open roles.",
       "Freelancers offering software engineering, design, photography, video, or consulting can showcase their services directly in the Web App.",
     ],
-    appLink: UGABYTE_APP_LINKS.opportunities,
+    appLink: GOBASH_APP_LINKS.opportunities,
     appCtaLabel: "Open Gigs",
     highlights: [
       {
@@ -345,7 +344,7 @@ export const CATEGORY_SEO_PAGES: Record<CategoryRouteSlug, CategorySeoPageConfig
     faqs: [
       {
         q: "Do applicants pay to apply?",
-        a: "Never. Legitimate roles on UgaByte never charge application fees.",
+        a: "Never. Legitimate roles on GoBash never charge application fees.",
       },
       {
         q: "Can freelancers post their services?",

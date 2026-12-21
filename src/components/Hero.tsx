@@ -1,7 +1,7 @@
 import React, { useState, useRef } from "react";
-import { UGABYTE_WEB_APP_URL } from "../config/ugabyte";
+import { BRAND_CONFIG, GOBASH_WEB_APP_URL } from "../config/brand";
 import { HOMEPAGE_SEO } from "../data/seoPages";
-import { shareUgaByteContent } from "../utils/share";
+import { shareGoBashContent } from "../utils/share";
 import heroKampalaImg from "../assets/real/hero-kampala-night.webp";
 import heroKampalaMobileImg from "../assets/real/hero-kampala-night-sm.webp";
 import {
@@ -43,11 +43,11 @@ export const Hero: React.FC<HeroProps> = ({
     }
   };
 
-  const handleShareUgaByte = async () => {
-    const res = await shareUgaByteContent({
+  const handleShareGoBash = async () => {
+    const res = await shareGoBashContent({
       title: HOMEPAGE_SEO.title,
-      text: "Check out UgaByte — verified local deals, zero-fee marketplace, live events & gigs for Kampala, uni hubs, and Uganda",
-      url: UGABYTE_WEB_APP_URL,
+      text: `${BRAND_CONFIG.brandName} — ${BRAND_CONFIG.tagline} ${BRAND_CONFIG.description}`,
+      url: GOBASH_WEB_APP_URL,
     });
     if (res === "copied" || res === "shared") {
       setSharedCopied(true);
@@ -118,31 +118,43 @@ export const Hero: React.FC<HeroProps> = ({
 
       {/* Main Hero Container */}
       <div className="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center justify-center w-full">
-        {/* Display Headline (Original Plus Jakarta Sans retained cleanly) */}
+        {/* Official Standalone GoBash Symbol */}
+        <img
+          src={BRAND_CONFIG.symbol}
+          alt=""
+          aria-hidden="true"
+          width={140}
+          height={80}
+          loading="eager"
+          decoding="async"
+          className="h-12 sm:h-16 w-auto mb-3 sm:mb-4 object-contain drop-shadow-[0_6px_22px_rgba(215,176,80,0.45)] select-none"
+        />
+
+        {/* Display Headline */}
         <h1 className="text-[32px] xs:text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-[#FFFFFF] photo-band-title max-w-3xl mb-4 sm:mb-5 leading-[1.1] sm:leading-[1.06] text-balance">
-          <span className="block text-2xl xs:text-3xl sm:text-4xl font-extrabold tracking-tight hero-gradient-text text-transparent bg-clip-text bg-gradient-to-r from-white via-[#F1F0AE] to-[#D8C84A] mb-1.5 sm:mb-2 select-none pb-1 sm:pb-2">
-            UgaByte
+          <span className="block text-2xl xs:text-3xl sm:text-4xl font-extrabold tracking-tight hero-gradient-text text-transparent bg-clip-text bg-gradient-to-r from-white via-[#FAE389] to-[#D7B050] mb-1.5 sm:mb-2 select-none pb-1 sm:pb-2">
+            {BRAND_CONFIG.brandName}
           </span>
-          Deals, Market &amp; Events.{" "}
+          Your World.{" "}
           <br className="hidden sm:inline" />
-          <span className="hero-gradient-text text-transparent bg-clip-text bg-gradient-to-r from-white via-[#F1F0AE] to-[#D8C84A]">
-            Across Uganda.
+          <span className="hero-gradient-text text-transparent bg-clip-text bg-gradient-to-r from-white via-[#FAE389] to-[#D7B050]">
+            One Place.
           </span>
         </h1>
 
         {/* Subtitle */}
         <p className="text-sm sm:text-base text-[#E4E4E7] photo-band-muted max-w-lg mx-auto mb-7 sm:mb-9 leading-relaxed px-2">
-          Verified local deals, great food, zero-fee peer trading, live events, and gigs built for everyone and university hubs across Uganda.
+          {BRAND_CONFIG.description}
         </p>
 
         {/* Primary & Secondary Action CTAs */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full max-w-md sm:max-w-none justify-center mb-5 px-2 sm:px-0">
           <a
-            href={UGABYTE_WEB_APP_URL}
+            href={GOBASH_WEB_APP_URL}
             target="_blank"
             rel="noopener noreferrer"
             onClick={onOpenWebApp}
-            className="w-full sm:w-auto px-7 py-3.5 min-h-[46px] rounded-full bg-[#D8C84A] text-[#080808] text-sm font-bold tracking-tight glow-gold hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#D8C84A]"
+            className="w-full sm:w-auto px-7 py-3.5 min-h-[46px] rounded-full bg-[#D7B050] text-[#080808] text-sm font-bold tracking-tight glow-gold hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#D7B050]"
           >
             <Globe className="w-4 h-4 stroke-[2.25]" />
             <span>Open Web App</span>
@@ -151,10 +163,10 @@ export const Hero: React.FC<HeroProps> = ({
           <button
             type="button"
             onClick={onInstallApp}
-            title="Open UgaByte in Google Chrome and install as a standalone app"
-            className="photo-band-btn-secondary w-full sm:w-auto px-7 py-3.5 min-h-[46px] rounded-full bg-black/50 backdrop-blur-sm hover:bg-white/15 border border-white/40 hover:border-white text-[#FFFFFF] text-sm font-semibold tracking-tight active:scale-[0.98] transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D8C84A]"
+            title={`Open ${BRAND_CONFIG.brandName} in Google Chrome and install as a standalone app`}
+            className="photo-band-btn-secondary w-full sm:w-auto px-7 py-3.5 min-h-[46px] rounded-full bg-black/50 backdrop-blur-sm hover:bg-white/15 border border-white/40 hover:border-white text-[#FFFFFF] text-sm font-semibold tracking-tight active:scale-[0.98] transition-all flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D7B050]"
           >
-            <Download className="w-4 h-4 text-[#D8C84A] photo-band-accent" />
+            <Download className="w-4 h-4 text-[#D7B050] photo-band-accent" />
             <span>Install App</span>
           </button>
         </div>
@@ -163,19 +175,19 @@ export const Hero: React.FC<HeroProps> = ({
         <div className="mb-10 sm:mb-12">
           <button
             type="button"
-            onClick={handleShareUgaByte}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs text-[#E4E4E7] photo-band-muted hover:text-[#D8C84A] font-medium transition-colors active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D8C84A] rounded"
-            title="Share UgaByte"
+            onClick={handleShareGoBash}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs text-[#E4E4E7] photo-band-muted hover:text-[#D7B050] font-medium transition-colors active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D7B050] rounded"
+            title={`Share ${BRAND_CONFIG.brandName}`}
           >
             {sharedCopied ? (
               <>
-                <Check className="w-3.5 h-3.5 text-[#D8C84A] photo-band-accent" />
-                <span className="text-[#D8C84A] photo-band-accent">Link copied</span>
+                <Check className="w-3.5 h-3.5 text-[#D7B050] photo-band-accent" />
+                <span className="text-[#D7B050] photo-band-accent">Link copied</span>
               </>
             ) : (
               <>
                 <Share2 className="w-3.5 h-3.5" />
-                <span>Share UgaByte</span>
+                <span>Share {BRAND_CONFIG.brandName}</span>
               </>
             )}
           </button>
@@ -184,7 +196,7 @@ export const Hero: React.FC<HeroProps> = ({
         {/* Clean Architectural Metric Row */}
         <div className="w-full max-w-2xl pt-6 sm:pt-8 border-t border-white/25 photo-band-border grid grid-cols-3 gap-2 sm:gap-6 text-center">
           <div className="flex flex-col items-center">
-            <span className="text-xl sm:text-3xl font-extrabold text-[#D8C84A] photo-band-accent tracking-tight tabular-nums">
+            <span className="text-xl sm:text-3xl font-extrabold text-[#D7B050] photo-band-accent tracking-tight tabular-nums">
               98%
             </span>
             <span className="text-[11px] sm:text-xs font-medium text-[#E4E4E7] photo-band-muted mt-1">
@@ -202,7 +214,7 @@ export const Hero: React.FC<HeroProps> = ({
           </div>
 
           <div className="flex flex-col items-center">
-            <span className="text-xl sm:text-3xl font-extrabold text-[#D8C84A] photo-band-accent tracking-tight tabular-nums">
+            <span className="text-xl sm:text-3xl font-extrabold text-[#D7B050] photo-band-accent tracking-tight tabular-nums">
               UGX 0
             </span>
             <span className="text-[11px] sm:text-xs font-medium text-[#E4E4E7] photo-band-muted mt-1">

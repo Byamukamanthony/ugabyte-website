@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { UgaByteLogo } from "./UgaByteLogo";
+import { GoBashLogo } from "./UgaByteLogo";
 import {
   Bell,
   Search,
@@ -125,9 +125,9 @@ export const UgaBytePhoneVideo: React.FC<UgaBytePhoneVideoProps> = ({
           {/* Top App Header Bar */}
           <div className="relative z-10 flex items-center justify-between pt-0.5 pb-1.5">
             <div className="flex items-center gap-1.5">
-              <UgaByteLogo showWordmark={false} className="h-4" />
+              <GoBashLogo showWordmark={false} className="h-4" />
               <span className="phone-oled-white font-extrabold text-xs tracking-tight">
-                UgaByte
+                GoBash
               </span>
             </div>
             <Bell className="w-3.5 h-3.5 phone-oled-lime" />
@@ -175,7 +175,7 @@ export const UgaBytePhoneVideo: React.FC<UgaBytePhoneVideoProps> = ({
                       className="px-2 py-0.5 rounded"
                       style={
                         calendarView === "week"
-                          ? { backgroundColor: "#D8C84A", color: "#090A0E" }
+                          ? { backgroundColor: "#D7B050", color: "#090A0E" }
                           : { color: "#8E98A8" }
                       }
                     >
@@ -187,7 +187,7 @@ export const UgaBytePhoneVideo: React.FC<UgaBytePhoneVideoProps> = ({
                       className="px-2 py-0.5 rounded"
                       style={
                         calendarView === "month"
-                          ? { backgroundColor: "#D8C84A", color: "#090A0E" }
+                          ? { backgroundColor: "#D7B050", color: "#090A0E" }
                           : { color: "#8E98A8" }
                       }
                     >
@@ -221,9 +221,9 @@ export const UgaBytePhoneVideo: React.FC<UgaBytePhoneVideoProps> = ({
                           style={
                             active
                               ? {
-                                  backgroundColor: "#D8C84A",
+                                  backgroundColor: "#D7B050",
                                   color: "#090A0E",
-                                  boxShadow: "0 0 14px rgba(216, 200, 74, 0.55)",
+                                  boxShadow: "0 0 14px rgba(215, 176, 80, 0.55)",
                                 }
                               : undefined
                           }
@@ -254,7 +254,7 @@ export const UgaBytePhoneVideo: React.FC<UgaBytePhoneVideoProps> = ({
                   type="button"
                   onClick={onActionClick}
                   className="w-full py-1.5 rounded-lg text-[8px] font-black uppercase tracking-wider flex items-center justify-center gap-1 hover:brightness-105 transition-all"
-                  style={{ backgroundColor: "#D8C84A", color: "#090A0E" }}
+                  style={{ backgroundColor: "#D7B050", color: "#090A0E" }}
                 >
                   <Megaphone className="w-2.5 h-2.5" />
                   <span>ADVERTISE YOUR EVENT</span>
@@ -286,7 +286,7 @@ export const UgaBytePhoneVideo: React.FC<UgaBytePhoneVideoProps> = ({
                 style={{
                   background:
                     "linear-gradient(135deg, rgba(48, 43, 14, 0.9) 0%, rgba(20, 18, 10, 0.95) 100%)",
-                  border: "1px solid rgba(216, 200, 74, 0.25)",
+                  border: "1px solid rgba(215, 176, 80, 0.25)",
                 }}
               >
                 <div className="text-sm sm:text-base font-black phone-oled-white leading-none uppercase tracking-tight">
@@ -298,7 +298,7 @@ export const UgaBytePhoneVideo: React.FC<UgaBytePhoneVideoProps> = ({
                   type="button"
                   onClick={onActionClick}
                   className="inline-flex px-3 py-1.5 rounded-md text-[8px] font-black uppercase tracking-wider hover:brightness-105 transition-all"
-                  style={{ backgroundColor: "#D8C84A", color: "#090A0E" }}
+                  style={{ backgroundColor: "#D7B050", color: "#090A0E" }}
                 >
                   SELL YOUR ITEM
                 </button>
@@ -323,8 +323,8 @@ export const UgaBytePhoneVideo: React.FC<UgaBytePhoneVideoProps> = ({
                     style={
                       selectedCategory === "all"
                         ? {
-                            backgroundColor: "rgba(216, 200, 74, 0.14)",
-                            border: "1px solid rgba(216, 200, 74, 0.55)",
+                            backgroundColor: "rgba(215, 176, 80, 0.14)",
+                            border: "1px solid rgba(215, 176, 80, 0.55)",
                           }
                         : {
                             backgroundColor: "#12151C",
@@ -342,8 +342,8 @@ export const UgaBytePhoneVideo: React.FC<UgaBytePhoneVideoProps> = ({
                     style={
                       selectedCategory === "tech"
                         ? {
-                            backgroundColor: "rgba(216, 200, 74, 0.14)",
-                            border: "1px solid rgba(216, 200, 74, 0.55)",
+                            backgroundColor: "rgba(215, 176, 80, 0.14)",
+                            border: "1px solid rgba(215, 176, 80, 0.55)",
                           }
                         : {
                             backgroundColor: "#12151C",
@@ -361,8 +361,8 @@ export const UgaBytePhoneVideo: React.FC<UgaBytePhoneVideoProps> = ({
                     style={
                       selectedCategory === "fashion"
                         ? {
-                            backgroundColor: "rgba(216, 200, 74, 0.14)",
-                            border: "1px solid rgba(216, 200, 74, 0.55)",
+                            backgroundColor: "rgba(215, 176, 80, 0.14)",
+                            border: "1px solid rgba(215, 176, 80, 0.55)",
                           }
                         : {
                             backgroundColor: "#12151C",
@@ -390,7 +390,7 @@ export const UgaBytePhoneVideo: React.FC<UgaBytePhoneVideoProps> = ({
                   <span
                     className="block italic"
                     style={{
-                      WebkitTextStroke: "1.1px #D8C84A",
+                      WebkitTextStroke: "1.1px #D7B050",
                       color: "transparent",
                     }}
                   >
@@ -400,7 +400,7 @@ export const UgaBytePhoneVideo: React.FC<UgaBytePhoneVideoProps> = ({
 
                 <div
                   className="w-8 h-1 rounded-full"
-                  style={{ backgroundColor: "#D8C84A" }}
+                  style={{ backgroundColor: "#D7B050" }}
                 />
 
                 <p className="text-[9px] phone-oled-muted leading-snug max-w-[160px]">
@@ -420,7 +420,7 @@ export const UgaBytePhoneVideo: React.FC<UgaBytePhoneVideoProps> = ({
                   <span className="flex items-center gap-1 phone-oled-lime">
                     <span
                       className="w-1.5 h-1.5 rounded-full"
-                      style={{ backgroundColor: "#D8C84A" }}
+                      style={{ backgroundColor: "#D7B050" }}
                     />
                     LIVE CALENDAR SYNC
                   </span>
@@ -452,7 +452,7 @@ export const UgaBytePhoneVideo: React.FC<UgaBytePhoneVideoProps> = ({
                         }`}
                         style={
                           active
-                            ? { backgroundColor: "#D8C84A", color: "#090A0E" }
+                            ? { backgroundColor: "#D7B050", color: "#090A0E" }
                             : undefined
                         }
                       >
@@ -473,7 +473,7 @@ export const UgaBytePhoneVideo: React.FC<UgaBytePhoneVideoProps> = ({
           <button
             type="button"
             onClick={() => setIsPlaying((p) => !p)}
-            className="flex items-center gap-1.5 text-[#D8C84A] hover:opacity-80 focus:outline-none"
+            className="flex items-center gap-1.5 text-[#D7B050] hover:opacity-80 focus:outline-none"
             aria-label={isPlaying ? "Pause video" : "Play video"}
           >
             {isPlaying ? (

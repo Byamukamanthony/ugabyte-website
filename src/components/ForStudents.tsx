@@ -52,7 +52,7 @@ export const ForStudents: React.FC<ForStudentsProps> = ({ onSelectAction }) => {
   return (
     <section className="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-[#232936]" id="students">
       <div className="text-center max-w-2xl mx-auto mb-16">
-        <span className="text-[11px] font-black text-[#D8C84A] uppercase tracking-wider">
+        <span className="text-[11px] font-black text-[#D7B050] uppercase tracking-wider">
           Built Around Student Life
         </span>
         <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#FFFFFF] mt-1 tracking-tight">
@@ -69,13 +69,13 @@ export const ForStudents: React.FC<ForStudentsProps> = ({ onSelectAction }) => {
           return (
             <div
               key={step.num}
-              className="p-5 sm:p-6 rounded-xl bg-[#12151C] border border-[#232936] hover:border-[#D8C84A]/50 flex flex-col justify-between transition-all group hover:-translate-y-0.5"
+              className="p-5 sm:p-6 rounded-xl bg-[#12151C] border border-[#232936] hover:border-[#D7B050]/50 flex flex-col justify-between transition-all group hover:-translate-y-0.5"
             >
               <div className="space-y-4">
-                <span className="text-2xl font-black text-[#323B4E] group-hover:text-[#D8C84A] transition-colors tabular-nums">
+                <span className="text-2xl font-black text-[#323B4E] group-hover:text-[#D7B050] transition-colors tabular-nums">
                   {step.num}
                 </span>
-                <div className="w-9 h-9 rounded-lg bg-[#181C26] text-[#D8C84A] flex items-center justify-center border border-[#232936]">
+                <div className="w-9 h-9 rounded-lg bg-[#181C26] text-[#D7B050] flex items-center justify-center border border-[#232936]">
                   <Icon className="w-4 h-4" />
                 </div>
                 <h3 className="text-base font-bold text-[#FFFFFF]">
@@ -88,7 +88,7 @@ export const ForStudents: React.FC<ForStudentsProps> = ({ onSelectAction }) => {
 
               <button
                 onClick={() => onSelectAction && onSelectAction(step.actionKey)}
-                className="text-[11px] font-black text-[#D8C84A] mt-6 flex items-center gap-1 group-hover:gap-2 transition-all uppercase tracking-wider text-left focus:outline-none"
+                className="text-[11px] font-black text-[#D7B050] mt-6 flex items-center gap-1 group-hover:gap-2 transition-all uppercase tracking-wider text-left focus:outline-none"
               >
                 <span>{step.cta}</span>
                 <ArrowRight className="w-3.5 h-3.5" />

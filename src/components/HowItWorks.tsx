@@ -6,7 +6,7 @@ export const HowItWorks: React.FC = () => {
     {
       num: "01.",
       title: "Open or Install in Seconds",
-      desc: "Browse live deals, marketplace items, and events on the Web App or install the full UgaByte app straight to your phone via Google Chrome.",
+      desc: "Browse live deals, marketplace items, and events on the Web App or install the full GoBash app straight to your phone via Google Chrome.",
       meta: "Web App · Android & iOS",
       icon: Globe,
     },
@@ -32,7 +32,7 @@ export const HowItWorks: React.FC = () => {
       id="how-it-works"
     >
       <div className="text-center max-w-xl mx-auto mb-12 sm:mb-16 space-y-2">
-        <span className="text-[11px] font-bold text-[#D8C84A] uppercase tracking-widest">
+        <span className="text-[11px] font-bold text-[#D7B050] uppercase tracking-widest">
           How It Works
         </span>
         <h2 className="text-2xl xs:text-3xl sm:text-4xl font-extrabold text-[#FFFFFF] tracking-tight text-balance">
@@ -50,14 +50,14 @@ export const HowItWorks: React.FC = () => {
           return (
             <div
               key={step.num}
-              className="flex flex-col justify-between pt-5 border-t-2 border-[#242424] hover:border-[#D8C84A]/80 transition-colors"
+              className="flex flex-col justify-between pt-5 border-t-2 border-[#242424] hover:border-[#D7B050]/80 transition-colors"
             >
               <div>
                 <div className="flex items-center justify-between mb-3.5">
-                  <span className="text-2xl sm:text-3xl font-extrabold text-[#D8C84A] tabular-nums tracking-tight">
+                  <span className="text-2xl sm:text-3xl font-extrabold text-[#D7B050] tabular-nums tracking-tight">
                     {step.num}
                   </span>
-                  <Icon className="w-5 h-5 text-[#D8C84A]" />
+                  <Icon className="w-5 h-5 text-[#D7B050]" />
                 </div>
                 <h3 className="text-base sm:text-lg font-bold text-[#FFFFFF] mb-2 tracking-tight">
                   {step.title}

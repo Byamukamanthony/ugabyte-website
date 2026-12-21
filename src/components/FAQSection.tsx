@@ -1,14 +1,14 @@
 import React, { useState } from "react";
 import { ChevronDown } from "lucide-react";
-import { UGABYTE_HANDLE } from "../config/ugabyte";
+import { BRAND_CONFIG, GOBASH_HANDLE } from "../config/brand";
 
 export const FAQSection: React.FC = () => {
   const [openIndices, setOpenIndices] = useState<number[]>([0]);
 
   const faqs = [
     {
-      q: "What is UgaByte?",
-      a: "Uganda's platform for verified local food and lifestyle deals, a zero-fee peer marketplace, live events, and freelance gigs—built for everyday locals and university students alike.",
+      q: `What is ${BRAND_CONFIG.brandName}?`,
+      a: BRAND_CONFIG.description,
     },
     {
       q: "Which areas in Uganda are supported?",
@@ -20,15 +20,15 @@ export const FAQSection: React.FC = () => {
     },
     {
       q: "How do merchants post offers?",
-      a: "Click 'Partner with UgaByte' above to register your business details or publish offers directly inside the Web App.",
+      a: `Click 'Partner with ${BRAND_CONFIG.brandName}' above to register your business details or publish offers directly inside the Web App.`,
     },
     {
-      q: "How do I install the full UgaByte App?",
-      a: "Tap 'Install App' anywhere on this site to open UgaByte directly in Google Chrome, then choose Install (or ⋮ → Add to Home screen → Install, not Create shortcut) so it runs full-screen with no browser bar.",
+      q: `How do I install the full ${BRAND_CONFIG.brandName} App?`,
+      a: `Tap 'Install App' anywhere on this site to open ${BRAND_CONFIG.brandName} directly in Google Chrome, then choose Install (or ⋮ → Add to Home screen → Install, not Create shortcut) so it runs full-screen with no browser bar.`,
     },
     {
-      q: "How do I contact UgaByte?",
-      a: `Message ${UGABYTE_HANDLE} on X, Instagram, TikTok, or Facebook.`,
+      q: `How do I contact ${BRAND_CONFIG.brandName}?`,
+      a: `Message ${GOBASH_HANDLE} on X, Instagram, TikTok, or Facebook.`,
     },
   ];
 
@@ -55,7 +55,7 @@ export const FAQSection: React.FC = () => {
     >
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-12">
         <div className="space-y-2 text-center sm:text-left">
-          <span className="text-[11px] font-bold text-[#D8C84A] uppercase tracking-widest">
+          <span className="text-[11px] font-bold text-[#D7B050] uppercase tracking-widest">
             FAQ
           </span>
           <h2 className="text-2xl xs:text-3xl sm:text-4xl font-extrabold text-[#FFFFFF] tracking-tight text-balance">
@@ -66,7 +66,7 @@ export const FAQSection: React.FC = () => {
         <button
           type="button"
           onClick={toggleAll}
-          className="self-center sm:self-auto text-xs font-semibold text-[#A1A1AA] hover:text-[#D8C84A] transition-colors py-1 hover:underline"
+          className="self-center sm:self-auto text-xs font-semibold text-[#A1A1AA] hover:text-[#D7B050] transition-colors py-1 hover:underline"
         >
           {allExpanded ? "Collapse all" : "Expand all"}
         </button>
@@ -83,14 +83,14 @@ export const FAQSection: React.FC = () => {
                 id={buttonId}
                 type="button"
                 onClick={() => toggle(idx)}
-                className="w-full py-4 sm:py-5 min-h-[52px] text-left flex items-center justify-between text-sm sm:text-base font-semibold text-[#FFFFFF] hover:text-[#D8C84A] transition-colors focus:outline-none focus-visible:text-[#D8C84A]"
+                className="w-full py-4 sm:py-5 min-h-[52px] text-left flex items-center justify-between text-sm sm:text-base font-semibold text-[#FFFFFF] hover:text-[#D7B050] transition-colors focus:outline-none focus-visible:text-[#D7B050]"
                 aria-expanded={isOpen}
                 aria-controls={panelId}
               >
                 <span>{faq.q}</span>
                 <ChevronDown
                   className={`w-4 h-4 sm:w-5 sm:h-5 text-[#A1A1AA] transition-transform duration-200 shrink-0 ml-4 ${
-                    isOpen ? "rotate-180 text-[#D8C84A]" : ""
+                    isOpen ? "rotate-180 text-[#D7B050]" : ""
                   }`}
                 />
               </button>

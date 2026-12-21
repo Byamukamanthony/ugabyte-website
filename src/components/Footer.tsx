@@ -1,12 +1,13 @@
 import React from "react";
 import {
-  UGABYTE_HANDLE,
-  UGABYTE_PLATFORMS,
-  UGABYTE_WEB_APP_URL,
-  UGABYTE_APP_LINKS,
-} from "../config/ugabyte";
+  BRAND_CONFIG,
+  GOBASH_HANDLE,
+  GOBASH_PLATFORMS,
+  GOBASH_WEB_APP_URL,
+  GOBASH_APP_LINKS,
+} from "../config/brand";
 import { CATEGORY_PAGE_LIST, CategoryRouteSlug } from "../data/seoPages";
-import { UgaByteLogo } from "./UgaByteLogo";
+import { GoBashLogo } from "./UgaByteLogo";
 import { ExternalLink, ArrowUp } from "lucide-react";
 
 interface FooterProps {
@@ -80,10 +81,10 @@ export const Footer: React.FC<FooterProps> = ({
               onClick={onNavigateHome}
               className="inline-block hover:brightness-110 transition-all"
             >
-              <UgaByteLogo className="h-7 sm:h-8" />
+              <GoBashLogo className="h-7 sm:h-8" />
             </a>
             <p className="text-xs sm:text-sm text-[#A1A1AA] max-w-xs leading-relaxed">
-              Verified local deals, zero-fee peer trading, live events, and gigs for everyone and university students across Uganda.
+              {BRAND_CONFIG.description}
             </p>
           </div>
 
@@ -98,7 +99,7 @@ export const Footer: React.FC<FooterProps> = ({
                   <a
                     href={cat.path}
                     onClick={(e) => onNavigateCategory?.(cat.slug, e)}
-                    className="hover:text-[#D8C84A] transition-colors block py-0.5 truncate focus:outline-none focus-visible:text-[#D8C84A]"
+                    className="hover:text-[#D7B050] transition-colors block py-0.5 truncate focus:outline-none focus-visible:text-[#D7B050]"
                   >
                     {cat.navLabel} Guide
                   </a>
@@ -115,10 +116,10 @@ export const Footer: React.FC<FooterProps> = ({
             <ul className="space-y-1.5 text-xs text-[#A1A1AA]">
               <li>
                 <a
-                  href={UGABYTE_APP_LINKS.deals}
+                  href={GOBASH_APP_LINKS.deals}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#D8C84A] transition-colors inline-flex items-center gap-1 py-0.5 max-w-full focus:outline-none group"
+                  className="hover:text-[#D7B050] transition-colors inline-flex items-center gap-1 py-0.5 max-w-full focus:outline-none group"
                 >
                   <span className="truncate">Deals</span>
                   <ExternalLink className="hidden sm:block w-3 h-3 opacity-0 group-hover:opacity-75 transition-opacity shrink-0" />
@@ -126,10 +127,10 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <a
-                  href={UGABYTE_APP_LINKS.marketplace}
+                  href={GOBASH_APP_LINKS.marketplace}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#D8C84A] transition-colors inline-flex items-center gap-1 py-0.5 max-w-full focus:outline-none group"
+                  className="hover:text-[#D7B050] transition-colors inline-flex items-center gap-1 py-0.5 max-w-full focus:outline-none group"
                 >
                   <span className="truncate">Market</span>
                   <ExternalLink className="hidden sm:block w-3 h-3 opacity-0 group-hover:opacity-75 transition-opacity shrink-0" />
@@ -137,10 +138,10 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <a
-                  href={UGABYTE_APP_LINKS.events}
+                  href={GOBASH_APP_LINKS.events}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#D8C84A] transition-colors inline-flex items-center gap-1 py-0.5 max-w-full focus:outline-none group"
+                  className="hover:text-[#D7B050] transition-colors inline-flex items-center gap-1 py-0.5 max-w-full focus:outline-none group"
                 >
                   <span className="truncate">Events</span>
                   <ExternalLink className="hidden sm:block w-3 h-3 opacity-0 group-hover:opacity-75 transition-opacity shrink-0" />
@@ -148,10 +149,10 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <a
-                  href={UGABYTE_APP_LINKS.opportunities}
+                  href={GOBASH_APP_LINKS.opportunities}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#D8C84A] transition-colors inline-flex items-center gap-1 py-0.5 max-w-full focus:outline-none group"
+                  className="hover:text-[#D7B050] transition-colors inline-flex items-center gap-1 py-0.5 max-w-full focus:outline-none group"
                 >
                   <span className="truncate">Gigs</span>
                   <ExternalLink className="hidden sm:block w-3 h-3 opacity-0 group-hover:opacity-75 transition-opacity shrink-0" />
@@ -168,11 +169,11 @@ export const Footer: React.FC<FooterProps> = ({
             <ul className="space-y-1.5 text-xs text-[#A1A1AA]">
               <li>
                 <a
-                  href={UGABYTE_WEB_APP_URL}
+                  href={GOBASH_WEB_APP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={onOpenWebApp}
-                  className="hover:text-[#D8C84A] transition-colors block py-0.5 truncate focus:outline-none"
+                  className="hover:text-[#D7B050] transition-colors block py-0.5 truncate focus:outline-none"
                 >
                   Web App
                 </a>
@@ -181,7 +182,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <button
                   type="button"
                   onClick={onInstallApp}
-                  className="hover:text-[#D8C84A] transition-colors block py-0.5 text-left truncate max-w-full focus:outline-none"
+                  className="hover:text-[#D7B050] transition-colors block py-0.5 text-left truncate max-w-full focus:outline-none"
                 >
                   Install App
                 </button>
@@ -199,7 +200,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenLegal("privacy")}
-                  className="hover:text-[#D8C84A] transition-colors block py-0.5 text-left truncate max-w-full focus:outline-none"
+                  className="hover:text-[#D7B050] transition-colors block py-0.5 text-left truncate max-w-full focus:outline-none"
                 >
                   Privacy
                 </button>
@@ -208,7 +209,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenLegal("terms")}
-                  className="hover:text-[#D8C84A] transition-colors block py-0.5 text-left truncate max-w-full focus:outline-none"
+                  className="hover:text-[#D7B050] transition-colors block py-0.5 text-left truncate max-w-full focus:outline-none"
                 >
                   Terms
                 </button>
@@ -217,7 +218,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenLegal("cookie")}
-                  className="hover:text-[#D8C84A] transition-colors block py-0.5 text-left truncate max-w-full focus:outline-none"
+                  className="hover:text-[#D7B050] transition-colors block py-0.5 text-left truncate max-w-full focus:outline-none"
                 >
                   Cookies
                 </button>
@@ -226,7 +227,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenLegal("refund")}
-                  className="hover:text-[#D8C84A] transition-colors block py-0.5 text-left truncate max-w-full focus:outline-none"
+                  className="hover:text-[#D7B050] transition-colors block py-0.5 text-left truncate max-w-full focus:outline-none"
                 >
                   Refunds
                 </button>
@@ -239,11 +240,11 @@ export const Footer: React.FC<FooterProps> = ({
         <div className="py-6 border-b border-[#242424] flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-xs text-[#A1A1AA] flex items-center gap-2">
             <span>Follow</span>
-            <span className="text-[#E4E4E7] font-medium">{UGABYTE_HANDLE}</span>
+            <span className="text-[#E4E4E7] font-medium">{GOBASH_HANDLE}</span>
           </div>
 
           <div className="flex items-center gap-2">
-            {UGABYTE_PLATFORMS.map((platform) => (
+            {GOBASH_PLATFORMS.map((platform) => (
               <a
                 key={platform.id}
                 href={platform.url}
@@ -251,7 +252,7 @@ export const Footer: React.FC<FooterProps> = ({
                 rel="noopener noreferrer"
                 aria-label={platform.name}
                 title={platform.name}
-                className="w-9 h-9 rounded-full bg-transparent hover:bg-[#141414] border border-[#242424] hover:border-[#D8C84A]/60 text-[#A1A1AA] hover:text-[#D8C84A] flex items-center justify-center transition-all active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D8C84A]"
+                className="w-9 h-9 rounded-full bg-transparent hover:bg-[#141414] border border-[#242424] hover:border-[#D7B050]/60 text-[#A1A1AA] hover:text-[#D7B050] flex items-center justify-center transition-all active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D7B050]"
               >
                 <PlatformIcon id={platform.id} className="w-4 h-4" />
               </a>
@@ -261,14 +262,14 @@ export const Footer: React.FC<FooterProps> = ({
 
         {/* Bottom copyright, campus coverage & Back to top */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-[#A1A1AA]/80 gap-3 text-center sm:text-left">
-          <div>&copy; 2026 UgaByte Inc. · Kampala · Entebbe · Uni Hubs · Uganda</div>
+          <div>&copy; 2026 {BRAND_CONFIG.brandName} · {BRAND_CONFIG.tagline}</div>
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#A1A1AA] hover:text-[#D8C84A] transition-colors py-1"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#A1A1AA] hover:text-[#D7B050] transition-colors py-1"
           >
             <span>Back to top</span>
-            <ArrowUp className="w-3.5 h-3.5 text-[#D8C84A]" />
+            <ArrowUp className="w-3.5 h-3.5 text-[#D7B050]" />
           </button>
         </div>
       </div>

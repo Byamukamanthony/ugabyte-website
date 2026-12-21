@@ -11,7 +11,7 @@ import { VitePWA } from 'vite-plugin-pwa';
  */
 function heroImagePreloadPlugin(): Plugin {
   return {
-    name: 'ugabyte-hero-image-preload',
+    name: 'gobash-hero-image-preload',
     enforce: 'post',
     transformIndexHtml(html, ctx) {
       if (!ctx.bundle) return html;
@@ -60,13 +60,13 @@ export default defineConfig(() => {
           clientsClaim: true,
           skipWaiting: true,
           globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,jpg,jpeg,woff,woff2}'],
-          globIgnores: ['**/*.apk', '**/og-image.png'],
+          globIgnores: ['**/*.apk', '**/og-image.png', '**/assets/aistudio/**'],
           runtimeCaching: [
             {
               urlPattern: /\/assets\/.*\.(?:webp|png|jpg|jpeg|svg|avif)$/i,
               handler: 'CacheFirst',
               options: {
-                cacheName: 'ugabyte-media-cache',
+                cacheName: 'gobash-media-cache-v1',
                 expiration: {
                   maxEntries: 40,
                   maxAgeSeconds: 60 * 60 * 24 * 365,

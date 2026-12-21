@@ -1,6 +1,6 @@
 import React, { useState, useRef } from "react";
 import { ExternalLink, Store } from "lucide-react";
-import { UGABYTE_APP_LINKS } from "../config/ugabyte";
+import { GOBASH_APP_LINKS } from "../config/brand";
 import merchantBackdropImg from "../assets/real/merchants-kampala.webp";
 import merchantBackdropMobileImg from "../assets/real/merchants-kampala-sm.webp";
 
@@ -81,7 +81,7 @@ export const ForBusinesses: React.FC<ForBusinessesProps> = ({
 
       <div className="relative z-20 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
         <div className="space-y-2.5">
-          <span className="text-[11px] font-bold text-[#D8C84A] photo-band-accent uppercase tracking-widest block">
+          <span className="text-[11px] font-bold text-[#D7B050] photo-band-accent uppercase tracking-widest block">
             Merchants &amp; Sellers
           </span>
           <h2 className="text-2xl xs:text-3xl sm:text-4xl font-extrabold text-[#FFFFFF] photo-band-title tracking-tight leading-tight text-balance">
@@ -95,7 +95,7 @@ export const ForBusinesses: React.FC<ForBusinessesProps> = ({
         {/* Hairline-divided metrics */}
         <div className="grid grid-cols-3 divide-x divide-white/25 photo-band-divide py-4 border-y border-white/25 photo-band-border">
           <div className="px-2 py-1 text-center">
-            <div className="text-xl sm:text-3xl font-extrabold text-[#D8C84A] photo-band-accent tabular-nums">
+            <div className="text-xl sm:text-3xl font-extrabold text-[#D7B050] photo-band-accent tabular-nums">
               0%
             </div>
             <p className="text-[11px] sm:text-xs text-[#E4E4E7] photo-band-muted mt-1 font-medium">
@@ -113,7 +113,7 @@ export const ForBusinesses: React.FC<ForBusinessesProps> = ({
           </div>
 
           <div className="px-2 py-1 text-center">
-            <div className="text-xl sm:text-3xl font-extrabold text-[#D8C84A] photo-band-accent tabular-nums">
+            <div className="text-xl sm:text-3xl font-extrabold text-[#D7B050] photo-band-accent tabular-nums">
               Direct
             </div>
             <p className="text-[11px] sm:text-xs text-[#E4E4E7] photo-band-muted mt-1 font-medium">
@@ -127,23 +127,23 @@ export const ForBusinesses: React.FC<ForBusinessesProps> = ({
             <button
               type="button"
               onClick={onOpenPartnerModal}
-              className="w-full sm:w-auto px-7 py-3.5 min-h-[46px] rounded-full bg-[#D8C84A] text-[#080808] text-sm font-bold tracking-tight glow-gold hover:brightness-105 active:scale-95 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D8C84A] inline-flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-7 py-3.5 min-h-[46px] rounded-full bg-[#D7B050] text-[#080808] text-sm font-bold tracking-tight glow-gold hover:brightness-105 active:scale-95 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D7B050] inline-flex items-center justify-center gap-2"
               title="Open Merchant Onboarding Form"
             >
               <Store className="w-4 h-4 stroke-[2.25]" />
-              <span>Partner with UgaByte</span>
+              <span>Partner with GoBash</span>
             </button>
           )}
 
           <a
-            href={`${UGABYTE_APP_LINKS.marketplace}#add`}
+            href={`${GOBASH_APP_LINKS.marketplace}#add`}
             target="_blank"
             rel="noopener noreferrer"
-            className="photo-band-btn-secondary w-full sm:w-auto px-7 py-3.5 min-h-[46px] rounded-full bg-black/50 backdrop-blur-sm hover:bg-white/15 border border-white/40 hover:border-white text-[#FFFFFF] text-sm font-semibold tracking-tight active:scale-95 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D8C84A] inline-flex items-center justify-center gap-2"
-            title="Post an offer directly in the UgaByte Web App"
+            className="photo-band-btn-secondary w-full sm:w-auto px-7 py-3.5 min-h-[46px] rounded-full bg-black/50 backdrop-blur-sm hover:bg-white/15 border border-white/40 hover:border-white text-[#FFFFFF] text-sm font-semibold tracking-tight active:scale-95 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D7B050] inline-flex items-center justify-center gap-2"
+            title="Post an offer directly in the GoBash Web App"
           >
             <span>Post in Web App</span>
-            <ExternalLink className="w-4 h-4 text-[#D8C84A] photo-band-accent" />
+            <ExternalLink className="w-4 h-4 text-[#D7B050] photo-band-accent" />
           </a>
         </div>
       </div>

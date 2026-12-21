@@ -14,7 +14,7 @@ import { PartnerInquiryModal } from "./components/PartnerInquiryModal";
 import { LegalModal } from "./components/LegalModal";
 import { DownloadToast } from "./components/DownloadToast";
 import { OfflineIndicator } from "./components/OfflineIndicator";
-import { UGABYTE_WEB_APP_URL } from "./config/ugabyte";
+import { BRAND_CONFIG, GOBASH_WEB_APP_URL } from "./config/brand";
 import { usePWAInstall, AutomatedInstallOutcome } from "./hooks/usePWAInstall";
 import {
   CATEGORY_SEO_PAGES,
@@ -54,7 +54,9 @@ export default function App() {
 
   const [theme, setTheme] = useState<"dark" | "light">(() => {
     if (typeof window !== "undefined") {
-      const saved = localStorage.getItem("ugabyte_theme_user");
+      const saved =
+        localStorage.getItem(BRAND_CONFIG.themeStorageKey) ||
+        localStorage.getItem(BRAND_CONFIG.legacyThemeStorageKey);
       if (saved === "light" || saved === "dark") return saved;
     }
     return "light";
@@ -71,7 +73,10 @@ export default function App() {
     }
     const themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
     if (themeMeta) {
-      themeMeta.setAttribute("content", theme === "light" ? "#FAFAF8" : "#080808");
+      themeMeta.setAttribute(
+        "content",
+        theme === "light" ? BRAND_CONFIG.themeColorLight : BRAND_CONFIG.themeColorDark
+      );
     }
   }, [theme]);
 
@@ -112,7 +117,7 @@ export default function App() {
       setNotFound(false);
       setLegalTab("privacy");
       updateDocumentSeo({
-        title: "Privacy Policy | UgaByte",
+        title: `Privacy Policy | ${BRAND_CONFIG.brandName}`,
         description: HOMEPAGE_SEO.metaDescription,
         canonicalUrl: HOMEPAGE_SEO.canonicalUrl,
         robots: "noindex, follow",
@@ -123,7 +128,7 @@ export default function App() {
       setNotFound(false);
       setLegalTab("terms");
       updateDocumentSeo({
-        title: "Terms of Use | UgaByte",
+        title: `Terms of Use | ${BRAND_CONFIG.brandName}`,
         description: HOMEPAGE_SEO.metaDescription,
         canonicalUrl: HOMEPAGE_SEO.canonicalUrl,
         robots: "noindex, follow",
@@ -134,7 +139,7 @@ export default function App() {
       setNotFound(false);
       setLegalTab("cookie");
       updateDocumentSeo({
-        title: "Cookie Policy | UgaByte",
+        title: `Cookie Policy | ${BRAND_CONFIG.brandName}`,
         description: HOMEPAGE_SEO.metaDescription,
         canonicalUrl: HOMEPAGE_SEO.canonicalUrl,
         robots: "noindex, follow",
@@ -145,7 +150,7 @@ export default function App() {
       setNotFound(false);
       setLegalTab("refund");
       updateDocumentSeo({
-        title: "Dispute & Refund Policy | UgaByte",
+        title: `Dispute & Refund Policy | ${BRAND_CONFIG.brandName}`,
         description: HOMEPAGE_SEO.metaDescription,
         canonicalUrl: HOMEPAGE_SEO.canonicalUrl,
         robots: "noindex, follow",
@@ -159,7 +164,7 @@ export default function App() {
     if (!knownAliases.has(rawPath)) {
       setNotFound(true);
       updateDocumentSeo({
-        title: "Page Not Found | UgaByte",
+        title: `Page Not Found | ${BRAND_CONFIG.brandName}`,
         description: HOMEPAGE_SEO.metaDescription,
         canonicalUrl: HOMEPAGE_SEO.canonicalUrl,
         robots: "noindex, follow",
@@ -241,7 +246,7 @@ export default function App() {
       window.history.pushState({}, "", `/${tab}`);
     }
     updateDocumentSeo({
-      title: `Policies — ${tab.charAt(0).toUpperCase() + tab.slice(1)} | UgaByte`,
+      title: `Policies — ${tab.charAt(0).toUpperCase() + tab.slice(1)} | ${BRAND_CONFIG.brandName}`,
       description: HOMEPAGE_SEO.metaDescription,
       canonicalUrl: HOMEPAGE_SEO.canonicalUrl,
       robots: "noindex, follow",
@@ -278,7 +283,7 @@ export default function App() {
     setTheme((prev) => {
       const next = prev === "dark" ? "light" : "dark";
       if (typeof window !== "undefined") {
-        localStorage.setItem("ugabyte_theme_user", next);
+        localStorage.setItem(BRAND_CONFIG.themeStorageKey, next);
       }
       return next;
     });
@@ -289,7 +294,7 @@ export default function App() {
       return;
     }
     const link = document.createElement("a");
-    link.href = UGABYTE_WEB_APP_URL;
+    link.href = GOBASH_WEB_APP_URL;
     link.setAttribute("target", "_blank");
     link.setAttribute("rel", "noopener noreferrer");
     document.body.appendChild(link);
@@ -308,11 +313,11 @@ export default function App() {
   const activeCategoryConfig = activeCategory ? CATEGORY_SEO_PAGES[activeCategory] : null;
 
   return (
-    <div className="min-h-screen bg-[#080808] text-[#E4E4E7] flex flex-col font-sans selection:bg-[#D8C84A] selection:text-[#080808] transition-colors duration-200">
+    <div className="min-h-screen bg-[#080808] text-[#E4E4E7] flex flex-col font-sans selection:bg-[#D7B050] selection:text-[#080808] transition-colors duration-200">
       {/* Skip to Main Content Accessibility Link */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-full focus:bg-[#D8C84A] focus:text-[#080808] focus:text-xs focus:font-bold focus:shadow-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-full focus:bg-[#D7B050] focus:text-[#080808] focus:text-xs focus:font-bold focus:shadow-lg"
       >
         Skip to main content
       </a>
@@ -332,20 +337,20 @@ export default function App() {
       <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
         {notFound ? (
           <section className="pt-36 pb-24 max-w-2xl mx-auto px-4 sm:px-6 text-center space-y-6">
-            <span className="text-[11px] font-bold text-[#D8C84A] uppercase tracking-widest">
+            <span className="text-[11px] font-bold text-[#D7B050] uppercase tracking-widest">
               404 · Not Found
             </span>
             <h1 className="text-3xl sm:text-5xl font-extrabold text-[#FFFFFF] tracking-tight text-balance">
               We couldn&apos;t find that page.
             </h1>
             <p className="text-sm sm:text-base text-[#A1A1AA] leading-relaxed">
-              The link may have moved or contains a typo. Return to the UgaByte homepage or jump directly into one of our Uganda guides below.
+              The link may have moved or contains a typo. Return to the GoBash homepage or jump directly into one of our Uganda guides below.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
               <a
                 href="/"
                 onClick={(e) => handleNavigateHome(e)}
-                className="px-6 py-3 min-h-[44px] rounded-full bg-[#D8C84A] text-[#080808] text-xs font-bold tracking-tight hover:brightness-105 transition-all inline-flex items-center justify-center"
+                className="px-6 py-3 min-h-[44px] rounded-full bg-[#D7B050] text-[#080808] text-xs font-bold tracking-tight hover:brightness-105 transition-all inline-flex items-center justify-center"
               >
                 Back to Homepage
               </a>
@@ -414,7 +419,7 @@ export default function App() {
         )}
       </main>
 
-      {/* Footer with Official Favicon Logo, Uganda Guides, @ugabyteinc & Legal Links */}
+      {/* Footer with Official GoBash Logo, Uganda Guides, @gobashinc & Legal Links */}
       <Footer
         onOpenLegal={handleOpenLegal}
         onInstallApp={handleInstallApp}

@@ -5,11 +5,11 @@ export interface SharePayload {
 }
 
 /**
- * Shares UgaByte pages or live listings using the native mobile Web Share sheet
+ * Shares GoBash pages or live listings using the native mobile Web Share sheet
  * (WhatsApp, Telegram, X, SMS) with a clean clipboard fallback on desktop browsers.
  * Never uses window.alert or window.open.
  */
-export async function shareUgaByteContent(
+export async function shareGoBashContent(
   payload: SharePayload
 ): Promise<"shared" | "copied" | "cancelled"> {
   if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
@@ -39,3 +39,6 @@ export async function shareUgaByteContent(
 
   return "cancelled";
 }
+
+// Backwards-compatible alias
+export const shareUgaByteContent = shareGoBashContent;

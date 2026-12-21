@@ -1,5 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
-import { SUPABASE_URL, SUPABASE_ANON_KEY, UGABYTE_WEB_APP_URL } from "../config/ugabyte";
+import { SUPABASE_URL, SUPABASE_ANON_KEY, GOBASH_WEB_APP_URL } from "../config/brand";
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
   auth: {
@@ -56,7 +56,7 @@ export const EMPTY_LIVE_FEED: LiveFeedPayload = {
   },
 };
 
-// Demo IDs excluded by the UgaByte app
+// Demo IDs excluded by the GoBash app
 const DEMO_IDS = new Set([
   "deal-rolex-drop",
   "deal-varsity-jacket",
@@ -86,7 +86,7 @@ function isDemoRow(row: any): boolean {
 
 /**
  * Strips embedded metadata tags ([WA:...], [DESC:...], [UID:...], [EMAIL:...])
- * used by the UgaByte app when storing records in Supabase.
+ * used by the GoBash app when storing records in Supabase.
  */
 function parseAppText(raw?: string): { clean: string; extraDesc: string } {
   let text = raw || "";
@@ -129,7 +129,7 @@ async function safeSelect(tableName: string): Promise<{ rows: any[]; ok: boolean
 }
 
 /**
- * Fetches 100% real listings directly from the UgaByte Supabase database.
+ * Fetches 100% real listings directly from the GoBash Supabase database.
  * Queries both the v2 tables (deals, products, events, posts) and v1 tables
  * (advertisements, marketplace_items, events, requests, businesses).
  */
@@ -178,7 +178,7 @@ export async function fetchLiveAppFeed(): Promise<LiveFeedPayload> {
       id: String(r.id),
       category: "deals",
       title: r.title || r.name || "Local Deal",
-      desc: cleanDesc || "Verified local deal on UgaByte",
+      desc: cleanDesc || "Verified local deal on GoBash",
       location: cleanLoc || "Kampala, Uganda",
       time: formatRelativeTime(r.created_at),
       price: r.price_string || (r.price ? `UGX ${Number(r.price).toLocaleString()}` : "Local Deal"),
@@ -186,7 +186,7 @@ export async function fetchLiveAppFeed(): Promise<LiveFeedPayload> {
       discount: r.discount || "DEAL",
       verified: true,
       image: r.image || r.image_url || undefined,
-      appUrl: `${UGABYTE_WEB_APP_URL}campus-deals`,
+      appUrl: `${GOBASH_WEB_APP_URL}campus-deals`,
       claimsCount: Number(r.claims_count || 0),
     };
   });
@@ -212,7 +212,7 @@ export async function fetchLiveAppFeed(): Promise<LiveFeedPayload> {
       discount: r.category || "MARKET",
       verified: Boolean(r.is_verified ?? true),
       image: r.image || r.image_url || undefined,
-      appUrl: `${UGABYTE_WEB_APP_URL}marketplace`,
+      appUrl: `${GOBASH_WEB_APP_URL}marketplace`,
     };
   });
 
@@ -224,14 +224,14 @@ export async function fetchLiveAppFeed(): Promise<LiveFeedPayload> {
       id: String(r.id),
       category: "events",
       title: r.title || r.name || "Live Event",
-      desc: cleanDesc || "Live event on UgaByte",
+      desc: cleanDesc || "Live event on GoBash",
       location: cleanLoc || "Kampala Venue",
       time: [r.date, r.time].filter(Boolean).join(" · ") || formatRelativeTime(r.created_at),
       price: r.price_string || (r.price ? `UGX ${Number(r.price).toLocaleString()}` : "FREE"),
       discount: r.verified_label || "EVENT",
       verified: Boolean(r.is_verified ?? true),
       image: r.image || r.image_url || undefined,
-      appUrl: `${UGABYTE_WEB_APP_URL}events`,
+      appUrl: `${GOBASH_WEB_APP_URL}events`,
     };
   });
 
@@ -246,14 +246,14 @@ export async function fetchLiveAppFeed(): Promise<LiveFeedPayload> {
       id: String(r.id),
       category: "gigs",
       title: r.product_title || r.title || r.text?.slice(0, 48) || "Open Opportunity",
-      desc: cleanDesc || "Verified opportunity on UgaByte",
+      desc: cleanDesc || "Verified opportunity on GoBash",
       location: r.username ? `@${r.username}` : r.location || "Kampala",
       time: formatRelativeTime(r.created_at),
       price: r.product_price || r.price_string || r.budget || "Open",
       discount: r.tag || r.category || "GIG",
       verified: true,
       image: r.image || undefined,
-      appUrl: `${UGABYTE_WEB_APP_URL}opportunities`,
+      appUrl: `${GOBASH_WEB_APP_URL}opportunities`,
     };
   });
 
@@ -277,7 +277,7 @@ export async function fetchLiveAppFeed(): Promise<LiveFeedPayload> {
 }
 
 /**
- * Subscribes to real-time Postgres changes across the UgaByte Supabase database.
+ * Subscribes to real-time Postgres changes across the GoBash Supabase database.
  */
 export function subscribeToLiveAppFeed(onUpdate: (feed: LiveFeedPayload) => void): () => void {
   let active = true;
@@ -290,7 +290,7 @@ export function subscribeToLiveAppFeed(onUpdate: (feed: LiveFeedPayload) => void
   refresh();
 
   const channel = supabase
-    .channel("ugabyte-website-live-sync")
+    .channel("gobash-website-live-sync")
     .on("postgres_changes", { event: "*", schema: "public" }, () => {
       refresh();
     })

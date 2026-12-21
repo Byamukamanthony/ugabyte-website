@@ -8,9 +8,9 @@ import {
   BookOpen,
 } from "lucide-react";
 import { LiveFeedPayload, EMPTY_LIVE_FEED } from "../services/liveFeed";
-import { UGABYTE_APP_LINKS } from "../config/ugabyte";
+import { GOBASH_APP_LINKS } from "../config/brand";
 import { CategoryRouteSlug, SITE_ORIGIN } from "../data/seoPages";
-import { shareUgaByteContent } from "../utils/share";
+import { shareGoBashContent } from "../utils/share";
 import topDealImg from "../assets/real/pillar-food.webp";
 import topProductImg from "../assets/real/pillar-marketplace.webp";
 import topEventImg from "../assets/real/pillar-events.webp";
@@ -42,7 +42,7 @@ const PillarImage: React.FC<PillarImageProps> = ({
   if (failed) {
     return (
       <div className="w-full h-full bg-gradient-to-br from-[#1B1B1B] via-[#141414] to-[#080808] flex flex-col items-center justify-center p-4 text-center">
-        <MapPin className="w-6 h-6 text-[#D8C84A] mb-1.5" />
+        <MapPin className="w-6 h-6 text-[#D7B050] mb-1.5" />
         <span className="text-xs font-bold text-[#FFFFFF]">{label}</span>
       </div>
     );
@@ -87,7 +87,7 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
     text: string,
     slug: CategoryRouteSlug
   ) => {
-    const res = await shareUgaByteContent({
+    const res = await shareGoBashContent({
       title,
       text,
       url: `${SITE_ORIGIN}/${slug}`,
@@ -105,7 +105,7 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
     >
       {/* Original Centered Section Header */}
       <div className="text-center max-w-xl mx-auto mb-12 sm:mb-16 space-y-2">
-        <span className="text-[11px] font-bold text-[#D8C84A] uppercase tracking-widest">
+        <span className="text-[11px] font-bold text-[#D7B050] uppercase tracking-widest">
           Uganda Ecosystem
         </span>
         <h2 className="text-2xl xs:text-3xl sm:text-4xl font-extrabold text-[#FFFFFF] tracking-tight text-balance">
@@ -125,7 +125,7 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
               <PillarImage
                 src={topDealImg}
                 fallbackSrc={topDealImg}
-                alt={featuredDeal?.title || "Gourmet Burger, Fries and Fresh Hibiscus Drink Deal on UgaByte"}
+                alt={featuredDeal?.title || "Gourmet Burger, Fries and Fresh Hibiscus Drink Deal on GoBash"}
                 label="Local Deals & Dining"
               />
             </div>
@@ -135,7 +135,7 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
             <span>
               01 <span aria-hidden="true" className="mx-1 opacity-50">·</span> Flash Drops &amp; Food
             </span>
-            <span className="text-[#D8C84A] font-bold">
+            <span className="text-[#D7B050] font-bold">
               {featuredDeal?.discount || "42% OFF DROP"}
             </span>
           </div>
@@ -144,7 +144,7 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
             <h3 className="text-lg sm:text-xl font-bold text-[#FFFFFF] tracking-tight">
               Local Deals &amp; Dining
             </h3>
-            <span className="text-sm sm:text-base font-extrabold text-[#D8C84A] tabular-nums shrink-0">
+            <span className="text-sm sm:text-base font-extrabold text-[#D7B050] tabular-nums shrink-0">
               {featuredDeal?.price || "UGX 18,000"}
             </span>
           </div>
@@ -159,33 +159,33 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
           <div className="pt-4 border-t border-[#242424] flex items-center justify-between gap-4">
             <div className="flex items-center gap-4">
               <a
-                href={UGABYTE_APP_LINKS.deals}
+                href={GOBASH_APP_LINKS.deals}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="border-b border-[#D8C84A] pb-0.5 text-xs font-bold text-[#FFFFFF] hover:text-[#D8C84A] transition-colors inline-flex items-center gap-1.5"
-                title="Claim Deal in UgaByte App"
+                className="border-b border-[#D7B050] pb-0.5 text-xs font-bold text-[#FFFFFF] hover:text-[#D7B050] transition-colors inline-flex items-center gap-1.5"
+                title="Claim Deal in GoBash App"
               >
                 <span>View in App</span>
-                <ExternalLink className="w-3.5 h-3.5 text-[#D8C84A]" />
+                <ExternalLink className="w-3.5 h-3.5 text-[#D7B050]" />
               </a>
               <button
                 type="button"
                 onClick={() =>
                   handleShareItem(
                     `deal-${featuredDeal?.id || "top"}`,
-                    `${featuredDeal?.title || "Gourmet Burger, Fries & Fresh Juice"} — UgaByte Deal`,
-                    `${featuredDeal?.title || "Gourmet Burger, Fries & Fresh Juice"} on UgaByte`,
+                    `${featuredDeal?.title || "Gourmet Burger, Fries & Fresh Juice"} — GoBash Deal`,
+                    `${featuredDeal?.title || "Gourmet Burger, Fries & Fresh Juice"} on GoBash`,
                     "deals-uganda"
                   )
                 }
-                className="text-[#A1A1AA] hover:text-[#D8C84A] transition-colors inline-flex items-center gap-1 text-xs"
+                className="text-[#A1A1AA] hover:text-[#D7B050] transition-colors inline-flex items-center gap-1 text-xs"
                 title="Share this deal"
                 aria-label="Share this deal"
               >
                 {sharedKey === `deal-${featuredDeal?.id || "top"}` ? (
                   <>
-                    <Check className="w-3.5 h-3.5 text-[#D8C84A]" />
-                    <span className="text-[#D8C84A]">Copied</span>
+                    <Check className="w-3.5 h-3.5 text-[#D7B050]" />
+                    <span className="text-[#D7B050]">Copied</span>
                   </>
                 ) : (
                   <>
@@ -199,9 +199,9 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
             <a
               href="/deals-uganda"
               onClick={(e) => onNavigateCategory?.("deals-uganda", e)}
-              className="group/guide text-[#E4E4E7] hover:text-[#D8C84A] text-xs font-semibold transition-colors inline-flex items-center gap-1.5"
+              className="group/guide text-[#E4E4E7] hover:text-[#D7B050] text-xs font-semibold transition-colors inline-flex items-center gap-1.5"
             >
-              <BookOpen className="w-3.5 h-3.5 text-[#D8C84A] shrink-0" />
+              <BookOpen className="w-3.5 h-3.5 text-[#D7B050] shrink-0" />
               <span>Deals Guide</span>
               <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/guide:translate-x-0.5" />
             </a>
@@ -215,7 +215,7 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
               <PillarImage
                 src={topProductImg}
                 fallbackSrc={topProductImg}
-                alt={topProducts[0]?.title || "Studio Headphones and Smartphone Listing on UgaByte"}
+                alt={topProducts[0]?.title || "Studio Headphones and Smartphone Listing on GoBash"}
                 label="Zero-Fee Marketplace"
               />
             </div>
@@ -225,14 +225,14 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
             <span>
               02 <span aria-hidden="true" className="mx-1 opacity-50">·</span> Zero-Fee Trading
             </span>
-            <span className="text-[#D8C84A] font-bold">0% Commission</span>
+            <span className="text-[#D7B050] font-bold">0% Commission</span>
           </div>
 
           <div className="flex items-baseline justify-between gap-4 mb-1.5">
             <h3 className="text-lg sm:text-xl font-bold text-[#FFFFFF] tracking-tight">
               Direct Marketplace
             </h3>
-            <span className="text-sm sm:text-base font-extrabold text-[#D8C84A] tabular-nums shrink-0">
+            <span className="text-sm sm:text-base font-extrabold text-[#D7B050] tabular-nums shrink-0">
               {topProducts[0]?.price || "UGX 120,000"}
             </span>
           </div>
@@ -246,22 +246,22 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
 
           <div className="pt-4 border-t border-[#242424] flex items-center justify-between gap-4">
             <a
-              href={UGABYTE_APP_LINKS.marketplace}
+              href={GOBASH_APP_LINKS.marketplace}
               target="_blank"
               rel="noopener noreferrer"
-              className="border-b border-[#D8C84A] pb-0.5 text-xs font-bold text-[#FFFFFF] hover:text-[#D8C84A] transition-colors inline-flex items-center gap-1.5"
+              className="border-b border-[#D7B050] pb-0.5 text-xs font-bold text-[#FFFFFF] hover:text-[#D7B050] transition-colors inline-flex items-center gap-1.5"
               title="Browse Marketplace in Web App"
             >
               <span>View in App</span>
-              <ExternalLink className="w-3.5 h-3.5 text-[#D8C84A]" />
+              <ExternalLink className="w-3.5 h-3.5 text-[#D7B050]" />
             </a>
 
             <a
               href="/marketplace-uganda"
               onClick={(e) => onNavigateCategory?.("marketplace-uganda", e)}
-              className="group/guide text-[#E4E4E7] hover:text-[#D8C84A] text-xs font-semibold transition-colors inline-flex items-center gap-1.5"
+              className="group/guide text-[#E4E4E7] hover:text-[#D7B050] text-xs font-semibold transition-colors inline-flex items-center gap-1.5"
             >
-              <BookOpen className="w-3.5 h-3.5 text-[#D8C84A] shrink-0" />
+              <BookOpen className="w-3.5 h-3.5 text-[#D7B050] shrink-0" />
               <span>Market Guide</span>
               <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/guide:translate-x-0.5" />
             </a>
@@ -285,14 +285,14 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
             <span>
               03 <span aria-hidden="true" className="mx-1 opacity-50">·</span> Live Events
             </span>
-            <span className="text-[#D8C84A] font-bold">Verified Schedule</span>
+            <span className="text-[#D7B050] font-bold">Verified Schedule</span>
           </div>
 
           <div className="flex items-baseline justify-between gap-4 mb-1.5">
             <h3 className="text-lg sm:text-xl font-bold text-[#FFFFFF] tracking-tight">
               Events &amp; City Hubs
             </h3>
-            <span className="text-sm sm:text-base font-extrabold text-[#D8C84A] tabular-nums shrink-0">
+            <span className="text-sm sm:text-base font-extrabold text-[#D7B050] tabular-nums shrink-0">
               {featuredEvent?.price || "FREE ENTRY"}
             </span>
           </div>
@@ -309,22 +309,22 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
 
           <div className="pt-4 border-t border-[#242424] flex items-center justify-between gap-4">
             <a
-              href={UGABYTE_APP_LINKS.events}
+              href={GOBASH_APP_LINKS.events}
               target="_blank"
               rel="noopener noreferrer"
-              className="border-b border-[#D8C84A] pb-0.5 text-xs font-bold text-[#FFFFFF] hover:text-[#D8C84A] transition-colors inline-flex items-center gap-1.5"
+              className="border-b border-[#D7B050] pb-0.5 text-xs font-bold text-[#FFFFFF] hover:text-[#D7B050] transition-colors inline-flex items-center gap-1.5"
               title="Explore Events in Web App"
             >
               <span>View in App</span>
-              <ExternalLink className="w-3.5 h-3.5 text-[#D8C84A]" />
+              <ExternalLink className="w-3.5 h-3.5 text-[#D7B050]" />
             </a>
 
             <a
               href="/events-uganda"
               onClick={(e) => onNavigateCategory?.("events-uganda", e)}
-              className="group/guide text-[#E4E4E7] hover:text-[#D8C84A] text-xs font-semibold transition-colors inline-flex items-center gap-1.5"
+              className="group/guide text-[#E4E4E7] hover:text-[#D7B050] text-xs font-semibold transition-colors inline-flex items-center gap-1.5"
             >
-              <BookOpen className="w-3.5 h-3.5 text-[#D8C84A] shrink-0" />
+              <BookOpen className="w-3.5 h-3.5 text-[#D7B050] shrink-0" />
               <span>Events Guide</span>
               <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/guide:translate-x-0.5" />
             </a>
@@ -338,7 +338,7 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
               <PillarImage
                 src={topGigImg}
                 fallbackSrc={topGigImg}
-                alt={topGigs[0]?.title || "Freelance Designer Workspace on UgaByte"}
+                alt={topGigs[0]?.title || "Freelance Designer Workspace on GoBash"}
                 label="Gigs & Opportunities"
               />
             </div>
@@ -348,7 +348,7 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
             <span>
               04 <span aria-hidden="true" className="mx-1 opacity-50">·</span> Gigs &amp; Freelance
             </span>
-            <span className="text-[#D8C84A] font-bold">
+            <span className="text-[#D7B050] font-bold">
               {topGigs[0]?.discount || "PAID WORK"}
             </span>
           </div>
@@ -357,7 +357,7 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
             <h3 className="text-lg sm:text-xl font-bold text-[#FFFFFF] tracking-tight">
               Gigs &amp; Opportunities
             </h3>
-            <span className="text-sm sm:text-base font-extrabold text-[#D8C84A] tabular-nums shrink-0">
+            <span className="text-sm sm:text-base font-extrabold text-[#D7B050] tabular-nums shrink-0">
               {topGigs[0]?.price || "UGX 150,000"}
             </span>
           </div>
@@ -372,22 +372,22 @@ export const TheSolution: React.FC<TheSolutionProps> = ({
 
           <div className="pt-4 border-t border-[#242424] flex items-center justify-between gap-4">
             <a
-              href={UGABYTE_APP_LINKS.opportunities}
+              href={GOBASH_APP_LINKS.opportunities}
               target="_blank"
               rel="noopener noreferrer"
-              className="border-b border-[#D8C84A] pb-0.5 text-xs font-bold text-[#FFFFFF] hover:text-[#D8C84A] transition-colors inline-flex items-center gap-1.5"
+              className="border-b border-[#D7B050] pb-0.5 text-xs font-bold text-[#FFFFFF] hover:text-[#D7B050] transition-colors inline-flex items-center gap-1.5"
               title="Explore Gigs in Web App"
             >
               <span>View in App</span>
-              <ExternalLink className="w-3.5 h-3.5 text-[#D8C84A]" />
+              <ExternalLink className="w-3.5 h-3.5 text-[#D7B050]" />
             </a>
 
             <a
               href="/gigs-uganda"
               onClick={(e) => onNavigateCategory?.("gigs-uganda", e)}
-              className="group/guide text-[#E4E4E7] hover:text-[#D8C84A] text-xs font-semibold transition-colors inline-flex items-center gap-1.5"
+              className="group/guide text-[#E4E4E7] hover:text-[#D7B050] text-xs font-semibold transition-colors inline-flex items-center gap-1.5"
             >
-              <BookOpen className="w-3.5 h-3.5 text-[#D8C84A] shrink-0" />
+              <BookOpen className="w-3.5 h-3.5 text-[#D7B050] shrink-0" />
               <span>Gigs Guide</span>
               <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/guide:translate-x-0.5" />
             </a>
