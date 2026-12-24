@@ -37,6 +37,20 @@ function setCanonicalLink(href: string) {
   link.setAttribute("href", href);
 }
 
+function setAlternateLink(hreflang: string, href: string) {
+  if (typeof document === "undefined") return;
+  let link = document.head.querySelector<HTMLLinkElement>(
+    `link[rel="alternate"][hreflang="${hreflang}"]`
+  );
+  if (!link) {
+    link = document.createElement("link");
+    link.setAttribute("rel", "alternate");
+    link.setAttribute("hreflang", hreflang);
+    document.head.appendChild(link);
+  }
+  link.setAttribute("href", href);
+}
+
 function setStructuredJsonLd(options: SeoHeadOptions) {
   if (typeof document === "undefined") return;
   const el =
@@ -50,6 +64,7 @@ function setStructuredJsonLd(options: SeoHeadOptions) {
       "@type": "WebSite",
       "@id": `${SITE_ORIGIN}/#website`,
       name: BRAND_CONFIG.brandName,
+      alternateName: ["GoBash Uganda", "GoBash Inc"],
       url: `${SITE_ORIGIN}/`,
       inLanguage: "en-UG",
       publisher: { "@id": `${SITE_ORIGIN}/#organization` },
@@ -59,6 +74,7 @@ function setStructuredJsonLd(options: SeoHeadOptions) {
       "@type": "Organization",
       "@id": `${SITE_ORIGIN}/#organization`,
       name: BRAND_CONFIG.brandName,
+      alternateName: ["GoBash Uganda", "GoBash Inc"],
       url: `${SITE_ORIGIN}/`,
       logo: {
         "@type": "ImageObject",
@@ -149,6 +165,8 @@ export function updateDocumentSeo({
 
   document.title = title;
   setCanonicalLink(canonicalUrl);
+  setAlternateLink("en-UG", canonicalUrl);
+  setAlternateLink("x-default", canonicalUrl);
   setMetaTag("name", "description", description);
   setMetaTag("name", "robots", robots);
 
@@ -159,6 +177,11 @@ export function updateDocumentSeo({
   setMetaTag("property", "og:description", description);
   setMetaTag("property", "og:url", canonicalUrl);
   setMetaTag("property", "og:image", HOMEPAGE_SEO.ogImage);
+  setMetaTag("property", "og:image:secure_url", HOMEPAGE_SEO.ogImage);
+  setMetaTag("property", "og:image:width", "1200");
+  setMetaTag("property", "og:image:height", "630");
+  setMetaTag("property", "og:image:type", "image/png");
+  setMetaTag("property", "og:image:alt", title);
 
   setMetaTag("name", "twitter:card", "summary_large_image");
   setMetaTag("name", "twitter:site", GOBASH_HANDLE);
@@ -166,6 +189,7 @@ export function updateDocumentSeo({
   setMetaTag("name", "twitter:title", title);
   setMetaTag("name", "twitter:description", description);
   setMetaTag("name", "twitter:image", HOMEPAGE_SEO.ogImage);
+  setMetaTag("name", "twitter:image:alt", title);
 
   setStructuredJsonLd({ title, description, canonicalUrl, robots, navLabel, faqs });
 }

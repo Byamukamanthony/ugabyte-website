@@ -161,18 +161,27 @@ for (const route of ROUTES) {
         "@type": "WebSite",
         "@id": `${SITE_ORIGIN}/#website`,
         name: "GoBash",
+        alternateName: ["GoBash Uganda", "GoBash Inc"],
         url: `${SITE_ORIGIN}/`,
+        inLanguage: "en-UG",
+        publisher: { "@id": `${SITE_ORIGIN}/#organization` },
       },
       {
         "@type": "Organization",
         "@id": `${SITE_ORIGIN}/#organization`,
         name: "GoBash",
+        alternateName: ["GoBash Uganda", "GoBash Inc"],
         url: `${SITE_ORIGIN}/`,
         logo: {
           "@type": "ImageObject",
           url: `${SITE_ORIGIN}/favicon.png?v=gobash2026`,
           width: 192,
           height: 192,
+        },
+        image: `${SITE_ORIGIN}/android-chrome-512x512.png?v=gobash2026`,
+        areaServed: {
+          "@type": "Country",
+          name: "Uganda",
         },
         sameAs: [
           "https://x.com/gobashinc",
@@ -273,6 +282,14 @@ for (const route of ROUTES) {
       `<link rel="canonical" href="${canonicalUrl}" />`
     )
     .replace(
+      /<link\s+rel="alternate"\s+hreflang="en-UG"\s+href="[^"]*"\s*\/?>/,
+      `<link rel="alternate" hreflang="en-UG" href="${canonicalUrl}" />`
+    )
+    .replace(
+      /<link\s+rel="alternate"\s+hreflang="x-default"\s+href="[^"]*"\s*\/?>/,
+      `<link rel="alternate" hreflang="x-default" href="${canonicalUrl}" />`
+    )
+    .replace(
       /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/,
       `<meta property="og:title" content="${escapedTitle}" />`
     )
@@ -285,12 +302,20 @@ for (const route of ROUTES) {
       `<meta property="og:url" content="${canonicalUrl}" />`
     )
     .replace(
+      /<meta\s+property="og:image:alt"\s+content="[^"]*"\s*\/?>/,
+      `<meta property="og:image:alt" content="${escapedTitle}" />`
+    )
+    .replace(
       /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/,
       `<meta name="twitter:title" content="${escapedTitle}" />`
     )
     .replace(
       /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/,
       `<meta name="twitter:description" content="${escapedDesc}" />`
+    )
+    .replace(
+      /<meta\s+name="twitter:image:alt"\s+content="[^"]*"\s*\/?>/,
+      `<meta name="twitter:image:alt" content="${escapedTitle}" />`
     )
     .replace(
       /<script type="application\/ld\+json" id="gobash-jsonld">[\s\S]*?<\/script>/,

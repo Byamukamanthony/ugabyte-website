@@ -28,4 +28,5 @@ Allow: /
 User-agent: Applebot
 Allow: /
 
+Host: https://www.gobashinc.com
 Sitemap: https://www.gobashinc.com/sitemap.xml

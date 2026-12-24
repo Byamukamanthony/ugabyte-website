@@ -135,9 +135,8 @@ export const Hero: React.FC<HeroProps> = ({
           <span className="block text-2xl xs:text-3xl sm:text-4xl font-extrabold tracking-tight hero-gradient-text text-transparent bg-clip-text bg-gradient-to-r from-white via-[#FAE389] to-[#D7B050] mb-1.5 sm:mb-2 select-none pb-1 sm:pb-2">
             {BRAND_CONFIG.brandName}
           </span>
-          Your World.{" "}
-          <br className="hidden sm:inline" />
-          <span className="hero-gradient-text text-transparent bg-clip-text bg-gradient-to-r from-white via-[#FAE389] to-[#D7B050]">
+          <span className="block">Your World.</span>
+          <span className="block hero-gradient-text text-transparent bg-clip-text bg-gradient-to-r from-white via-[#FAE389] to-[#D7B050]">
             One Place.
           </span>
         </h1>

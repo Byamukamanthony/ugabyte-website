@@ -3,6 +3,17 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "gobashinc.com"
+        }
+      ],
+      "destination": "https://www.gobashinc.com/:path*",
+      "permanent": true
+    },
+    {
       "source": "/download",
       "destination": "/#download",
       "permanent": true
