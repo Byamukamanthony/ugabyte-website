@@ -1,6 +1,6 @@
 import { BRAND_CONFIG, GOBASH_APP_LINKS } from "../config/brand";
 
-export const SITE_ORIGIN = "https://ugabyte-website.vercel.app";
+export const SITE_ORIGIN = "https://www.gobashinc.com";
 
 export type CategoryRouteSlug =
   | "deals-uganda"

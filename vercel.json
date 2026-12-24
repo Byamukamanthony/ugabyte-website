@@ -24,7 +24,7 @@
     },
     {
       "source": "/ugabyte.apk",
-      "destination": "https://ugabyte.vercel.app/",
+      "destination": "https://app.gobashinc.com/",
       "permanent": false
     },
     {

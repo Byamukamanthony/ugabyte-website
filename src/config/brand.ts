@@ -28,17 +28,17 @@ export const BRAND_CONFIG = {
 export const GOBASH_APK_URL =
   import.meta.env.VITE_GOBASH_APK_URL ||
   import.meta.env.VITE_UGABYTE_APK_URL ||
-  "https://ugabyte.vercel.app/";
+  "https://app.gobashinc.com/";
 
 export const GOBASH_WEB_APP_URL =
   import.meta.env.VITE_GOBASH_WEB_APP_URL ||
   import.meta.env.VITE_UGABYTE_WEB_APP_URL ||
-  "https://ugabyte.vercel.app/";
+  "https://app.gobashinc.com/";
 
 const rawBaseAppUrl = (
   import.meta.env.VITE_GOBASH_WEB_APP_URL ||
   import.meta.env.VITE_UGABYTE_WEB_APP_URL ||
-  "https://ugabyte.vercel.app"
+  "https://app.gobashinc.com"
 ).replace(/\/$/, "");
 
 export const GOBASH_APP_LINKS = {

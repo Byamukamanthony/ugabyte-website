@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const SITE_ORIGIN = "https://ugabyte-website.vercel.app";
-const WEB_APP_ORIGIN = "https://ugabyte.vercel.app";
+const SITE_ORIGIN = "https://www.gobashinc.com";
+const WEB_APP_ORIGIN = "https://app.gobashinc.com";
 
 const ROUTES = [
   {
