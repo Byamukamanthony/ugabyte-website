@@ -8,6 +8,7 @@ export const BRAND_CONFIG = {
   brandName: "GoBash",
   shortName: "GoBash",
   tagline: "Your World. One Place.",
+  seoTitle: "GoBash — Discover, Shop, Explore.",
   description:
     "GoBash makes it easier to discover great deals, shop products, explore events, find opportunities, and connect with what’s happening around you.",
   logo: "/gobash-icon.png",

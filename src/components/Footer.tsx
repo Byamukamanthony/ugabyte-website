@@ -90,9 +90,9 @@ export const Footer: React.FC<FooterProps> = ({
 
           {/* Crawlable Uganda Category Guides */}
           <div className="col-span-1 lg:col-span-2 min-w-0 space-y-2.5">
-            <h5 className="text-[11px] font-bold uppercase tracking-wider text-[#FFFFFF]">
-              Guides
-            </h5>
+            <h2 className="text-[11px] font-bold uppercase tracking-wider text-[#FFFFFF]">
+              Explore
+            </h2>
             <ul className="space-y-1.5 text-xs text-[#E4E4E7]">
               {CATEGORY_PAGE_LIST.map((cat) => (
                 <li key={cat.slug}>
@@ -101,7 +101,7 @@ export const Footer: React.FC<FooterProps> = ({
                     onClick={(e) => onNavigateCategory?.(cat.slug, e)}
                     className="hover:text-[#D7B050] transition-colors block py-0.5 truncate focus:outline-none focus-visible:text-[#D7B050]"
                   >
-                    {cat.navLabel} Guide
+                    {cat.navLabel}
                   </a>
                 </li>
               ))}
@@ -110,9 +110,9 @@ export const Footer: React.FC<FooterProps> = ({
 
           {/* Direct Web App Modules Column */}
           <div className="col-span-1 lg:col-span-2 min-w-0 space-y-2.5">
-            <h5 className="text-[11px] font-bold uppercase tracking-wider text-[#FFFFFF]">
+            <h2 className="text-[11px] font-bold uppercase tracking-wider text-[#FFFFFF]">
               Web App
-            </h5>
+            </h2>
             <ul className="space-y-1.5 text-xs text-[#A1A1AA]">
               <li>
                 <a
@@ -163,9 +163,9 @@ export const Footer: React.FC<FooterProps> = ({
 
           {/* Product Column */}
           <div className="col-span-1 lg:col-span-2 min-w-0 space-y-2.5">
-            <h5 className="text-[11px] font-bold uppercase tracking-wider text-[#FFFFFF]">
+            <h2 className="text-[11px] font-bold uppercase tracking-wider text-[#FFFFFF]">
               Get App
-            </h5>
+            </h2>
             <ul className="space-y-1.5 text-xs text-[#A1A1AA]">
               <li>
                 <a
@@ -179,22 +179,22 @@ export const Footer: React.FC<FooterProps> = ({
                 </a>
               </li>
               <li>
-                <button
-                  type="button"
+                <a
+                  href="/#download"
                   onClick={onInstallApp}
                   className="hover:text-[#D7B050] transition-colors block py-0.5 text-left truncate max-w-full focus:outline-none"
                 >
                   Install App
-                </button>
+                </a>
               </li>
             </ul>
           </div>
 
           {/* Legal Column */}
           <div className="col-span-1 lg:col-span-2 min-w-0 space-y-2.5">
-            <h5 className="text-[11px] font-bold uppercase tracking-wider text-[#FFFFFF]">
+            <h2 className="text-[11px] font-bold uppercase tracking-wider text-[#FFFFFF]">
               Policies
-            </h5>
+            </h2>
             <ul className="space-y-1.5 text-xs text-[#A1A1AA]">
               <li>
                 <button

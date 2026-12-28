@@ -64,7 +64,7 @@ function setStructuredJsonLd(options: SeoHeadOptions) {
       "@type": "WebSite",
       "@id": `${SITE_ORIGIN}/#website`,
       name: BRAND_CONFIG.brandName,
-      alternateName: ["GoBash Uganda", "GoBash Inc"],
+      alternateName: ["GoBash Inc", "GoBash Uganda", "gobashinc.com"],
       url: `${SITE_ORIGIN}/`,
       inLanguage: "en-UG",
       publisher: { "@id": `${SITE_ORIGIN}/#organization` },
@@ -74,7 +74,7 @@ function setStructuredJsonLd(options: SeoHeadOptions) {
       "@type": "Organization",
       "@id": `${SITE_ORIGIN}/#organization`,
       name: BRAND_CONFIG.brandName,
-      alternateName: ["GoBash Uganda", "GoBash Inc"],
+      alternateName: ["GoBash Inc", "GoBash Uganda"],
       url: `${SITE_ORIGIN}/`,
       logo: {
         "@type": "ImageObject",
@@ -113,6 +113,16 @@ function setStructuredJsonLd(options: SeoHeadOptions) {
       ],
     });
   } else {
+    graph.push({
+      "@type": "WebPage",
+      "@id": `${SITE_ORIGIN}/#webpage`,
+      url: `${SITE_ORIGIN}/`,
+      name: options.title,
+      description: options.description,
+      inLanguage: "en-UG",
+      isPartOf: { "@id": `${SITE_ORIGIN}/#website` },
+      about: { "@id": `${SITE_ORIGIN}/#organization` },
+    });
     graph.push({
       "@type": "SoftwareApplication",
       "@id": `${SITE_ORIGIN}/#software`,

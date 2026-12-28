@@ -19,6 +19,7 @@ import { usePWAInstall, AutomatedInstallOutcome } from "./hooks/usePWAInstall";
 import {
   CATEGORY_SEO_PAGES,
   CategoryRouteSlug,
+  HOMEPAGE_FAQS,
   HOMEPAGE_SEO,
   LEGACY_CATEGORY_REDIRECTS,
 } from "./data/seoPages";
@@ -177,6 +178,7 @@ export default function App() {
       title: HOMEPAGE_SEO.title,
       description: HOMEPAGE_SEO.metaDescription,
       canonicalUrl: HOMEPAGE_SEO.canonicalUrl,
+      faqs: HOMEPAGE_FAQS,
     });
 
     // Legacy section alias fallback: normalize URL to /#section so canonical & browser bar match
@@ -216,6 +218,7 @@ export default function App() {
       title: HOMEPAGE_SEO.title,
       description: HOMEPAGE_SEO.metaDescription,
       canonicalUrl: HOMEPAGE_SEO.canonicalUrl,
+      faqs: HOMEPAGE_FAQS,
     });
   };
 
@@ -275,6 +278,7 @@ export default function App() {
         title: HOMEPAGE_SEO.title,
         description: HOMEPAGE_SEO.metaDescription,
         canonicalUrl: HOMEPAGE_SEO.canonicalUrl,
+        faqs: HOMEPAGE_FAQS,
       });
     }
   };

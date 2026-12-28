@@ -1,36 +1,12 @@
 import React, { useState } from "react";
 import { ChevronDown } from "lucide-react";
-import { BRAND_CONFIG, GOBASH_HANDLE } from "../config/brand";
+import { BRAND_CONFIG } from "../config/brand";
+import { HOMEPAGE_FAQS } from "../data/seoPages";
 
 export const FAQSection: React.FC = () => {
   const [openIndices, setOpenIndices] = useState<number[]>([0]);
 
-  const faqs = [
-    {
-      q: `What is ${BRAND_CONFIG.brandName}?`,
-      a: BRAND_CONFIG.description,
-    },
-    {
-      q: "Which areas in Uganda are supported?",
-      a: "Live across Greater Kampala—including Central, Kololo, Ntinda, Bugolobi, and uni hubs around Makerere, MUBS Nakawa, and Kyambogo—with Entebbe, Mukono, and Mbarara expanding.",
-    },
-    {
-      q: "Are there marketplace fees?",
-      a: "No. Personal peer-to-peer listings cost UGX 0 with 0% commission.",
-    },
-    {
-      q: "How do merchants post offers?",
-      a: `Click 'Partner with ${BRAND_CONFIG.brandName}' above to register your business details or publish offers directly inside the Web App.`,
-    },
-    {
-      q: `How do I install the full ${BRAND_CONFIG.brandName} App?`,
-      a: `Tap 'Install App' anywhere on this site to open ${BRAND_CONFIG.brandName} directly in Google Chrome, then choose Install (or ⋮ → Add to Home screen → Install, not Create shortcut) so it runs full-screen with no browser bar.`,
-    },
-    {
-      q: `How do I contact ${BRAND_CONFIG.brandName}?`,
-      a: `Message ${GOBASH_HANDLE} on X, Instagram, TikTok, or Facebook.`,
-    },
-  ];
+  const faqs = HOMEPAGE_FAQS;
 
   const allExpanded = openIndices.length === faqs.length;
 

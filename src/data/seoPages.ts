@@ -1,4 +1,4 @@
-import { BRAND_CONFIG, GOBASH_APP_LINKS } from "../config/brand";
+import { BRAND_CONFIG, GOBASH_APP_LINKS, GOBASH_HANDLE } from "../config/brand";
 
 export const SITE_ORIGIN = "https://www.gobashinc.com";
 
@@ -50,11 +50,38 @@ export interface CategorySeoPageConfig {
 }
 
 export const HOMEPAGE_SEO = {
-  title: `${BRAND_CONFIG.brandName} — ${BRAND_CONFIG.tagline}`,
+  title: BRAND_CONFIG.seoTitle,
   metaDescription: BRAND_CONFIG.description,
   canonicalUrl: `${SITE_ORIGIN}/`,
   ogImage: `${SITE_ORIGIN}/og-image.png?v=gobash2026`,
 } as const;
+
+export const HOMEPAGE_FAQS = [
+  {
+    q: `What is ${BRAND_CONFIG.brandName}?`,
+    a: BRAND_CONFIG.description,
+  },
+  {
+    q: "Which areas in Uganda are supported?",
+    a: "Live across Greater Kampala—including Central, Kololo, Ntinda, Bugolobi, and uni hubs around Makerere, MUBS Nakawa, and Kyambogo—with Entebbe, Mukono, and Mbarara expanding.",
+  },
+  {
+    q: "Are there marketplace fees?",
+    a: "No. Personal peer-to-peer listings cost UGX 0 with 0% commission.",
+  },
+  {
+    q: "How do merchants post offers?",
+    a: `Click 'Partner with ${BRAND_CONFIG.brandName}' above to register your business details or publish offers directly inside the Web App.`,
+  },
+  {
+    q: `How do I install the full ${BRAND_CONFIG.brandName} App?`,
+    a: `Tap 'Install App' anywhere on this site to open ${BRAND_CONFIG.brandName} directly in Google Chrome, then choose Install (or ⋮ → Add to Home screen → Install, not Create shortcut) so it runs full-screen with no browser bar.`,
+  },
+  {
+    q: `How do I contact ${BRAND_CONFIG.brandName}?`,
+    a: `Message ${GOBASH_HANDLE} on X, Instagram, TikTok, or Facebook.`,
+  },
+];
 
 export const CATEGORY_SEO_PAGES: Record<CategoryRouteSlug, CategorySeoPageConfig> = {
   "deals-uganda": {
@@ -64,7 +91,7 @@ export const CATEGORY_SEO_PAGES: Record<CategoryRouteSlug, CategorySeoPageConfig
     navLabel: "Deals",
     shortBadge: "Deals & Dining",
     feedCategory: "deals",
-    title: "Local Deals & Food Offers in Uganda | GoBash",
+    title: "GoBash Deals — Local Food & Store Offers in Uganda",
     metaDescription:
       "Explore verified restaurant deals, café combos, and student-friendly local offers across Kampala, Kololo, Ntinda, and Uganda on GoBash.",
     h1: "Local Deals & Dining in Uganda",
@@ -138,7 +165,7 @@ export const CATEGORY_SEO_PAGES: Record<CategoryRouteSlug, CategorySeoPageConfig
     navLabel: "Marketplace",
     shortBadge: "0% Fee",
     feedCategory: "products",
-    title: "Direct Marketplace in Uganda (0% Fee) | GoBash",
+    title: "GoBash Marketplace — Buy & Sell in Uganda (0% Fee)",
     metaDescription:
       "Buy and sell phones, laptops, textbooks, and electronics peer-to-peer across Kampala, uni hubs, and Uganda with 0% fees on GoBash.",
     h1: "Direct Marketplace in Uganda",
@@ -212,7 +239,7 @@ export const CATEGORY_SEO_PAGES: Record<CategoryRouteSlug, CategorySeoPageConfig
     navLabel: "Events",
     shortBadge: "Events Calendar",
     feedCategory: "events",
-    title: "Live Events, Concerts & Meetups in Uganda | GoBash",
+    title: "GoBash Events — Concerts, Shows & Meetups in Uganda",
     metaDescription:
       "Find concerts, live shows, tech meetups, university festivals, and pop-up markets happening across Kampala and Uganda on GoBash.",
     h1: "Live Events & Hubs in Uganda",
@@ -286,7 +313,7 @@ export const CATEGORY_SEO_PAGES: Record<CategoryRouteSlug, CategorySeoPageConfig
     navLabel: "Gigs",
     shortBadge: "Opportunities",
     feedCategory: "gigs",
-    title: "Gigs, Jobs & Freelance Work in Uganda | GoBash",
+    title: "GoBash Gigs — Freelance Work & Jobs in Uganda",
     metaDescription:
       "Browse paid freelance gigs, creative contracts, student internships, and local roles across Kampala and Uganda with zero fees on GoBash.",
     h1: "Gigs & Opportunities in Uganda",

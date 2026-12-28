@@ -8,7 +8,7 @@ const ROUTES = [
   {
     slug: "deals-uganda",
     navLabel: "Deals",
-    title: "Local Deals & Food Offers in Uganda | GoBash",
+    title: "GoBash Deals — Local Food & Store Offers in Uganda",
     description:
       "Explore verified restaurant deals, café combos, and student-friendly local offers across Kampala, Kololo, Ntinda, and Uganda on GoBash.",
     h1: "Local Deals & Dining in Uganda",
@@ -39,7 +39,7 @@ const ROUTES = [
   {
     slug: "marketplace-uganda",
     navLabel: "Marketplace",
-    title: "Direct Marketplace in Uganda (0% Fee) | GoBash",
+    title: "GoBash Marketplace — Buy & Sell in Uganda (0% Fee)",
     description:
       "Buy and sell phones, laptops, textbooks, and electronics peer-to-peer across Kampala, uni hubs, and Uganda with 0% fees on GoBash.",
     h1: "Direct Marketplace in Uganda",
@@ -70,7 +70,7 @@ const ROUTES = [
   {
     slug: "events-uganda",
     navLabel: "Events",
-    title: "Live Events, Concerts & Meetups in Uganda | GoBash",
+    title: "GoBash Events — Concerts, Shows & Meetups in Uganda",
     description:
       "Find concerts, live shows, tech meetups, university festivals, and pop-up markets happening across Kampala and Uganda on GoBash.",
     h1: "Live Events & Hubs in Uganda",
@@ -101,7 +101,7 @@ const ROUTES = [
   {
     slug: "gigs-uganda",
     navLabel: "Gigs",
-    title: "Gigs, Jobs & Freelance Work in Uganda | GoBash",
+    title: "GoBash Gigs — Freelance Work & Jobs in Uganda",
     description:
       "Browse paid freelance gigs, creative contracts, student internships, and local roles across Kampala and Uganda with zero fees on GoBash.",
     h1: "Gigs & Opportunities in Uganda",
@@ -161,7 +161,7 @@ for (const route of ROUTES) {
         "@type": "WebSite",
         "@id": `${SITE_ORIGIN}/#website`,
         name: "GoBash",
-        alternateName: ["GoBash Uganda", "GoBash Inc"],
+        alternateName: ["GoBash Inc", "GoBash Uganda", "gobashinc.com"],
         url: `${SITE_ORIGIN}/`,
         inLanguage: "en-UG",
         publisher: { "@id": `${SITE_ORIGIN}/#organization` },
@@ -170,7 +170,7 @@ for (const route of ROUTES) {
         "@type": "Organization",
         "@id": `${SITE_ORIGIN}/#organization`,
         name: "GoBash",
-        alternateName: ["GoBash Uganda", "GoBash Inc"],
+        alternateName: ["GoBash Inc", "GoBash Uganda"],
         url: `${SITE_ORIGIN}/`,
         logo: {
           "@type": "ImageObject",
@@ -240,6 +240,13 @@ for (const route of ROUTES) {
     )
     .join("\n            ");
 
+  const faqsHtml = route.faqs
+    .map(
+      (f) =>
+        `<div><dt class="font-semibold text-white">${escapeHtml(f.q)}</dt><dd>${escapeHtml(f.a)}</dd></div>`
+    )
+    .join("\n            ");
+
   const bodyShell = `
       <header class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between border-b border-[#242424]">
         <a href="/" class="text-lg font-black text-white">GoBash</a>
@@ -259,14 +266,21 @@ for (const route of ROUTES) {
           </ul>
           <div class="pt-4 flex flex-wrap gap-3">
             <a href="${route.appUrl}" class="px-6 py-3 rounded-full bg-[#D7B050] text-[#080808] text-xs font-black uppercase">${escapeHtml(route.appCta)}</a>
-            <a href="${WEB_APP_ORIGIN}/" class="px-6 py-3 rounded-full border border-[#242424] text-white text-xs font-bold">Install App</a>
+            <a href="${WEB_APP_ORIGIN}/" class="px-6 py-3 rounded-full border border-[#242424] text-white text-xs font-bold">Install GoBash App</a>
           </div>
+          <section class="pt-6 border-t border-[#242424]">
+            <h2 class="text-lg font-bold text-white mb-2">Frequently Asked Questions</h2>
+            <dl class="space-y-2.5 text-sm text-[#A1A1AA]">
+              ${faqsHtml}
+            </dl>
+          </section>
         </article>
         <nav aria-label="Related GoBash Uganda Pages" class="pt-6 border-t border-[#242424]">
-          <h2 class="text-lg font-bold text-white mb-2">More Uganda Guides</h2>
+          <h2 class="text-lg font-bold text-white mb-2">Explore More on GoBash</h2>
           <ul class="space-y-1.5 text-sm">
             <li><a href="/" class="text-[#D7B050] underline">GoBash Home</a></li>
             ${otherLinksHtml}
+            <li><a href="/#download" class="text-[#D7B050] underline">Install GoBash App</a></li>
           </ul>
         </nav>
       </main>`;
